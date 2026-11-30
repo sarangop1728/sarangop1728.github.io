@@ -25,7 +25,7 @@
   '((:title "Counting solutions to Euclidean Fermat equations"
     :authors (("Niven Achenjang" . "https://people.math.harvard.edu/~achenjang/")
               ("Sameera Vemulapalli" . "https://sites.google.com/view/sameeravemulapalli/home"))
-    ;; TODO: add :links ((arxiv . "XXXX.XXXXX")) once the paper is posted
+    :links ((arxiv . "2611.31699")) 
     :image (:src "images/thumbs/intro-torsion.png" :href "images/intro-torsion.png"
             :alt "Translation by a torsion point on a Euclidean Fermat curve"))
 
