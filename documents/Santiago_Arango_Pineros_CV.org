@@ -109,6 +109,8 @@
 
 * Teaching
 ** UMass Amherst, Instructor of Record
+- Spring 2027 :: Math 571: Introduction to Mathematical Cryptography (scheduled)
+- Spring 2027 :: Math 132: Calculus II (scheduled)
 - Fall 2026 :: [[https://sarangop1728.github.io/teaching/714-fall-26/714-fall-26.html][Math 714: Arithmetic of Elliptic Curves]]
 - Fall 2026 :: [[https://sarangop1728.github.io/teaching/132-fall-26/132-fall-26.html][Math 132: Calculus II]]
 - Spring 2026 :: [[https://sarangop1728.github.io/teaching/411-spring-26/411-spring-26.html][Math 411: Introduction to Abstract Algebra 1]]
