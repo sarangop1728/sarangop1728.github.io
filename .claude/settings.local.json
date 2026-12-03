@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git check-ignore *)",
+      "Bash(sed -n '/^\\\\* Teaching/,/^\\\\* Organizing/p' index.org; ls teaching/*/*.html; grep -n -A3 \"UMass Amherst, Instructor\" documents/Santiago_Arango_Pineros_CV.org)",
+      "Bash(pdftotext -layout Santiago_Arango_Pineros_CV.pdf -)"
+    ]
+  }
+}

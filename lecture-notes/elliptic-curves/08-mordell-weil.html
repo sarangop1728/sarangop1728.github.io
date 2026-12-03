@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-17 Tue 07:57 -->
+<!-- 2026-12-01 Tue 09:00 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>The Mordell&#x2013;Weil theorem</title>
@@ -28,7 +28,7 @@
 <li class="ec-toc-chapter"><a href="04-ec-algebraic.html"><span class="ec-toc-num">4</span><span class="ec-toc-text">Elliptic curves as algebraic curves<span class="ec-toc-status"><span class="ec-status-progress">1 of 8 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="05-finite-fields.html"><span class="ec-toc-num">5</span><span class="ec-toc-text">Elliptic curves over finite fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="06-local-fields.html"><span class="ec-toc-num">6</span><span class="ec-toc-text">Elliptic curves over local fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 10 sections finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter is-current"><a href="08-mordell-weil.html" aria-current="page"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a>
 <ol class="ec-toc-sections">
 <li class="ec-toc-level-1"><a href="#s8.1"><span class="ec-toc-num">8.1</span><span class="ec-toc-text">The case \(m = 2\) over \(\Q\) with rational \(2\)-torsion<span class="ec-toc-status"><span class="ec-status-label ec-status-draft">Draft</span></span></span></a></li>
@@ -48,7 +48,7 @@
 <li class="ec-toc-level-2"><a href="#s8.5.4"><span class="ec-toc-num">8.5.4</span><span class="ec-toc-text">Galois conjugates, morphisms and embeddings</span></a></li>
 </ol></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -62,7 +62,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 8</span>The Mordell&#x2013;Weil theorem</h1>
-<div class="sources" id="org2dd9f56">
+<div class="sources" id="org417070c">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Sections VIII.1&#x2013;VIII.3, VIII.5 and VIII.9], with the
 point of view of [<a class="ec-cite" href="#bib-Poonen02">Poo02</a>, Sections 8&#x2013;10].  The counting of elements of bounded height
@@ -97,7 +97,7 @@ of Chapters <a href="06-local-fields.html">6</a> and <a href="07-galois-cohomolo
 <li>Elements of Galois groups are \(\sigma, \tau, \gamma\).  For a \(\kbar\)-point \(Q\) of a
 variety over \(k\), \(\sigma(Q)\) is obtained by applying \(\sigma\) to the coordinates of
 \(Q\).</li>
-<li>As in Situation <a href="07-galois-cohomology.html#sit-gc-global">7.8.1</a>, for each \(v \in \Places_k\) we fix a \(k\)-embedding
+<li>As in Situation <a href="07-galois-cohomology.html#sit-gc-global">7.7.1</a>, for each \(v \in \Places_k\) we fix a \(k\)-embedding
 \(\kbar \to \overline{k_v}\).  Restriction to \(\kbar\) then identifies \(\Gal_{k_v}\) with
 a decomposition group in \(\Gal_k\), and \(I_v\) with a subgroup of it.</li>
 <li>\(E\) is an elliptic curve over \(k\), and \(m \geq 2\) is an integer.  For an abelian
@@ -109,7 +109,7 @@ group \(B\), \(B/m \coloneqq B/mB\) and \(B[m]\) is its \(m\)-torsion subgroup.<
 
 <p>
 Extensions of \(k\) are compared with inertia in the same way as cohomology classes in
-Section <a href="07-galois-cohomology.html#sec-gc-global">7.8</a>.
+Section <a href="07-galois-cohomology.html#sec-gc-global">7.7</a>.
 </p>
 
 <div class="ec-thm ec-definition" id="def-mw-unramified">
@@ -131,9 +131,9 @@ subextension \(F'' \subseteq F\), since \(\Gal_F \subseteq \Gal_{F''}\).  Let \(
 homomorphism to a finite abelian group, a class of \(H^1(k, A)\) for the trivial action
 (Proposition <a href="07-galois-cohomology.html#prop-gc-trivial">7.2.3</a>).  The fixed field of \(\ker\chi\) is unramified at \(v\)
 exactly when \(\chi\) is trivial on \(I_v\), that is, when the class \(\chi\) is unramified at
-\(v\) in the sense of Section <a href="07-galois-cohomology.html#sec-gc-global">7.8</a>.  For a quadratic field this is the familiar
+\(v\) in the sense of Section <a href="07-galois-cohomology.html#sec-gc-global">7.7</a>.  For a quadratic field this is the familiar
 criterion: if \(p\) is an odd prime and \(d \in \Q^\times\), then \(\Q(\sqrt d)\) is unramified
-at \(p\) if and only if \(v_p(d)\) is even, by Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.7.4</a>
+at \(p\) if and only if \(v_p(d)\) is even, by Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.6.4</a>
 applied to the class \(\delta(d)\colon \sigma \mapsto \sigma(\sqrt d)/\sqrt d\).
 </p>
 
@@ -374,7 +374,7 @@ The proposition has an elementary shadow.  Let \(P = (x_0, y_0) \in E(\Q)\), and
 factors \(x_0 - e_i\) is divisible by \(p\), as their differences \(e_j - e_i\) are prime to
 \(p\).  That factor has the valuation of \(y_0^2\), which is even.  So in all cases
 \(v_p(x_0 - e_i)\) is even when \(x_0 \neq e_i\): the class of \(x_0 - e_i\) in
-\(\Q^\times/\Q^{\times 2}\) lies in the finite group \(\Q(S, 2)\) of Example <a href="07-galois-cohomology.html#eg-gc-QS2">7.8.5</a>,
+\(\Q^\times/\Q^{\times 2}\) lies in the finite group \(\Q(S, 2)\) of Example <a href="07-galois-cohomology.html#eg-gc-QS2">7.7.5</a>,
 however large the numerator and denominator of \(x_0\).  The map
 \(P \mapsto (x_0 - e_1, x_0 - e_2)\), corrected at \(T_1\) and \(T_2\), is an explicit form of
 the Kummer map \(E(\Q)/2 \to \Q(S, 2)^2\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition X.1.4], and it is
@@ -401,9 +401,9 @@ Corollary <a href="07-galois-cohomology.html#cor-gc-kummer-extensions">7.4.7</a>
 For \(d \in \Delta\), the field \(\Q(\sqrt d) \subseteq L\) is unramified outside \(S\) by
 Proposition <a href="#prop-mw-two-unramified">8.1.5</a>, so the class \(\delta(d)\) of
 Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a> lies in \(H^1(\Q, \mu_2; S)\), and the class of \(d\) lies in
-\(\Q(S, 2)\) by part <a href="07-galois-cohomology.html#it-gc-kSm-kummer">1</a> of Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.8.3</a>.  So
+\(\Q(S, 2)\) by part <a href="07-galois-cohomology.html#it-gc-kSm-kummer">1</a> of Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.7.3</a>.  So
 \(\Delta/\Q^{\times 2} \subseteq \Q(S, 2)\), a group of order \(2^{\#S}\)
-(Example <a href="07-galois-cohomology.html#eg-gc-QS2">7.8.5</a>), and \([F : \Q] \leq 2^{\#S}\).
+(Example <a href="07-galois-cohomology.html#eg-gc-QS2">7.7.5</a>), and \([F : \Q] \leq 2^{\#S}\).
 </p>
 
 <p>
@@ -620,7 +620,7 @@ Proposition <a href="#prop-mw-kummer-pairing">8.2.3</a> [<a class="ec-cite" href
 <p>
 It remains to show that an extension like \(L\) is finite.  In Section <a href="#sec-mw-two-torsion">8.1</a>
 this was an explicit computation with quadratic fields.  In general it is
-Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.8.6</a>, which packages Kummer theory, the finiteness of the class
+Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.7.6</a>, which packages Kummer theory, the finiteness of the class
 group and Dirichlet's \(S\)-unit theorem.
 </p>
 
@@ -639,7 +639,7 @@ Let \(\chi\colon \Gal(F/k) \to \Z/m\Z\) be a continuous homomorphism, and \(\til
 composite with \(\Gal_k \to \Gal(F/k)\).  It is trivial on \(I_v\) for every non-archimedean
 \(v \notin T\), since \(I_v \subseteq \Gal_F\).  So \(\tilde\chi\) is a class of
 \(H^1(k, \Z/m\Z; T)\), for the trivial action (Proposition <a href="07-galois-cohomology.html#prop-gc-trivial">7.2.3</a>), and
-\(\chi \mapsto \tilde\chi\) is injective.  By Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.8.6</a>, there are only
+\(\chi \mapsto \tilde\chi\) is injective.  By Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.7.6</a>, there are only
 finitely many such \(\chi\), say \(\chi_1, \dots, \chi_n\).  They separate the elements of
 \(\Gal(F/k)\): if \(\sigma \neq 1\), some open normal subgroup \(U\) does not contain \(\sigma\),
 and the finite abelian group \(\Gal(F/k)/U\) of exponent dividing \(m\) has a homomorphism to
@@ -653,7 +653,7 @@ finite.
 Silverman proves Proposition <a href="#prop-mw-finite-extension">8.2.7</a> directly
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition VIII.1.6]: over \(k(\mu_m)\), such an \(F\) is generated by
 \(m\)-th roots of the elements of a group like \(k(T, m)\), which is finite by the class
-group and the \(S\)-unit theorem.  That is the proof of Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.8.6</a>, and it
+group and the \(S\)-unit theorem.  That is the proof of Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.7.6</a>, and it
 is what the proof of Theorem <a href="#thm-mw-two-weak">8.1.7</a> did by hand.  We can now prove
 Theorem <a href="#thm-mw-weak">8.2.1</a>.
 </p>
@@ -728,14 +728,14 @@ restriction of \(\operatorname{res}_v\delta(P)\) to \(I_v\) is the cocycle
 <p>
 This gives a second proof of Theorem <a href="#thm-mw-weak">8.2.1</a>, without Lemma <a href="#lem-mw-reduction">8.2.2</a> and
 without the field \(L\): \(\delta\) embeds \(E(k)/m\) in \(H^1(k, E[m]; S)\), which is finite by
-Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.8.6</a> with \(A = E[m](\kbar)\).  The reduction to
+Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.7.6</a> with \(A = E[m](\kbar)\).  The reduction to
 \(E[m](\kbar) \subseteq E(k)\) has not disappeared: it is the inflation&#x2013;restriction step in
-the proof of Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.8.6</a>.
+the proof of Theorem <a href="07-galois-cohomology.html#thm-gc-finiteness">7.7.6</a>.
 </p>
 </div>
 
-<div id="outline-container-orgca50b6f" class="outline-3">
-<h3 id="orgca50b6f"><span class="section-number" id="s8.3.1">8.3.1</span> The Kummer image at a good place</h3>
+<div id="outline-container-org1fb5413" class="outline-3">
+<h3 id="org1fb5413"><span class="section-number" id="s8.3.1">8.3.1</span> The Kummer image at a good place</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 The Kummer map exists over \(k_v\) too, by Proposition <a href="07-galois-cohomology.html#prop-gc-kummer-ec">7.5.1</a> over \(k_v\):
@@ -746,7 +746,7 @@ The Kummer map exists over \(k_v\) too, by Proposition <a href="07-galois-cohomo
 <p>
 and \(\operatorname{res}_v \circ \delta = \delta_v\) on \(E(k)\), with the same cocycle.  At the
 places outside \(S\) its image is exactly the group of unramified classes of
-Definition <a href="07-galois-cohomology.html#def-gc-unramified-class">7.7.2</a>.  We first count \(E(k_v)/m\).
+Definition <a href="07-galois-cohomology.html#def-gc-unramified-class">7.6.2</a>.  We first count \(E(k_v)/m\).
 </p>
 
 <div class="ec-thm ec-proposition" id="prop-mw-local-count">
@@ -810,7 +810,7 @@ Let \(P \in E'(k_v)\) and \(Q \in E'(\overline{k_v})\) with \(mQ = P\).  The res
 \(\delta_v(P)\) to \(I_v\) is \(\tau \mapsto \tau(Q) - Q\), which is \(0\) by
 Lemma <a href="#lem-mw-local-unramified">8.2.5</a>.  So the image lies in \(H^1_{\unr}(k_v, E'[m])\).  The map
 \(\delta_v\) is injective, and by Proposition <a href="#prop-mw-local-count">8.3.2</a> and
-part <a href="07-galois-cohomology.html#it-gc-unr-count">3</a> of Proposition <a href="07-galois-cohomology.html#prop-gc-unramified">7.7.3</a>, applied to the finite module
+part <a href="07-galois-cohomology.html#it-gc-unr-count">3</a> of Proposition <a href="07-galois-cohomology.html#prop-gc-unramified">7.6.3</a>, applied to the finite module
 \(E'[m](\overline{k_v})\),
 </p>
 \begin{equation*}
@@ -834,7 +834,7 @@ Remark <a href="#rem-mw-strange-field">8.1.4</a>.  For \(\Gm\) the Kummer map
 \(\delta\colon k^\times/k^{\times m} \to H^1(k, \mu_m)\) is an isomorphism
 (Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a>), and its image is not unramified outside any finite set: if
 \(v(m) = 0\) and \(a \in k^\times\) has \(v(a) = 1\), then \(\delta(a)\) is ramified at \(v\)
-(Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.7.4</a>).  Locally, the unramified classes of
+(Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.6.4</a>).  Locally, the unramified classes of
 \(H^1(k_v, \mu_m)\) are the image of the units \(\calO_v^\times\), and the class of
 \(\pi_v\) is the difference between \(k_v^\times\) and \(\calO_v^\times\).
 </p>
@@ -850,7 +850,7 @@ consists of integral points.  By Proposition <a href="#prop-mw-local-image">8.3.
 is not \(k^\times\) but the group \(\calO_S^\times\) of \(S\)-units, the \(a \in k^\times\) with
 \(v(a) = 0\) at every non-archimedean \(v \notin S\).  For it, weak
 Mordell&#x2013;Weil holds: \(\calO_S^\times/\calO_S^{\times m}\) is finite, and lands in \(k(S, m)\)
-(Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.8.3</a> and Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.8.4</a>).  Integral points return in
+(Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.7.3</a> and Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>).  Integral points return in
 Chapter <a href="09-integral-points.html">9</a>.  The descent from \(\calO_S^\times/\calO_S^{\times m}\) to
 finite generation, which works for \(\calO_S^\times\) and \(E(k)\) alike, is
 Remark <a href="#rem-mw-units-descent">8.4.19</a>.
@@ -884,8 +884,8 @@ subgroup \(A_\tors\).  We write \(A_\R \coloneqq A \otimes_\Z \R\).</li>
 </div>
 </div>
 
-<div id="outline-container-orgb488684" class="outline-3">
-<h3 id="orgb488684"><span class="section-number" id="s8.4.1">8.4.1</span> Heights and finite generation</h3>
+<div id="outline-container-org57e3c6d" class="outline-3">
+<h3 id="org57e3c6d"><span class="section-number" id="s8.4.1">8.4.1</span> Heights and finite generation</h3>
 <div class="outline-text-3" id="text-4-1">
 <div class="ec-thm ec-definition" id="def-mw-height">
 <p>
@@ -1059,8 +1059,8 @@ a quasi-quadratic height with the Northcott property.
 </div>
 </div>
 
-<div id="outline-container-org5c5ed9e" class="outline-3">
-<h3 id="org5c5ed9e"><span class="section-number" id="s8.4.2">8.4.2</span> The canonical height</h3>
+<div id="outline-container-org8b777f3" class="outline-3">
+<h3 id="org8b777f3"><span class="section-number" id="s8.4.2">8.4.2</span> The canonical height</h3>
 <div class="outline-text-3" id="text-4-2">
 <div class="ec-thm ec-lemma" id="lem-mw-parallelogram">
 <p>
@@ -1168,8 +1168,8 @@ and \(\hat h(P + T) = \hat h(P) + \hat h(T) + \langle P, T \rangle_{\hat h} = \h
 </div>
 </div>
 
-<div id="outline-container-orgb0b55a3" class="outline-3">
-<h3 id="orgb0b55a3"><span class="section-number" id="s8.4.3">8.4.3</span> Lattices and Minkowski's theorem</h3>
+<div id="outline-container-org4173c7d" class="outline-3">
+<h3 id="org4173c7d"><span class="section-number" id="s8.4.3">8.4.3</span> Lattices and Minkowski's theorem</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 Let \(V\) be a real vector space of finite dimension \(r\), with a translation-invariant
@@ -1259,8 +1259,8 @@ Cassels, is that the second is needed to conclude that \(\hat h\) is positive de
 </div>
 </div>
 
-<div id="outline-container-org05daf4f" class="outline-3">
-<h3 id="org05daf4f"><span class="section-number" id="s8.4.4">8.4.4</span> Néron's counting theorem</h3>
+<div id="outline-container-orgd8d8190" class="outline-3">
+<h3 id="orgd8d8190"><span class="section-number" id="s8.4.4">8.4.4</span> Néron's counting theorem</h3>
 <div class="outline-text-3" id="text-4-4">
 <div class="ec-thm ec-theorem" id="thm-mw-heights-structure">
 <p>
@@ -1381,8 +1381,8 @@ canonical height that may have a linear part.  A quasi-quadratic height has none
 </div>
 </div>
 
-<div id="outline-container-org8e3ba4d" class="outline-3">
-<h3 id="org8e3ba4d"><span class="section-number" id="s8.4.5">8.4.5</span> The multiplicative group</h3>
+<div id="outline-container-org2d353d3" class="outline-3">
+<h3 id="org2d353d3"><span class="section-number" id="s8.4.5">8.4.5</span> The multiplicative group</h3>
 <div class="outline-text-3" id="text-4-5">
 <div class="ec-thm ec-remark" id="rem-mw-units-descent">
 <p>
@@ -1390,9 +1390,9 @@ canonical height that may have a linear part.  A quasi-quadratic height has none
 place of a quadratic one.  Let \(k\) be a number field, \(S \subseteq \Places_k\) a finite set
 containing the archimedean places, and \(\calO_S^\times\) the group of \(S\)-units, as in
 Remark <a href="#rem-mw-why-gm-differs">8.3.5</a>.  In these notes \(\calO_S^\times\) is finitely generated by
-Dirichlet's \(S\)-unit theorem, which is only cited (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.8.4</a>), and the
+Dirichlet's \(S\)-unit theorem, which is only cited (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>), and the
 finiteness of \(\calO_S^\times/\calO_S^{\times m}\) is deduced from it
-(Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.8.3</a>).  An independent proof goes as follows.  Enlarging \(S\) enlarges
+(Proposition <a href="07-galois-cohomology.html#prop-gc-kSm">7.7.3</a>).  An independent proof goes as follows.  Enlarging \(S\) enlarges
 \(\calO_S^\times\), and a subgroup of a finitely generated abelian group is finitely generated,
 so we may assume that \(S\) contains the places \(v\) with \(v(m) > 0\).
 </p>
@@ -1400,7 +1400,7 @@ so we may assume that \(S\) contains the places \(v\) with \(v(m) > 0\).
 <li><a id="it-mw-units-weak"></a> The group \(\calO_S^\times/\calO_S^{\times m}\) is finite.  Let
 \(k' \coloneqq k(\mu_m)\), and \(S'\) the set of places of \(k'\) above \(S\).  For
 \(x \in \calO_S^\times\), the extension \(k'(x^{1/m})/k'\) has degree at most \(m\) and is
-unramified outside \(S'\), by Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.7.4</a>.  By Hermite's
+unramified outside \(S'\), by Proposition <a href="07-galois-cohomology.html#prop-gc-unramified-kummer">7.6.4</a>.  By Hermite's
 theorem there are only finitely many such extensions
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Proposition C.1.6], [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Remark VIII.1.7], so their
 compositum \(F\) is finite over \(k'\).  By Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a>, the image of
@@ -1521,8 +1521,8 @@ Part <a href="#it-mw-extension-formula">1</a>, for \(k = \Q\) and the archimedea
 </p>
 </div>
 
-<div id="outline-container-org270f369" class="outline-3">
-<h3 id="org270f369"><span class="section-number" id="s8.5.1">8.5.1</span> The height of a point of projective space</h3>
+<div id="outline-container-org66650f9" class="outline-3">
+<h3 id="org66650f9"><span class="section-number" id="s8.5.1">8.5.1</span> The height of a point of projective space</h3>
 <div class="outline-text-3" id="text-5-1">
 <div class="ec-thm ec-definition" id="def-mw-proj-height">
 <p>
@@ -1634,8 +1634,8 @@ complex place, and \(H_k(P) = 6/2 = 3\).
 </div>
 </div>
 
-<div id="outline-container-orgc8b969e" class="outline-3">
-<h3 id="orgc8b969e"><span class="section-number" id="s8.5.2">8.5.2</span> The projective line and the multiplicative group</h3>
+<div id="outline-container-org6c78d65" class="outline-3">
+<h3 id="org6c78d65"><span class="section-number" id="s8.5.2">8.5.2</span> The projective line and the multiplicative group</h3>
 <div class="outline-text-3" id="text-5-2">
 <p>
 For \(x \in \Qbar\) we write \(H(x) \coloneqq H([x : 1])\) and \(h(x) \coloneqq \log H(x)\).
@@ -1930,8 +1930,8 @@ is the formula of Remark <a href="#rem-mw-units-descent">8.4.19</a> for \(S\)-un
 </div>
 </div>
 
-<div id="outline-container-org5de5913" class="outline-3">
-<h3 id="org5de5913"><span class="section-number" id="s8.5.3">8.5.3</span> Northcott's theorem and Kronecker's theorem</h3>
+<div id="outline-container-org3623627" class="outline-3">
+<h3 id="org3623627"><span class="section-number" id="s8.5.3">8.5.3</span> Northcott's theorem and Kronecker's theorem</h3>
 <div class="outline-text-3" id="text-5-3">
 <p>
 For \(P = [x_0 : \dots : x_N] \in \PP^N(\Qbar)\), let \(\Q(P)\) be the field generated over
@@ -2053,8 +2053,8 @@ open.  The smallest value known is that of a root \(b\) of Lehmer's polynomial
 </div>
 </div>
 
-<div id="outline-container-org04758b9" class="outline-3">
-<h3 id="org04758b9"><span class="section-number" id="s8.5.4">8.5.4</span> Galois conjugates, morphisms and embeddings</h3>
+<div id="outline-container-orgc947cb4" class="outline-3">
+<h3 id="orgc947cb4"><span class="section-number" id="s8.5.4">8.5.4</span> Galois conjugates, morphisms and embeddings</h3>
 <div class="outline-text-3" id="text-5-4">
 <div class="ec-thm ec-proposition" id="prop-mw-height-galois">
 <p>
@@ -2225,16 +2225,16 @@ part <a href="#it-mw-segre-height">1</a> reads \(h(S_{N,M}(P, Q)) = h(P) + h(Q)\
 </div>
 </div>
 
-<div id="outline-container-org659ddd7" class="outline-2 ec-references">
-<h2 id="org659ddd7">References</h2>
-<div class="outline-text-2" id="text-org659ddd7">
+<div id="outline-container-orga76fd4c" class="outline-2 ec-references">
+<h2 id="orga76fd4c">References</h2>
+<div class="outline-text-2" id="text-orga76fd4c">
 <dl class="ec-bibliography">
 <dt id="bib-Hartshorne77">[Har77]</dt>
 <dd>Robin Hartshorne. <i>Algebraic geometry</i>. Vol. No. 52. Graduate Texts in Mathematics. Springer-Verlag, New York-Heidelberg, 1977.</dd>
 <dt id="bib-Hindry-Silverman00">[HS00]</dt>
 <dd>Marc Hindry and Joseph H. Silverman. <i>Diophantine geometry</i>. Vol. 201. Graduate Texts in Mathematics. Springer-Verlag, New York, 2000. An introduction. <a href="https://doi.org/10.1007/978-1-4612-1210-2">doi:10.1007/978-1-4612-1210-2</a>.</dd>
 <dt id="bib-Neukirch">[Neu99]</dt>
-<dd>J\"üurgen Neukirch. <i>Algebraic number theory</i>. Vol. 322. Grundlehren der Mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]. Springer-Verlag, Berlin, 1999. Translated from the 1992 German original and with a note by Norbert Schappacher, With a foreword by G. Harder. <a href="https://doi.org/10.1007/978-3-662-03983-0">doi:10.1007/978-3-662-03983-0</a>.</dd>
+<dd>Jürgen Neukirch. <i>Algebraic number theory</i>. Vol. 322. Grundlehren der Mathematischen Wissenschaften [Fundamental Principles of Mathematical Sciences]. Springer-Verlag, Berlin, 1999. Translated from the 1992 German original and with a note by Norbert Schappacher, With a foreword by G. Harder. <a href="https://doi.org/10.1007/978-3-662-03983-0">doi:10.1007/978-3-662-03983-0</a>.</dd>
 <dt id="bib-Poonen02">[Poo02]</dt>
 <dd>Bjorn Poonen. <i>The Selmer group, the Shafarevich&ndash;Tate group, and the weak Mordell&ndash;Weil theorem</i>. 2002. Lecture notes, Arizona Winter School 1999, February 20, 2002 version.</dd>
 <dt id="bib-Silverman09">[Sil09]</dt>

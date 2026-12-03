@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-17 Tue 07:57 -->
+<!-- 2026-12-01 Tue 09:00 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Twisting, Selmer, and Tate&#x2013;Shafarevich</title>
@@ -28,10 +28,17 @@
 <li class="ec-toc-chapter"><a href="04-ec-algebraic.html"><span class="ec-toc-num">4</span><span class="ec-toc-text">Elliptic curves as algebraic curves<span class="ec-toc-status"><span class="ec-status-progress">1 of 8 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="05-finite-fields.html"><span class="ec-toc-num">5</span><span class="ec-toc-text">Elliptic curves over finite fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="06-local-fields.html"><span class="ec-toc-num">6</span><span class="ec-toc-text">Elliptic curves over local fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 10 sections finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter is-current"><a href="10-selmer-sha.html" aria-current="page"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
+<li class="ec-toc-chapter is-current"><a href="10-selmer-sha.html" aria-current="page"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a>
+<ol class="ec-toc-sections">
+<li class="ec-toc-level-1"><a href="#s10.1"><span class="ec-toc-num">10.1</span><span class="ec-toc-text">Twists<span class="ec-toc-status"><span class="ec-status-label ec-status-draft">Draft</span></span></span></a></li>
+<li class="ec-toc-level-2"><a href="#s10.1.1"><span class="ec-toc-num">10.1.1</span><span class="ec-toc-text">Fields of definition of morphisms</span></a></li>
+<li class="ec-toc-level-2"><a href="#s10.1.2"><span class="ec-toc-num">10.1.2</span><span class="ec-toc-text">Twists of varieties</span></a></li>
+<li class="ec-toc-level-2"><a href="#s10.1.3"><span class="ec-toc-num">10.1.3</span><span class="ec-toc-text">Twists of objects with more structure</span></a></li>
+<li class="ec-toc-level-2"><a href="#s10.1.4"><span class="ec-toc-num">10.1.4</span><span class="ec-toc-text">The groupoid of elliptic curves and nodal cubics</span></a></li>
+</ol></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -45,6 +52,695 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 10</span>Twisting, Selmer, and Tate&#x2013;Shafarevich</h1>
+<div class="sources" id="org8870bff">
+<p>
+Section <a href="#sec-ss-twists">10.1</a> follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Sections X.2 and X.5], with the point
+of view of [<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Sections 4.4 and 4.5].  Section X.1 of Silverman will be
+covered later in this chapter.
+</p>
+
+</div>
+
+<div class="ec-thm ec-situation" id="sit-ss-standing">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Situation 10.0.1</span>.</span> We keep Situation <a href="07-galois-cohomology.html#sit-gc-standing">7.0.1</a>: \(k\) is a field, not assumed perfect, with a separable
+closure \(\ksep\) and absolute Galois group \(\Gal_k \coloneqq \Gal(\ksep/k)\).  For a
+\(\Gal_k\)-group \(A\), not necessarily commutative, \(H^1(k, A)\) is the pointed set of
+Definition <a href="07-galois-cohomology.html#def-gc-nonabelian-h1">7.2.6</a>.  For a \(k\)-variety \(X\) and a field \(L \supseteq k\),
+\(X_L\) is the base extension.
+</p>
+</div>
+
+<div id="outline-container-sec-ss-twists" class="outline-2">
+<h2 id="sec-ss-twists"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-01">1 Dec 2026</time></span><span class="section-number" id="s10.1">10.1</span> Twists</h2>
+<div class="outline-text-2" id="text-sec-ss-twists">
+<p>
+Over \(\R\), consider the two conics
+\[
+C \coloneqq V_+(X^2 + Y^2 - Z^2) \qquad\text{and}\qquad C' \coloneqq V_+(X^2 + Y^2 + Z^2)
+\]
+in \(\PP^2_\R\).  The Pythagorean conic \(C\) has infinitely many rational points, and it is
+isomorphic to \(\PP^1_\R\).  The conic \(C'\) has no rational point at all, since a sum of
+three real squares vanishes only if all three do.  So the two curves are not isomorphic over
+their base field \(\R\).  Over its algebraic closure \(\C\), however, they become isomorphic:
+the substitution \(Z \mapsto iZ\) turns one equation into the other.  This section makes this
+precise.  Varieties related in this way are twists of each other, and they are classified by a
+non-abelian \(H^1\).
+</p>
+</div>
+
+<div id="outline-container-orgb36eea1" class="outline-3">
+<h3 id="orgb36eea1"><span class="section-number" id="s10.1.1">10.1.1</span> Fields of definition of morphisms</h3>
+<div class="outline-text-3" id="text-1-1">
+<p>
+Let \(X\) and \(Y\) be \(k\)-varieties, and let \(\sigma \in \Gal_k\).  The automorphism \(\Spec\sigma\)
+of \(\Spec\ksep\) is a morphism over \(\Spec k\), because \(\sigma\) fixes \(k\).  So it induces an
+automorphism
+\[
+\sigma_X \coloneqq \id_X \times \Spec\sigma\colon X \times_k \Spec\ksep \to X \times_k \Spec\ksep
+\]
+of the scheme \(X_{\ksep}\), which fits in the commutative diagram
+</p>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/3a73e3f21b9507f51bfab4f3e34b19aae1110c2a.svg" style="--ec-w: 17.20em" alt=""/></div>
+<p>
+The square is cartesian, since its horizontal arrows are isomorphisms.  So \(\sigma_X\) lies over
+\(\Spec\sigma\), and it is not a \(\ksep\)-morphism unless \(\sigma = 1\).  Since
+\(\Spec\sigma \circ \Spec\tau = \Spec(\tau\sigma)\), we have \(\sigma_X \circ \tau_X = (\tau\sigma)_X\).
+</p>
+
+<p>
+For a \(\ksep\)-morphism \(\varphi\colon X_{\ksep} \to Y_{\ksep}\), we define
+\[
+{}^\sigma\varphi \coloneqq \sigma_Y^{-1} \circ \varphi \circ \sigma_X\colon X_{\ksep} \to Y_{\ksep},
+\]
+the unique morphism making the square
+</p>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/040a7647b755300694523f5c60f0683d3f61cd6b.svg" style="--ec-w: 9.77em" alt=""/></div>
+<p>
+commute.  Since \(\sigma_X\) and \(\sigma_Y\) both lie over \(\Spec\sigma\), the morphism
+\({}^\sigma\varphi\) is again a \(\ksep\)-morphism.  If \(\varphi\) is given
+by polynomials, then \({}^\sigma\varphi\) is given by the same polynomials with \(\sigma\)
+applied to their coefficients (compute on coordinate rings, where \(\sigma_X\) is
+\(\id \otimes \sigma\)).
+</p>
+
+<p>
+A \(\ksep\)-point is the case \(X = \Spec k\), where \(X_{\ksep} = \Spec\ksep\) and
+\(\sigma_X = \Spec\sigma\).  For \(P \in X(\ksep)\), that is, a \(\ksep\)-morphism
+\(P\colon \Spec\ksep \to X_{\ksep}\), the morphism
+\({}^\sigma P = \sigma_X^{-1} \circ P \circ \Spec\sigma\) is the point \(\sigma(P)\), whose
+coordinates are those of \(P\) with \(\sigma\) applied.  Stacking the two squares gives the
+commutative diagram
+</p>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/8f5d920a2543540da70826bf55211fe6c4e4136e.svg" style="--ec-w: 13.25em" alt=""/></div>
+<p>
+Its outer rectangle says that \({}^\sigma(\varphi \circ P) = {}^\sigma\varphi \circ {}^\sigma P\),
+that is,
+\[
+({}^\sigma\varphi)(\sigma(P)) = \sigma(\varphi(P)) \qquad\text{for } P \in X(\ksep).
+\]
+Informally, \({}^\sigma\varphi = \sigma \circ \varphi \circ \sigma^{-1}\) on \(\ksep\)-points.  The
+definition also gives \({}^\sigma(\varphi \circ \varphi') = {}^\sigma\varphi \circ {}^\sigma\varphi'\)
+and \({}^\sigma\id = \id\), and \(\sigma_X \circ \tau_X = (\tau\sigma)_X\) gives
+\({}^{\sigma\tau}\varphi = {}^\sigma({}^\tau\varphi)\).  So \(\Gal_k\) acts on the set of
+\(\ksep\)-morphisms \(X_{\ksep} \to Y_{\ksep}\), and on the group \(\Aut(X_{\ksep})\) by group
+automorphisms.
+</p>
+
+<p>
+A \(\ksep\)-morphism \(\varphi\) is the base extension of a \(k\)-morphism \(X \to Y\) exactly
+when \({}^\sigma\varphi = \varphi\), that is, when \(\varphi \circ \sigma_X = \sigma_Y \circ \varphi\),
+for all \(\sigma \in \Gal_k\).  Over a finite Galois extension of \(k\) this is Galois descent
+for morphisms: the \(\sigma_X\) form the descent datum of \(X\), and morphisms descend exactly
+when they respect the descent data [<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Theorem 4.3.5(i) and Proposition 4.4.2].
+Over \(\ksep\), every \(\varphi\) is the base extension of a morphism over a finite Galois
+extension of \(k\) (Remark <a href="#rem-ss-field-of-definition-schemes">10.1.3</a>).  So the stabilizer of
+\(\varphi\) is an open subgroup of \(\Gal_k\), and \(\Gal_k\) acts continuously on
+\(\Aut(X_{\ksep})\), making it a \(\Gal_k\)-group.
+</p>
+
+<div class="ec-thm ec-remark" id="rem-ss-galois-base-extension">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Remark 10.1.1</span> <span class="ec-thm-title">(Base extension along \(\Spec\sigma\))</span>.</span> Poonen describes the action of \(\sigma\) as base extension along \(\Spec\sigma\)
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Section 2.2, after Definition 2.2.1].  For a \(\ksep\)-scheme \(X'\), let
+\(X' \times_\sigma \ksep \coloneqq X' \times_{\Spec\ksep, \Spec\sigma} \Spec\ksep\), a
+\(\ksep\)-scheme through its second projection.  If \(X'\) is affine, it is defined by the
+equations of \(X'\) with \(\sigma\) applied to their coefficients.  A \(\ksep\)-morphism
+\(\varphi'\colon X' \to Y'\) has a base extension \(\varphi' \times_\sigma \ksep\)
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Definition 2.2.1], the left column of
+</p>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/1442a08a19edb038bb444266b6e76e2f12f4a950.svg" style="--ec-w: 15.20em" alt=""/></div>
+<p>
+in which both squares are cartesian and the horizontal arrows are the first projections.
+</p>
+
+<p>
+For \(X' = X_{\ksep}\) this is our construction, up to an explicit isomorphism.  The
+morphisms \(\sigma_X\colon X_{\ksep} \to X_{\ksep}\) and \(X_{\ksep} \to \Spec\ksep\) define a
+\(\ksep\)-morphism \(c_{\sigma, X}\colon X_{\ksep} \to X_{\ksep} \times_\sigma \ksep\).  It is an
+isomorphism, because the square defining \(\sigma_X\) is cartesian.  Comparing the two
+projections shows that
+\[
+(\varphi \times_\sigma \ksep) \circ c_{\sigma, X} = c_{\sigma, Y} \circ {}^\sigma\varphi
+\]
+for every \(\ksep\)-morphism \(\varphi\colon X_{\ksep} \to Y_{\ksep}\).
+</p>
+</div>
+
+<div class="ec-thm ec-definition" id="def-ss-field-of-definition">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 10.1.2</span>.</span> The <dfn class="ec-cdef" id="gls-field-of-definition" data-gls="field-of-definition">field of definition</dfn> of a morphism \(\varphi\colon X_{\ksep} \to Y_{\ksep}\) is the
+fixed field of its stabilizer \(\{\sigma \in \Gal_k : {}^\sigma\varphi = \varphi\}\).
+</p>
+</div>
+
+<p>
+Applying the criterion above over an intermediate field \(K\), with \(\Gal_K\) in place of
+\(\Gal_k\), shows that \(\varphi\) is the base extension of a morphism \(X_K \to Y_K\) exactly
+when \(\Gal_K\) fixes \(\varphi\), that is, when \(K\) contains the field of definition.  So
+the field of definition of \(\varphi\) is the smallest field \(K \subseteq \ksep\) containing
+\(k\) such that \(\varphi\) is defined over \(K\).  It is a finite extension of \(k\).
+</p>
+
+<div class="ec-thm ec-remark" id="rem-ss-field-of-definition-schemes">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Remark 10.1.3</span> <span class="ec-thm-title">(Scheme-theoretic point of view)</span>.</span> The field of definition can be described without the Galois group.  First, \(X_{\ksep}\) is
+the projective limit of the \(X_K\), over the finite extensions \(K\) of \(k\) inside
+\(\ksep\).  Since \(Y\) is of finite type, every morphism \(X_{\ksep} \to Y_{\ksep}\) is the base
+extension of a morphism \(X_K \to Y_K\) for some such \(K\)
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Theorem 3.2.1 and Remark 3.2.3].  This is the finiteness used above.
+</p>
+
+<p>
+Second, \(\varphi\) is determined by its graph \(\Gamma_\varphi\), a closed subscheme of
+\((X \times_k Y)_{\ksep}\).  Let \(W\) be a \(k\)-scheme of finite type and \(\Omega \supseteq k\) a
+field.  A closed subscheme \(Z\) of \(W_\Omega\) has a smallest field of definition: a smallest
+field \(K\), with \(k \subseteq K \subseteq \Omega\), such that \(Z\) is the base extension of a
+closed subscheme of \(W_K\) [<a class="ec-cite" href="#bib-Grothendieck-ega4-2">Gro65</a>, Corollary 4.8.11].  It is finitely
+generated over \(k\) [<a class="ec-cite" href="#bib-Grothendieck-ega4-2">Gro65</a>, Proposition 4.8.13].
+</p>
+
+<p>
+If \(\Gamma_\varphi\) is the base extension of \(Z_0 \subseteq (X \times_k Y)_K\), then the
+projection \(Z_0 \to X_K\) is an isomorphism, since it becomes one over \(\ksep\).  So \(Z_0\)
+is the graph of a morphism \(X_K \to Y_K\), and the field of definition of \(\varphi\) is that
+of \(\Gamma_\varphi\) [<a class="ec-cite" href="#bib-Grothendieck-ega4-2">Gro65</a>, Lemma 4.8.8 and Corollary 4.8.12].  This description makes sense over any field \(\Omega\), for instance
+over \(\kbar\), where the field of definition of a morphism can be inseparable over \(k\).
+</p>
+</div>
+
+<div class="ec-thm ec-example" id="eg-ss-conic-field-of-definition">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.4</span>.</span> The conics \(C\) and \(C'\) are defined over \(\Q\).  The isomorphism
+\[
+\psi\colon C_{\Qbar} \to C'_{\Qbar}, \qquad (X : Y : Z) \mapsto (X : Y : iZ),
+\]
+satisfies \(({}^\sigma\psi)(X : Y : Z) = (X : Y : \sigma(i)Z)\).  This is \(\psi\) when
+\(\sigma(i) = i\), and it differs from \(\psi\) at the rational point \((1 : 0 : 1)\) of \(C\) when
+\(\sigma(i) = -i\).  So the field of definition of \(\psi\) over \(\Q\) is \(\Q(i)\).  Over
+\(\R\) it is \(\C\).
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org73985b7" class="outline-3">
+<h3 id="org73985b7"><span class="section-number" id="s10.1.2">10.1.2</span> Twists of varieties</h3>
+<div class="outline-text-3" id="text-1-2">
+<div class="ec-thm ec-definition" id="def-ss-twist">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 10.1.5</span>.</span> Let \(X\) be a \(k\)-variety.  A (\(k\)-variety) <dfn class="ec-cdef" id="gls-twist" data-gls="twist">twist</dfn> of \(X\) is a pair \((Y, \psi)\),
+where \(Y\) is a \(k\)-variety and \(\psi\colon Y_{\ksep} \to X_{\ksep}\) is an isomorphism.  A
+<dfn class="ec-cdef" id="gls-morphism-of-twists" data-gls="morphism-of-twists">morphism of twists</dfn> \((Y, \psi) \to (Y', \psi')\) is an isomorphism
+\(f\colon Y \to Y'\) of \(k\)-varieties.
+</p>
+</div>
+
+<p>
+Every morphism of twists is invertible, so the twists of \(X\) form a <dfn class="ec-cdef" id="gls-groupoid" data-gls="groupoid">groupoid</dfn>: a
+category in which every morphism is an isomorphism.  We write \(\operatorname{Tw}_k(X)\) for
+it.  For a groupoid \(\calG\), we write \(\lvert \calG \rvert\) for its set of isomorphism
+classes.  So \(\lvert \operatorname{Tw}_k(X) \rvert\) is a pointed set, with distinguished
+element the class of the trivial twist \((X, \mathrm{id})\).  When \(\psi\) does not matter, as
+for isomorphism classes, we also say that \(Y\) is a twist of \(X\), meaning that some \(\psi\)
+exists.
+</p>
+
+<p>
+A morphism of twists is not asked to be compatible with \(\psi\) and \(\psi'\).  Hence
+\[
+\Aut_{\operatorname{Tw}_k(X)}(Y, \psi) = \Aut_k(Y),
+\]
+the group of automorphisms of \(Y\) over \(k\), and forgetting \(\psi\) identifies
+\(\operatorname{Tw}_k(X)\) with the groupoid of \(k\)-varieties that become isomorphic to \(X\)
+over \(\ksep\).  The isomorphism \(\psi\) is still part of the data: it is the witness that
+\(Y\) is a twist, and it is what produces a cocycle in Theorem <a href="#thm-ss-twisting-principle">10.1.8</a>.
+Remark <a href="#rem-ss-not-b1">10.1.10</a> explains what would change if \(f\) had to satisfy \(\psi' \circ f = \psi\).
+</p>
+
+<div class="ec-thm ec-example" id="eg-ss-conic-twist">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.6</span>.</span> The pair \((C, \psi)\) of Example <a href="#eg-ss-conic-field-of-definition">10.1.4</a>, over \(\R\), is an
+(\(\R\)-variety) twist of \(C'\).  It is not isomorphic to the trivial twist, since
+\(C(\R) \neq \emptyset = C'(\R)\).  The stereographic projection
+\[
+f\colon \PP^1_\R \to C, \qquad (s : t) \mapsto (s^2 - t^2 : 2st : s^2 + t^2),
+\]
+is an isomorphism over \(\R\).  So \((\PP^1_\R, \psi \circ f_\C)\) is another twist of \(C'\), and
+\(f\) is an isomorphism of twists \((\PP^1_\R, \psi \circ f_\C) \to (C, \psi)\).
+</p>
+</div>
+
+<p>
+To state the twisting principle as an equivalence, we need a groupoid built from cocycles.
+</p>
+
+<div class="ec-thm ec-definition" id="def-ss-action-groupoid">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 10.1.7</span>.</span> Let a group \(A\) act on a set \(S\) on the left.  The <dfn class="ec-cdef" id="gls-action-groupoid" data-gls="action-groupoid">action groupoid</dfn> \([S/A]\) has the
+elements of \(S\) as objects, and as morphisms \(s \to t\) the \(a \in A\) with
+\(a \cdot s = t\), composed by multiplication in \(A\).
+</p>
+</div>
+
+<p>
+So \(\lvert [S/A] \rvert = S/A\) is the set of orbits, and the automorphism group of \(s\) is
+its stabilizer.  Now let \(A\) be a \(\Gal_k\)-group, written \(a \mapsto {}^\sigma a\), and let
+\(Z^1(k, A)\) be its set of \(1\)-cocycles (Definition <a href="07-galois-cohomology.html#def-gc-nonabelian-h1">7.2.6</a>).  The group \(A\)
+acts on \(Z^1(k, A)\) on the left by
+\[
+(a \cdot \xi)_\sigma \coloneqq a\,\xi_\sigma\,{}^\sigma a^{-1}.
+\]
+Indeed \(a\,\xi_{\sigma\tau}\,{}^{\sigma\tau}a^{-1} = (a\,\xi_\sigma\,{}^\sigma a^{-1})
+\cdot {}^\sigma(a\,\xi_\tau\,{}^\tau a^{-1})\).  Two cocycles are cohomologous exactly when
+they lie in one orbit (Definition <a href="07-galois-cohomology.html#def-gc-nonabelian-h1">7.2.6</a> writes \(b^{-1}\) for our \(a\)), so
+\[
+\lvert [Z^1(k, A)/A] \rvert = H^1(k, A).
+\]
+The automorphism group of the trivial cocycle is \(A^{\Gal_k} = H^0(k, A)\).  That of a
+general \(\xi\) is the twisted version \(\{a \in A : a\,\xi_\sigma\,{}^\sigma a^{-1} = \xi_\sigma
+\text{ for all } \sigma\}\).
+</p>
+
+<div class="ec-thm ec-theorem" id="thm-ss-twisting-principle">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Theorem 10.1.8</span> <span class="ec-thm-title">(Twisting principle)</span>.</span> Let \(X\) be a quasi-projective \(k\)-variety, and let \(A \coloneqq \Aut(X_{\ksep})\).  For a
+twist \((Y, \psi)\) of \(X\), the map \(\xi^\psi_\sigma \coloneqq \psi \circ ({}^\sigma\psi)^{-1}\)
+is a \(1\)-cocycle with values in \(A\).  The assignments
+\[
+(Y, \psi) \mapsto \xi^\psi, \qquad
+\bigl(f\colon (Y, \psi) \to (Y', \psi')\bigr) \mapsto \psi' \circ f_{\ksep} \circ \psi^{-1},
+\]
+define an equivalence of groupoids \(\operatorname{Tw}_k(X) \to [Z^1(k, A)/A]\).
+</p>
+</div>
+
+<details class="ec-proof">
+<summary><span class="ec-proof-head">Proof.</span></summary>
+<p>
+Since \({}^\sigma(\psi \circ ({}^\tau\psi)^{-1}) = {}^\sigma\psi \circ ({}^{\sigma\tau}\psi)^{-1}\),
+\[
+\xi^\psi_\sigma \cdot {}^\sigma\xi^\psi_\tau
+= \psi \circ ({}^\sigma\psi)^{-1} \circ {}^\sigma\psi \circ ({}^{\sigma\tau}\psi)^{-1}
+= \xi^\psi_{\sigma\tau}.
+\]
+If \(\psi\) is defined over a finite Galois extension \(L\), then \(\xi^\psi_\tau = 1\) for
+\(\tau \in \Gal_L\), so \(\xi^\psi_{\sigma\tau} = \xi^\psi_\sigma\) and \(\xi^\psi\) is continuous.
+</p>
+
+<p>
+<i>Morphisms.</i>  Let \(f\colon (Y, \psi) \to (Y', \psi')\) be a morphism of twists, write \(f\) for
+\(f_{\ksep}\) as well, and let \(\alpha \coloneqq \psi' \circ f \circ \psi^{-1} \in A\).  Then
+\(\psi' = \alpha \circ \psi \circ f^{-1}\) and \({}^\sigma f = f\), so
+\[
+\xi^{\psi'}_\sigma = \alpha \circ \psi \circ f^{-1} \circ f \circ ({}^\sigma\psi)^{-1} \circ {}^\sigma\alpha^{-1}
+= \alpha\,\xi^\psi_\sigma\,{}^\sigma\alpha^{-1}.
+\]
+So \(\alpha\) is a morphism \(\xi^\psi \to \xi^{\psi'}\) of \([Z^1(k, A)/A]\).  For a second
+morphism \(g\colon (Y', \psi') \to (Y'', \psi'')\), we have
+\(\psi'' \circ g \circ f \circ \psi^{-1} = (\psi'' \circ g \circ \psi'^{-1}) \circ (\psi' \circ f \circ \psi^{-1})\),
+and the identity goes to \(1\), so this is a functor.
+</p>
+
+<p>
+<i>Faithful.</i>  The morphism \(f = \psi'^{-1} \circ \alpha \circ \psi\) is determined by \(\alpha\).
+</p>
+
+<p>
+<i>Full.</i>  Let \(\alpha \in A\) satisfy \(\xi^{\psi'} = \alpha \cdot \xi^\psi\), and let
+\(f \coloneqq \psi'^{-1} \circ \alpha \circ \psi\colon Y_{\ksep} \to Y'_{\ksep}\), an isomorphism.
+Rearranging \(\psi' \circ ({}^\sigma\psi')^{-1} = \alpha \circ \psi \circ ({}^\sigma\psi)^{-1} \circ {}^\sigma\alpha^{-1}\)
+gives
+\[
+{}^\sigma f = ({}^\sigma\psi')^{-1} \circ {}^\sigma\alpha \circ {}^\sigma\psi = \psi'^{-1} \circ \alpha \circ \psi = f
+\]
+for all \(\sigma\).  So \(f\) is defined over \(k\), and it is a morphism of twists that maps to
+\(\alpha\).
+</p>
+
+<p>
+<i>Essentially surjective.</i>  This is Galois descent: a cocycle defines a descent datum on
+\(X_L\) for a finite Galois extension \(L\), and quasi-projectivity makes it effective.  Its
+proof generalizes the descent for vector spaces used for part <a href="07-galois-cohomology.html#it-gc-h90-gln">3</a> of
+Theorem <a href="07-galois-cohomology.html#thm-gc-hilbert-90">7.4.2</a>.  See [<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Corollary 4.4.6 and Theorem 4.5.2] and,
+for curves, [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem X.2.2].
+</p>
+</details>
+
+<div class="ec-thm ec-corollary" id="cor-ss-twisting-bijection">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Corollary 10.1.9</span>.</span> Let \(X\) be a quasi-projective \(k\)-variety, and let \(A \coloneqq \Aut(X_{\ksep})\).
+</p>
+<ol class="org-ol">
+<li><a id="it-ss-twisting-h1"></a> \((Y, \psi) \mapsto [\xi^\psi]\) is a bijection of pointed sets
+\(\lvert \operatorname{Tw}_k(X) \rvert \to H^1(k, A)\).</li>
+<li><a id="it-ss-twisting-aut"></a> For a twist \((Y, \psi)\), \(f \mapsto \psi \circ f_{\ksep} \circ \psi^{-1}\)
+is an isomorphism from \(\Aut_k(Y)\) onto
+\(\{a \in A : a\,\xi^\psi_\sigma\,{}^\sigma a^{-1} = \xi^\psi_\sigma \text{ for all } \sigma\}\).</li>
+</ol>
+</div>
+
+<details class="ec-proof">
+<summary><span class="ec-proof-head">Proof.</span></summary>
+<p>
+An equivalence of groupoids induces a bijection on isomorphism classes and isomorphisms of
+automorphism groups.  Apply this to Theorem <a href="#thm-ss-twisting-principle">10.1.8</a>, with
+\(\lvert [Z^1(k, A)/A] \rvert = H^1(k, A)\).  The trivial twist maps to the trivial cocycle.
+</p>
+</details>
+
+<div class="ec-thm ec-remark" id="rem-ss-not-b1">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Remark 10.1.10</span>.</span> Why the action groupoid of \(A\), and not of the coboundaries?  Suppose \(A\) is commutative,
+written additively.  Then \(a \cdot \xi = \xi - d^0a\), so \(A\) acts on \(Z^1(k, A)\) through
+\(d^0\colon A \to B^1(k, A)\), whose kernel is \(H^0(k, A)\).  The groupoids \([Z^1/A]\) and
+\([Z^1/B^1]\) have the same set of isomorphism classes, \(H^1(k, A)\).  But \(B^1\) acts freely
+on \(Z^1\), so every automorphism group of \([Z^1/B^1]\) is trivial, whereas in \([Z^1/A]\) every
+automorphism group is \(H^0(k, A)\).  By part <a href="#it-ss-twisting-aut">2</a> of
+Corollary <a href="#cor-ss-twisting-bijection">10.1.9</a>, these automorphism groups are the \(\Aut_k(Y)\), so
+\([Z^1/B^1]\) would forget them.  For non-commutative \(A\), the coboundaries do not even form a
+group.
+</p>
+
+<p>
+Similarly, had we asked a morphism of twists to satisfy \(\psi' \circ f = \psi\), the functor of
+Theorem <a href="#thm-ss-twisting-principle">10.1.8</a> would send every morphism to \(\alpha = 1\).  The twists
+would then form a groupoid equivalent to the set \(Z^1(k, A)\), with only identity morphisms:
+every twist would have trivial automorphism group, and the isomorphism classes would be the
+cocycles rather than their classes.
+</p>
+</div>
+
+<p>
+If \(\psi\) is defined over \(K\), then \(\xi^\psi\) is trivial on \(\Gal_K\), and indeed
+\(Y_K \cong X_K\).  But the field of definition of \(\psi\) belongs to the pair, not to the
+isomorphism class of the twist: replacing \(\psi\) by \(\alpha \circ \psi\) can enlarge it.
+</p>
+
+<div class="ec-thm ec-example" id="eg-ss-translation-twist">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.11</span>.</span> Let \(E\) be an elliptic curve over \(k\), regarded as a \(k\)-variety, and let
+\(P \in E(\ksep)\).  The translation \(\tau_P\colon E_{\ksep} \to E_{\ksep}\) is an isomorphism of
+varieties, so \((E, \tau_P)\) is a (\(k\)-variety) twist of \(E\), and the identity of \(E\) is
+an isomorphism of twists \((E, \mathrm{id}) \to (E, \tau_P)\).  Since
+\({}^\sigma\tau_P = \tau_{\sigma(P)}\), the cocycle of \((E, \tau_P)\) is
+\[
+\xi^{\tau_P}_\sigma = \tau_P \circ \tau_{-\sigma(P)} = \tau_{P - \sigma(P)}
+= \tau_P \circ \mathrm{id} \circ {}^\sigma\tau_P^{-1},
+\]
+that is, \(\tau_P \cdot 1\), the image of the trivial cocycle under the morphism \(\tau_P\) of
+\([Z^1(k, A)/A]\), as Theorem <a href="#thm-ss-twisting-principle">10.1.8</a> predicts.  The field of definition of \(\tau_P\), however, is \(k(P)\),
+which can be as large as we like.
+</p>
+</div>
+
+<div class="ec-thm ec-example" id="eg-ss-conics">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.12</span>.</span> The automorphism group of \(\PP^1_{\ksep}\) is \(\PGL_2(\ksep)\), so by Corollary <a href="#cor-ss-twisting-bijection">10.1.9</a> the
+twists of \(\PP^1\) are classified by \(H^1(k, \PGL_2)\).  They are the nice curves of genus \(0\) over \(k\)
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Example 4.5.8], that is, the smooth plane conics.  The conic \(C'\) of
+Example <a href="#eg-ss-conic-twist">10.1.6</a> is a non-trivial twist of \(\PP^1_\R\), and the conic \(C_2\) of
+Example <a href="02-varieties.html#eg-var-twisted-conics">2.3.6</a> is a non-trivial twist of \(\PP^1_\Q\), trivialized over
+\(\Q(\sqrt 3)\).  The map \(H^1(k, \PGL_2) \to \Br(k)\) of
+Remark <a href="07-galois-cohomology.html#rem-gc-nonabelian-sequence">7.3.2</a> sends a conic to the class of a quaternion algebra
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Section 4.5.1], an element of \(\Br(k)[2]\) (Section <a href="07-galois-cohomology.html#sec-gc-cup">7.8</a>).  A conic is isomorphic to \(\PP^1\) if and only if
+it has a rational point [<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Proposition 4.5.10].
+</p>
+</div>
+
+<div class="ec-thm ec-question" id="q-ss-conic-twists">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Question 10.1.13</span>.</span> Let \(C' \coloneqq V_+(X^2 + Y^2 + Z^2) \subseteq \PP^2_\Q\).  Describe the groupoid
+\(\operatorname{Tw}_\Q(C')\).  How many elements does \(\lvert \operatorname{Tw}_\Q(C') \rvert\)
+have?  What is the automorphism group of each object?  (Example <a href="#eg-ss-conics">10.1.12</a> identifies the objects.  For
+the automorphism groups, start with \(\Aut(\PP^1_\Q) = \PGL_2(\Q)\).)
+</p>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org75b4d96" class="outline-3">
+<h3 id="org75b4d96"><span class="section-number" id="s10.1.3">10.1.3</span> Twists of objects with more structure</h3>
+<div class="outline-text-3" id="text-1-3">
+<p>
+The same definitions make sense in any category of objects over \(k\) that can be base
+extended.  Let \(\calC/k\) be such a category: for every field \(K \supseteq k\) there is a
+category \(\calC/K\), with a base extension functor \(\calC/k \to \calC/K\),
+\(X \mapsto X_K\), \(\varphi \mapsto \varphi_K\), compatible with composition of extensions.
+Examples are the category \(\mathsf{Var}/k\) of \(k\)-varieties, the category \(\mathsf{Alg}/k\)
+of algebraic groups over \(k\), and the category \(\mathsf{Ell}/k\) of elliptic curves over \(k\)
+with the isogenies as morphisms.  For an object
+\(X\) of \(\calC/k\), a (\(\calC\)) twist of \(X\) is a pair \((Y, \psi)\) of an object \(Y\) of
+\(\calC/k\) and an isomorphism \(\psi\colon Y_{\ksep} \to X_{\ksep}\) in \(\calC/\ksep\).  As
+before, the twists form a groupoid \(\operatorname{Tw}_\calC(X)\), with
+\(\operatorname{Tw}_{\mathsf{Var}}(X) = \operatorname{Tw}_k(X)\), whose morphisms are the
+isomorphisms in \(\calC/k\).
+</p>
+
+<p>
+When the objects are varieties with extra structure and the morphisms are the morphisms of
+varieties preserving it, the proof of Theorem <a href="#thm-ss-twisting-principle">10.1.8</a> applies unchanged,
+with \(\Aut(X_{\ksep})\) replaced by the group \(A\) of automorphisms preserving the structure.
+The cocycle computation is formal, fullness uses that a morphism fixed by \(\Gal_k\) is defined
+over \(k\), and the descent in the essential surjectivity respects the structure.  So there is
+an equivalence \(\operatorname{Tw}_\calC(X) \to [Z^1(k, A)/A]\), and a bijection
+\(\lvert \operatorname{Tw}_\calC(X) \rvert \to H^1(k, A)\).  For an algebraic group,
+these are the automorphisms of algebraic groups.  For an elliptic curve \(E\), they are the
+automorphisms of \(E_{\ksep}\) fixing \(O\), the group \(\Aut(E_{\ksep})\) of
+Theorem <a href="04-ec-algebraic.html#thm-ec-automorphisms">4.7.11</a>.  An (elliptic curve) twist of \(E\) is an elliptic curve \(E'\)
+over \(k\) with \(E'_{\ksep} \cong E_{\ksep}\) as elliptic curves
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition X.5.3], [<a class="ec-cite" href="#bib-Poonen02">Poo02</a>, Section 5].
+</p>
+
+<div class="ec-thm ec-example" id="eg-ss-twisted-gm">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.14</span>.</span> A morphism \(\Gm \to \Gm\) over a field is a unit of the ring \(\ksep[t, t^{-1}]\), so it has the
+form \(t \mapsto ct^n\), and it is a homomorphism exactly when \(c = 1\).  So the automorphisms
+of \(\Gm\) as an algebraic group, over any field, are \(t \mapsto t^{\pm 1}\), and
+\(\Gal_k\) acts trivially on this group of order \(2\).  By Corollary <a href="#cor-ss-twisting-bijection">10.1.9</a>, for \(\mathsf{Alg}\) in
+place of \(\calC\), and Proposition <a href="07-galois-cohomology.html#prop-gc-trivial">7.2.3</a>, the (algebraic group) twists of \(\Gm\)
+are classified by
+\[
+H^1(k, \Z/2\Z) = \Hom_{\mathrm{conts}}(\Gal_k, \Z/2\Z),
+\]
+that is, by the separable quadratic extensions of \(k\), together with the trivial class.
+If \(\operatorname{char} k \neq 2\), this group is \(k^\times/k^{\times 2}\) by
+Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a>, and in characteristic \(2\) it is \(k/\wp(k)\) by
+Remark <a href="07-galois-cohomology.html#rem-gc-artin-schreier">7.4.10</a>.
+</p>
+
+<p>
+These twists are the twisted multiplicative groups \(\Gm^{(d)}\) of
+Example <a href="02-varieties.html#eg-var-one-dim-groups">2.1.8</a>.  Suppose \(\operatorname{char} k \neq 2\) and \(d\) is not a
+square, so that \(L_d = k(\sqrt d)\).  The homomorphism
+\(\psi\colon \Gm^{(d)} \to \Gm\), \((x, y) \mapsto x + \sqrt d\,y\), of the proof of
+Proposition <a href="02-varieties.html#prop-var-twisted-gm">2.1.9</a> is an isomorphism over \(L_d\).  For
+\((x, y) \in \Gm^{(d)}(\ksep)\) and \(\sigma \in \Gal_k\),
+\[
+({}^\sigma\psi)(x, y) = x + \sigma(\sqrt d)\,y = \psi(x, y)^{\chi_d(\sigma)},
+\]
+since \(x - \sqrt d\,y = (x + \sqrt d\,y)^{-1}\) on \(\Gm^{(d)}\), where \(\chi_d\) is the
+quadratic character of Example <a href="07-galois-cohomology.html#eg-gc-quadratic">7.4.8</a>.  So the cocycle
+\(\xi^\psi_\sigma = \psi \circ ({}^\sigma\psi)^{-1}\) is \(t \mapsto t^{\chi_d(\sigma)}\), the class
+\(\chi_d = \delta(d)\).  The twisting principle therefore says that
+\(\Gm^{(d)} \cong \Gm^{(d')}\) exactly when \(d/d' \in k^{\times 2}\), and that
+\(\Gm^{(d)} \not\cong \Gm\) when \(d \notin k^{\times 2}\).  These are
+parts <a href="02-varieties.html#it-var-twisted-gm-twist">2</a> and <a href="02-varieties.html#it-var-twisted-gm-nonsplit">3</a> of
+Proposition <a href="02-varieties.html#prop-var-twisted-gm">2.1.9</a>, and every (algebraic group) twist of \(\Gm\) is of this
+form.  As a variety, \(\Gm\) has the automorphisms \(t \mapsto ct^{\pm 1}\) as well, and its
+(\(k\)-variety) twists also include the affine curves \(x^2 - dy^2 = c\), for \(c \in k^\times\).
+</p>
+</div>
+
+<p>
+The base point matters in \(\mathsf{Ell}/k\).  For \(P \in E(k)\), the translation \(\tau_P\)
+is an isomorphism of \(k\)-varieties \(E \to E\), but it is not an isogeny unless \(P = O\).
+It is, however, an isomorphism of elliptic curves \((E, -P) \to (E, O)\), since
+\(\tau_P(-P) = O\).  So \(((E, -P), (\tau_P)_{\ksep})\) is an (elliptic curve) twist of \((E, O)\),
+and \(\tau_P\) is an isomorphism from it to the trivial twist: moving the base point to
+another rational point does not change the elliptic curve up to isomorphism.  For
+\(P \in E(\ksep)\) not rational, \((E, -P)\) is not an object of \(\mathsf{Ell}/k\).
+</p>
+
+<p>
+If \(\operatorname{char} k \neq 2, 3\), every elliptic curve over \(k\) has a short Weierstrass
+model (Lemma <a href="04-ec-algebraic.html#lem-ec-short-form">4.1.4</a>).  Then, for \(A, B \in k\) with
+\(4A^3 + 27B^2 \neq 0\), let \(E_{A,B}\colon y^2 = x^3 + Ax + B\).  For \(u \in k^\times\), the
+change of variables <a class="ec-eqref" href="04-ec-algebraic.html#mjx-eqn%3Aeq%3Aec-change-of-variables">(4.1.3)</a> with \(r = s = t = 0\),
+\[
+x = u^2x', \qquad y = u^3y',
+\]
+turns \(y'^2 = x'^3 + Ax' + B\) into \(y^2 = x^3 + u^4Ax + u^6B\)
+(Proposition <a href="04-ec-algebraic.html#prop-ec-change-of-variables">4.1.7</a>).  So it defines an isomorphism of elliptic
+curves over \(k\), not just of \(k\)-varieties,
+\[
+\varphi_u\colon E_{A,B} \to E_{u^4A, u^6B}, \qquad (x', y') \mapsto (u^2x', u^3y').
+\]
+By Theorem <a href="04-ec-algebraic.html#thm-ec-weierstrass-model">4.1.6</a> and
+Proposition <a href="04-ec-algebraic.html#prop-ec-change-of-variables">4.1.7</a>, every isomorphism between two short Weierstrass
+curves is one of the \(\varphi_u\).
+</p>
+
+<div class="ec-thm ec-example" id="eg-ss-quadratic-twists">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Example 10.1.15</span>.</span> Let \(E\) be an elliptic curve over \(k\) with \(j(E) \neq 0, 1728\).  In any characteristic,
+\(\Aut(E_{\kbar})\) has order \(2\) by Theorem <a href="04-ec-algebraic.html#thm-ec-automorphisms">4.7.11</a>,
+so it is \(\{\pm 1\}\).  Both \([1]\) and \([-1]\) are defined over \(k\), so
+\(\Aut(E_{\ksep}) = \{\pm 1\}\), with the trivial action of \(\Gal_k\).  So the (elliptic curve)
+twists of \(E\) are classified by \(H^1(k, \{\pm 1\}) = \Hom_{\mathrm{conts}}(\Gal_k, \{\pm 1\})\).
+</p>
+
+<p>
+Suppose \(\operatorname{char} k \neq 2\).  Then \(\{\pm 1\} = \mu_2(\ksep)\) as \(\Gal_k\)-modules,
+and part <a href="07-galois-cohomology.html#it-gc-kummer-h1">2</a> of Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a> gives an isomorphism
+\(\delta\colon k^\times/k^{\times 2} \to H^1(k, \mu_2)\), with \(\delta(d) = \chi_d\).  So the
+twists of \(E\) are indexed by \(k^\times/k^{\times 2}\).  In characteristic \(2\), Remark
+<a href="07-galois-cohomology.html#rem-gc-artin-schreier">7.4.10</a> gives \(k/\wp(k)\) instead.
+</p>
+
+<p>
+Suppose moreover \(\operatorname{char} k \neq 3\), so that \(E\) has a short Weierstrass model.
+Then the class of \(d\) is the quadratic twist \(E^{(d)}\) of Definition <a href="04-ec-algebraic.html#def-ec-quadratic-twist">4.1.9</a>.  Indeed,
+for \(E = E_{A,B}\), the isomorphism
+\[
+\psi\colon E^{(d)}_{\ksep} \to E_{\ksep}, \qquad (x, y) \mapsto (d^{-1}x, d^{-3/2}y),
+\]
+is \(\varphi_u\) with \(u = d^{-1/2}\), and it satisfies
+\[
+({}^\sigma\psi)(x, y) = \bigl(d^{-1}x, \sigma(d^{-3/2})\,y\bigr) = \bigl(d^{-1}x, \chi_d(\sigma)\,d^{-3/2}y\bigr)
+= [\chi_d(\sigma)](\psi(x, y)),
+\]
+as \(\sigma(d^{-3/2}) = d^{-2} \cdot \sigma(\sqrt d)\).  So \(\xi^\psi_\sigma = [\chi_d(\sigma)]\), the class
+\(\delta(d)\).  This explains the computation after Definition <a href="04-ec-algebraic.html#def-ec-quadratic-twist">4.1.9</a>: \(E^{(d)}\)
+and \(E^{(d')}\) are isomorphic over \(k\) exactly when \(d/d' \in k^{\times 2}\), and every twist of
+\(E\) is one of them.  For \(j(E) = 0\) or \(1728\), the group \(\Aut(E_{\ksep})\) is larger (most of all in
+characteristic \(2\) and \(3\)), and so is the set of twists.
+</p>
+</div>
+
+<div class="ec-thm ec-question" id="q-ss-twists-ell">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Question 10.1.16</span>.</span> Let \(k = \Q\) and \(E = E_{A,B}\).  Describe the groupoid \(\operatorname{Tw}_{\mathsf{Ell}}(E)\),
+separately for \(j(E) \neq 0, 1728\), for \(j(E) = 1728\) and for \(j(E) = 0\).
+</p>
+<ol class="org-ol">
+<li><a id="it-ss-twists-ell-classes"></a> How many elements does \(\lvert \operatorname{Tw}_{\mathsf{Ell}}(E) \rvert\)
+have?  Give an
+equation for a representative of each.</li>
+<li><a id="it-ss-twists-ell-aut"></a> What is the automorphism group of each object?</li>
+<li><a id="it-ss-twists-ell-field"></a> For each representative \(E'\), choose an isomorphism
+\(\psi\colon E'_{\Qbar} \to E_{\Qbar}\) and find its field of definition.  How does it change
+when \(\psi\) is replaced by \(\alpha \circ \psi\), with \(\alpha \in \Aut(E_{\Qbar})\)?  Is there a
+smallest field over which \(E'\) and \(E\) become isomorphic?</li>
+</ol>
+<p>
+(Use Theorem <a href="04-ec-algebraic.html#thm-ec-automorphisms">4.7.11</a> and Corollary <a href="07-galois-cohomology.html#cor-gc-kummer">7.4.6</a>.)
+</p>
+</div>
+
+<p>
+As a variety, \(E\) has many more twists, its (\(k\)-variety) twists: \(\Aut\) of the curve \(E_{\ksep}\) contains the
+translations, and is \(E(\ksep) \rtimes \Aut(E_{\ksep})\).  These twists
+include the curves of genus \(1\) with no rational point whose Jacobian is \(E\), the torsors
+under \(E\), which are the subject of [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section X.3].
+</p>
+</div>
+</div>
+
+<div id="outline-container-org49d3b2c" class="outline-3">
+<h3 id="org49d3b2c"><span class="section-number" id="s10.1.4">10.1.4</span> The groupoid of elliptic curves and nodal cubics</h3>
+<div class="outline-text-3" id="text-1-4">
+<p>
+In this subsection \(\operatorname{char} k \neq 2, 3\).  We consider the groupoid
+\(\calY(1)(k)\) whose objects are the elliptic curves over \(k\) and whose morphisms are the
+isomorphisms of elliptic curves.  It is the core of \(\mathsf{Ell}/k\): it has the same
+objects, but only the isogenies that are isomorphisms.  It is not a full subcategory.  We
+enlarge it by the nodal cubics of Proposition <a href="04-ec-algebraic.html#prop-ec-singular-group">4.2.11</a>.
+</p>
+
+<div class="ec-thm ec-definition" id="def-ss-moduli-groupoids">
+<p><span class="ec-thm-head"><span class="ec-thm-name">Definition 10.1.17</span>.</span> </p>
+<ol class="org-ol">
+<li><a id="it-ss-x1"></a> The groupoid \(\calX(1)(k)\) has as objects are the pairs \((C, O)\) of a
+Weierstrass cubic <a class="ec-eqref" href="04-ec-algebraic.html#mjx-eqn%3Aeq%3Aec-weierstrass">(4.1.1)</a> over \(k\) that is smooth or has a node, and
+\(O = (0 : 1 : 0)\), and as morphisms \((C, O) \to (C', O')\) the isomorphisms of
+\(k\)-varieties \(C \to C'\) sending \(O\) to \(O'\).</li>
+<li><a id="it-ss-p46"></a> The groupoid \(\calP(4, 6)(k)\) has as objects the pairs
+\((A, B) \in k^2 \setminus \{(0, 0)\}\), and as morphisms \((A, B) \to (A', B')\) the
+\(u \in k^\times\) with \((A', B') = (u^4A, u^6B)\), composed by multiplication.</li>
+</ol>
+</div>
+
+<p>
+By Theorem <a href="04-ec-algebraic.html#thm-ec-weierstrass-model">4.1.6</a>, \(\calY(1)(k)\) is equivalent to the full subgroupoid of
+\(\calX(1)(k)\) on the smooth cubics.  The curve \(y^2 = x^3 + Ax + B\) has a node exactly when
+\(4A^3 + 27B^2 = 0\) and \((A, B) \neq (0, 0)\), and a cusp when \(A = B = 0\).  The
+\(j\)-invariant of Lemma <a href="04-ec-algebraic.html#lem-ec-short-form">4.1.4</a> extends to
+\[
+j(A, B) \coloneqq \left(1728 \cdot 4A^3 : 4A^3 + 27B^2\right) \in \PP^1(k),
+\]
+with \(j = \infty\) exactly at the nodal cubics, and it is unchanged by \((A, B) \mapsto (u^4A, u^6B)\).
+</p>
+
+<div class="ec-thm ec-question" id="q-ss-moduli-groupoid">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Question 10.1.18</span>.</span> Let \(\operatorname{char} k \neq 2, 3\).
+</p>
+<ol class="org-ol">
+<li><a id="it-ss-moduli-equivalence"></a> Show that \((A, B) \mapsto E_{A,B}\colon y^2 = x^3 + Ax + B\) and
+\(u \mapsto \varphi_u\) define an equivalence of categories
+\(\calP(4, 6)(k) \to \calX(1)(k)\), and that it restricts to an equivalence from the full
+subgroupoid on the pairs with \(4A^3 + 27B^2 \neq 0\) to \(\calY(1)(k)\).  For the nodal
+cubics you need that every isomorphism of pointed nodal cubics is a change of variables
+<a class="ec-eqref" href="04-ec-algebraic.html#mjx-eqn%3Aeq%3Aec-change-of-variables">(4.1.3)</a>.  Prove it by computing the spaces of functions with
+poles only at \(O\) on the normalization \(\PP^1\).</li>
+<li><a id="it-ss-moduli-decomposition"></a> Show that
+\[
+   \calX(1)(k) \simeq \coprod_{j \in \PP^1(k)} \operatorname{Tw}_{\calX(1)}(E_j),
+   \]
+where \(E_j\) is any object of \(\calX(1)(k)\) with \(j\)-invariant \(j\), for example
+\(E_\infty\colon y^2 = x^3 - 27x + 54 = (x - 3)^2(x + 6)\).</li>
+<li><a id="it-ss-moduli-nodal"></a> Show that \(\Aut(E_{\infty,\ksep}) = \{\pm 1\}\), that the (pointed cubic) twists of
+\(E_\infty\) are classified by \(k^\times/k^{\times 2}\), and that the nonsingular part of the
+twist by \(d\) is \(\Gm^{(d)}\) (Proposition <a href="04-ec-algebraic.html#prop-ec-singular-group">4.2.11</a>).  Which twists have
+split nodes?</li>
+</ol>
+</div>
+
+<div class="ec-thm ec-remark" id="rem-ss-weighted-projective-line">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Remark 10.1.19</span>.</span> The pairs \((A, B) \in \kbar^2 \setminus \{(0, 0)\}\) up to \((A, B) \sim (u^4A, u^6B)\), with
+\(u \in \kbar^\times\), are the \(\kbar\)-points of the weighted projective line \(\PP(4, 6)\), and \(j\colon \PP(4, 6) \to \PP^1\) is the map above.
+Over \(k\), the set \(\lvert \calP(4, 6)(k) \rvert\) is finer than the \(k\)-points of
+\(\PP(4, 6)\), and the groupoid remembers the automorphisms as well: it is the groupoid of
+\(k\)-points of the quotient of \(\AA^2 \setminus \{(0, 0)\}\) by \(\Gm\) acting with weights
+\(4\) and \(6\).  That a \(k\)-point of this quotient is just a pair \((A, B)\) over \(k\),
+rather than a \(\Gm\)-torsor with extra data, reflects \(H^1(k, \Gm) = 1\)
+(Theorem <a href="07-galois-cohomology.html#thm-gc-hilbert-90">7.4.2</a>).  Part <a href="#it-ss-moduli-decomposition">2</a> of
+Question <a href="#q-ss-moduli-groupoid">10.1.18</a> says that \(j\) sees only the \(\ksep\)-isomorphism class: the
+fibers of \(j\) on \(k\)-points are the twists.  We return to this point of view with the
+modular curves of Chapter <a href="15-modular-curves.html">15</a>.
+</p>
+</div>
+</div>
+</div>
+</div>
+
+<div id="outline-container-org3c48ea2" class="outline-2 ec-references">
+<h2 id="org3c48ea2">References</h2>
+<div class="outline-text-2" id="text-org3c48ea2">
+<dl class="ec-bibliography">
+<dt id="bib-Grothendieck-ega4-2">[Gro65]</dt>
+<dd>Alexander Grothendieck. &ldquo;Éléments de géométrie algébrique : IV. Étude locale des schémas et des morphismes de schémas, II&rdquo;. In: <i>Publications Mathématiques de l'IHÉS</i> 24 (1965), pp. 5&ndash;231. <a href="https://doi.org/10.1007/BF02684322">doi:10.1007/BF02684322</a>.</dd>
+<dt id="bib-Poonen02">[Poo02]</dt>
+<dd>Bjorn Poonen. <i>The Selmer group, the Shafarevich&ndash;Tate group, and the weak Mordell&ndash;Weil theorem</i>. 2002. Lecture notes, Arizona Winter School 1999, February 20, 2002 version.</dd>
+<dt id="bib-Poonen2017">[Poo17]</dt>
+<dd>Bjorn Poonen. <i>Rational points on varieties</i>. Vol. 186. Graduate Studies in Mathematics. American Mathematical Society, Providence, RI, 2017. <a href="https://doi.org/10.1090/gsm/186">doi:10.1090/gsm/186</a>.</dd>
+<dt id="bib-Silverman09">[Sil09]</dt>
+<dd>Joseph H. Silverman. <i>The arithmetic of elliptic curves</i>. Second. Vol. 106. Graduate Texts in Mathematics. Springer, Dordrecht, 2009. <a href="https://doi.org/10.1007/978-0-387-09494-6">doi:10.1007/978-0-387-09494-6</a>.</dd>
+</dl>
+</div>
+</div>
 </div>
 <div id="postamble" class="status">
 <nav class="ec-pager ec-pager-bottom" aria-label="Chapters"><a class="ec-pager-prev" rel="prev" href="09-integral-points.html"><span class="ec-pager-label">Previous</span><span class="ec-pager-title">9. Integral points</span></a><a class="ec-pager-next" rel="next" href="11-complex-multiplication.html"><span class="ec-pager-label">Next</span><span class="ec-pager-title">11. Complex multiplication</span></a></nav>

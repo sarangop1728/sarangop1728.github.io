@@ -6,7 +6,7 @@
 %% ---- preamble ----
 %% ======================================================================
 %% Canonical preamble - Santiago Arango-Piñeros
-%% Source of truth: ~/Dropbox/templates/preamble.tex
+%% Source of truth: ~/Dropbox/work/templates/preamble.tex
 %% Copied into new projects by /newpaper. Fix things HERE, not only in the
 %% project copy that happened to surface the problem.
 %%
@@ -886,7 +886,7 @@ breaklinks=true}
 \AddToShipoutPictureFG*{%
   \put(\LenToUnit{1.1cm},\LenToUnit{.5\paperheight}){%
     \rotatebox{90}{\makebox[0pt][c]{\small\sffamily\color{black!50}%
-      DRAFT \textemdash{} last edited November 17, 2026}}}}
+      DRAFT \textemdash{} last edited December 1, 2026}}}}
 
 %% ---- shared machinery of the worksheets ----
 
@@ -5698,18 +5698,18 @@ points, so $a_5 = -1$.
 Let $p \geq 5$. For $d \in \Qp^\times$ and $E\colon y^2 = x^3 + a_2x^2 + a_4x + a_6$, the
 \defi{quadratic twist} of $E$ by $d$ is
 \[
-E^d\colon y^2 = x^3 + da_2x^2 + d^2a_4x + d^3a_6.
+E^{(d)}\colon y^2 = x^3 + da_2x^2 + d^2a_4x + d^3a_6.
 \]
 \begin{enumerate}
   \item\label{reduction:it:change-twist} Show that $(x, y) \mapsto (dx, d^{3/2}y)$ is an isomorphism
-        $E \to E^d$ over $\Qp(\sqrt d)$, and that $\Delta(E^d) = d^6\Delta(E)$,
-        $c_4(E^d) = d^2c_4(E)$ and $j(E^d) = j(E)$.
+        $E \to E^{(d)}$ over $\Qp(\sqrt d)$, and that $\Delta(E^{(d)}) = d^6\Delta(E)$,
+        $c_4(E^{(d)}) = d^2c_4(E)$ and $j(E^{(d)}) = j(E)$.
 \begin{solution}
 If $y^2 = x^3 + a_2x^2 + a_4x + a_6$, then
 \[
 (d^{3/2}y)^2 = d^3y^2 = (dx)^3 + da_2(dx)^2 + d^2a_4(dx) + d^3a_6,
 \]
-so the image lies on $E^d$, and $(x, y) \mapsto (x/d, d^{-3/2}y)$ is the inverse. This is
+so the image lies on $E^{(d)}$, and $(x, y) \mapsto (x/d, d^{-3/2}y)$ is the inverse. This is
 a change of variables with $u = d^{-1/2}$, which multiplies $\Delta$ by $u^{-12} = d^6$
 and $c_4$ by $u^{-4} = d^2$ \cite{Silverman09}*{Table~3.1}. Hence $j = c_4^3/\Delta$ is
 unchanged.
@@ -5737,19 +5737,19 @@ $a_p(E^\varepsilon) = -1$. Over the unramified extension $\Qp(\sqrt\varepsilon)$
 residue field is $\F_{p^2}$, the two curves become isomorphic, and both have split
 multiplicative reduction there.
 \end{solution}
-  \item\label{reduction:it:change-ramified} Show that $E^p\colon y^2 = x^3 + px^2 + p^4$ has additive
+  \item\label{reduction:it:change-ramified} Show that $E^{(p)}\colon y^2 = x^3 + px^2 + p^4$ has additive
         reduction. Over which quadratic extension of $\Qp$ does it acquire multiplicative
         reduction? Show that it has good reduction over no finite extension of $\Qp$.
 \begin{solution}
 \ans{Additive. Multiplicative over $\Qp(\sqrt p)$. Never good.}
 By \ref{reduction:it:change-twist},
 \[
-v(\Delta(E^p)) = 6 + 1 = 7 < 12, \qquad v(c_4(E^p)) = v(16p^2) = 2 > 0,
+v(\Delta(E^{(p)})) = 6 + 1 = 7 < 12, \qquad v(c_4(E^{(p)})) = v(16p^2) = 2 > 0,
 \]
 so the equation is minimal, with additive reduction. Its reduction is $y^2 = x^3$. Over
-$\Qp(\sqrt p)$, $E^p \cong E$ by \ref{reduction:it:change-twist}, and $E$ keeps its multiplicative
+$\Qp(\sqrt p)$, $E^{(p)} \cong E$ by \ref{reduction:it:change-twist}, and $E$ keeps its multiplicative
 reduction by \cref{reduction:prop:extensions}. Finally $v(j) = 3v(c_4) - v(\Delta) = -1$ for $E$, and
-hence for $E^p$, so $j(E^p) \notin \Zp$ and $E^p$ has good reduction over no finite
+hence for $E^{(p)}$, so $j(E^{(p)}) \notin \Zp$ and $E^{(p)}$ has good reduction over no finite
 extension (\cref{reduction:prop:potential}).
 \end{solution}
   \item\label{reduction:it:change-six} Let $E_3\colon y^2 = x^3 + p$, and let $L$ be a finite
@@ -11410,6 +11410,639 @@ Silverman gives $784$ curves with good reduction outside $\{2, 3\}$, from older 
 \cite{Silverman09}*{Example~IX.6.1.1}, and Cremona's tables list $752$. His proof of
 Shafarevich's theorem does not use Legendre form, so it reaches all of them: it turns each
 curve into an $S$-integral point on one of finitely many curves $Y^2 = X^3 + 27C$.
+\end{solremark}
+\end{solution}
+\end{enumerate}
+\end{problem}
+
+\bigskip
+
+\part[Mordell's equation]{The curve $y^2 = x^3 + D$}
+\label{mordell:part}
+\noindent
+Many of the general results on the arithmetic of elliptic curves were first noticed and tested
+on the curves $y^2 = x^3 + D$ \cite{Silverman09}*{\S IX.7}. This worksheet does the same with
+their integral points: how many there can be, how to find them all, how large they can be, and
+where they come from. Each problem is based on an exercise of
+\cite{Silverman09}*{Chapter~IX}, restructured around one idea.
+
+
+\subsection*{Standing notation}
+\begin{itemize}
+  \item For a nonzero integer $D$, the elliptic curve $E_D\colon y^2 = x^3 + D$ over $\Q$, with
+        point at infinity $O$.
+  \item The \defi{integral points} of $E_D$: the rational points $(x, y)$ with $x, y \in \Z$.
+\end{itemize}
+
+\section{Many integral points}
+\label{mordell:sec:many}
+
+\Cref{mordell:prob:many} is based on \cite{Silverman09}*{Exercise~9.3(a), (b)}, worked out on the
+curve $E_{-2}$. Whether a rational point is integral depends on the equation, and a
+change of coordinates can make any finite set of rational points integral. Heights measure what
+this costs. The following corollaries are the case of $E_D$ over $\Q$ of Siegel's theorem, of
+the Lutz--Nagell theorem, and of the theorem of N\'eron and Tate on the canonical height.
+
+\begin{wscorollary}[{Siegel \cite{Silverman09}*{Corollary~IX.3.2.1}}]
+\label{mordell:cor:siegel}
+For every nonzero integer $D$, the curve $E_D$ has only finitely many integral points.
+\end{wscorollary}
+
+\begin{wsdefinition}[Counting integral points]
+\label{mordell:def:count}
+For a nonzero integer $D$, let $N(D)$ be the number of integral points of $E_D$. It is finite
+by \cref{mordell:cor:siegel}.
+\end{wsdefinition}
+
+\begin{wscorollary}[{Lutz--Nagell \cite{Silverman09}*{Corollary~VIII.7.2(a)}}]
+\label{mordell:cor:lutz-nagell}
+Let $D$ be a nonzero integer, and let $Q \neq O$ be a torsion point of $E_D(\Q)$. Then $Q$ is
+an integral point of $E_D$.
+\end{wscorollary}
+
+\begin{wsdefinition}[{The height of a rational number \cite{Silverman09}*{\S VIII.5}}]
+\label{mordell:def:height}
+The \defi{height} of a rational number $a/e$ in lowest terms is
+$H(a/e) \coloneqq \max(\lvert a \rvert, \lvert e \rvert)$.
+\end{wsdefinition}
+
+\begin{wscorollary}[{The canonical height \cite{Silverman09}*{Theorem~VIII.9.3(b), (d), (e)}}]
+\label{mordell:cor:canonical}
+Let $D$ be a nonzero integer. There are a function $\hat h\colon E_D(\Q) \to \R_{\geq 0}$ and
+a constant $c \geq 0$ such that, for every rational point $Q \neq O$ of $E_D$ and every
+integer $n$,
+\[
+\hat h(nQ) = n^2\,\hat h(Q) \quad\text{and}\quad \log H(x(Q)) \leq 2\hat h(Q) + c.
+\]
+\end{wscorollary}
+
+\begin{problem}[Clearing denominators]
+\label{mordell:prob:many}
+Let $P \coloneqq (3, 5)$, a rational point of $E_{-2}$.
+\begin{enumerate}
+  \item\label{mordell:it:many-double} Compute $2P$, and show that $P$ has infinite order.
+\begin{solution}
+\ans{$2P = (129/100, -383/1000)$ is not integral, so $2P$ and $P$ are not torsion points.}
+The tangent line to $E_{-2}$ at $P$ has slope $3x^2/(2y) = 27/10$. So
+\[
+x(2P) = \Bigl(\frac{27}{10}\Bigr)^2 - 2 \cdot 3 = \frac{129}{100}, \qquad
+y(2P) = -\Bigl(\frac{27}{10}\Bigl(\frac{129}{100} - 3\Bigr) + 5\Bigr) = -\frac{383}{1000}.
+\]
+By \cref{mordell:cor:lutz-nagell}, $2P$ is not a torsion point. So $P$ is not a torsion point.
+\end{solution}
+  \item\label{mordell:it:many-scale} Let $u \geq 1$ be an integer. Show that
+        $\varphi_u(x, y) \coloneqq (u^2x, u^3y)$ maps the rational points of $E_{-2}$ other than
+        $O$ injectively to rational points of $E_{-2u^6}$, and that $\varphi_u(Q)$ is an
+        integral point if and only if $u^2x(Q) \in \Z$. Find four integral points of
+        $E_{-2 \cdot 10^6}$. The code below shows that there are no others.
+\begin{magma}
+pts := IntegralPoints(EllipticCurve([0, -2*10^6]));
+2*#pts;
+// 4
+\end{magma}
+        \Magma\ computes one integral point of each pair $\pm Q$, and no integral point of
+        this curve has $y = 0$. So the code prints the number of integral points.
+\begin{solution}
+\ans{$\varphi_{10}(\pm P) = (300, \pm 5000)$ and $\varphi_{10}(\pm 2P) = (129, \mp 383)$.}
+If $y^2 = x^3 - 2$, then $(u^3y)^2 = (u^2x)^3 - 2u^6$. So $\varphi_u(Q)$ is a rational point of
+$E_{-2u^6}$, and $\varphi_u$ is injective because $u \neq 0$. If $\varphi_u(Q)$ is integral,
+then $u^2x(Q) \in \Z$. Conversely, suppose that $u^2x(Q) \in \Z$. Then $u^3y(Q)$ is a rational
+number whose square $(u^2x(Q))^3 - 2u^6$ is an integer. So $u^3y(Q) \in \Z$.
+
+For $u = 10$, the rational points $\pm P$ and $\pm 2P$ have $u^2x \in \{300, 129\}$. So
+$(300, \pm 5000)$ and $(129, \pm 383)$ are integral points of $E_{-2 \cdot 10^6}$. By the code,
+$N(-2 \cdot 10^6) = 4$.
+\end{solution}
+  \item\label{mordell:it:many-unbounded} For $n \geq 1$, write $x(nP) = a_n/e_n$ in lowest terms, with
+        $e_n \geq 1$. For $k \geq 1$, let
+        \[
+        u_k \coloneqq \lcm(e_1, \dots, e_k) \quad\text{and}\quad D_k \coloneqq -2u_k^6.
+        \]
+        Show that $N(D_k) \geq 2k$. So $N(D)$ is unbounded.
+\begin{solution}
+\ans{The $2k$ rational points $nP$ with $0 < \lvert n \rvert \leq k$ become integral.}
+By \ref{mordell:it:many-double}, $P$ has infinite order. So the rational points $nP$ with
+$0 < \lvert n \rvert \leq k$ are $2k$ distinct rational points of $E_{-2}$, none equal to
+$O$. Since $x(-nP) = x(nP)$ and $e_n$ divides $u_k$, we have $u_k^2x(nP) \in \Z$ for each of
+them. By \ref{mordell:it:many-scale}, their images under $\varphi_{u_k}$ are $2k$ distinct integral
+points of $E_{D_k}$.
+\end{solution}
+  \item\label{mordell:it:many-log} The code below lists $e_1, \dots, e_5$.
+\begin{magma}
+E := EllipticCurve([0, -2]);
+P := E![3, 5];
+[ Denominator((n*P)[1]) : n in [1..5] ];
+// [ 1, 100, 29241, 58675600, 160280942564521 ]
+\end{magma}
+        Use \cref{mordell:cor:canonical} to show that there is a constant $C > 0$ with
+        $\log\lvert D_k \rvert \leq Ck^3$ for all $k \geq 1$. Deduce that there is a constant
+        $c' > 0$ such that
+        \[
+        N(D) \geq c'\,(\log\lvert D \rvert)^{1/3}
+        \]
+        for infinitely many integers $D$.\hint{why do the $D_k$ take infinitely many values?}
+\begin{solution}
+\ans{$\log e_n \leq 2n^2\hat h(P) + c$, so $\log u_k \leq (2\hat h(P) + c)k^3$.}
+By \cref{mordell:cor:canonical},
+\[
+\log e_n \leq \log H(x(nP)) \leq 2\hat h(nP) + c = 2n^2\hat h(P) + c.
+\]
+A least common multiple is at most the product, and $n^2 \leq k^2$ for $n \leq k$. So
+\[
+\log u_k \leq \sum_{n = 1}^k \log e_n \leq 2\hat h(P)k^3 + ck \leq (2\hat h(P) + c)k^3.
+\]
+Hence $\log\lvert D_k \rvert = \log 2 + 6\log u_k \leq Ck^3$ with
+$C \coloneqq \log 2 + 12\hat h(P) + 6c$. By \ref{mordell:it:many-unbounded},
+\[
+N(D_k) \geq 2k \geq 2C^{-1/3}(\log\lvert D_k \rvert)^{1/3}.
+\]
+If the $D_k$ took only finitely many values, one value $D$ would equal $D_k$ for infinitely
+many $k$, and $N(D) \geq 2k$ for all of them. This contradicts \cref{mordell:cor:siegel}. So the
+inequality holds for infinitely many integers $D$, with $c' \coloneqq 2C^{-1/3}$.
+\begin{solremark}
+In the listing, the number of digits of $e_n$ grows like $n^2$, as the canonical height
+predicts. With $r$ independent rational points in place of $P$, the same argument applied to
+the combinations $n_1P_1 + \dots + n_rP_r$ with $\lvert n_i \rvert \leq k$ gives the exponent
+$r/(r + 2)$ in place of $1/3$ \cite{Silverman09}*{Exercise~9.3(d)}. The integers $D_k$ are
+divisible by large sixth powers. Whether $N(D)$ is unbounded for sixth-power-free $D$ is an
+open problem \cite{Silverman09}*{Exercise~9.3(c)}.
+\end{solremark}
+\end{solution}
+\end{enumerate}
+\end{problem}
+
+
+\section{Unique factorization}
+\label{mordell:sec:ufd}
+
+\Cref{mordell:prob:ufd} is based on \cite{Silverman09}*{Exercise~9.11(b)}. It extends the proof of
+Fermat's theorem on $y^2 = x^3 - 2$, which works in the ring $\Z[\sqrt{-2}]$
+\cite{Silverman09}*{Proposition~IX.7.1(b)}: in a principal ideal domain, two coprime elements
+whose product is a cube are cubes, up to units. The five primes are treated at once.
+
+\begin{wsproposition}[Class number one]
+\label{mordell:prop:ring}
+Let $d$ be a positive squarefree integer, and let $\calO_d$ be the ring of integers of
+$\Q(\sqrt{-d})$. Then $\calO_d$ is a principal ideal domain if and only if
+\[
+d \in \{1, 2, 3, 7, 11, 19, 43, 67, 163\}.
+\]
+The $d$ in this list with $d \equiv 3 \pmod 8$ are $3$ and the primes
+$p \in \{11, 19, 43, 67, 163\}$. For these primes $p$,
+\[
+\calO_p = \Z\Bigl[\frac{1 + \sqrt{-p}}{2}\Bigr].
+\]
+\end{wsproposition}
+
+\begin{problem}[The equation $y^2 = x^3 - p$]
+\label{mordell:prob:ufd}
+Let $p \in \{11, 19, 43, 67, 163\}$, so that $p \equiv 3 \pmod 8$, and let $R \coloneqq \calO_p$,
+a principal ideal domain by \cref{mordell:prop:ring}. Let $x, y \in \Z$ with $y^2 = x^3 - p$.
+\begin{enumerate}
+  \item\label{mordell:it:ufd-coprime} Show that $R^\times = \{\pm 1\}$, that $x$ is odd, and that $p$
+        does not divide $x$. Deduce that every common divisor of $y + \sqrt{-p}$ and
+        $y - \sqrt{-p}$ in $R$ is a unit.\hint{the norm of a common divisor divides $4p$ and
+        $x^3$.}
+\begin{solution}
+\ans{A common divisor has norm dividing $\gcd(4p, x^3) = 1$.}
+For $\alpha = (a + b\sqrt{-p})/2 \in R$, let $\bar\alpha \coloneqq (a - b\sqrt{-p})/2$. The norm
+of $\alpha$ is
+\[
+\Nm(\alpha) \coloneqq \alpha\bar\alpha = \frac{a^2 + pb^2}{4}.
+\]
+It is a nonnegative integer, and $\Nm(\alpha\beta) = \Nm(\alpha)\Nm(\beta)$.
+
+If $\alpha\beta = 1$, then $\Nm(\alpha)\Nm(\beta) = 1$, so $\Nm(\alpha) = 1$. Then
+$a^2 + pb^2 = 4$ with $p \geq 11$, so $b = 0$ and $\alpha = a/2 = \pm 1$.
+
+If $x$ were even, then $y^2 = x^3 - p \equiv -p \equiv 5 \pmod 8$. This is impossible, since
+the squares modulo $8$ are $0$, $1$ and $4$. If $p$ divided $x$, then $p$ would divide $y^2$
+and $y$, and $p^2$ would divide $x^3 - y^2 = p$.
+
+Let $\delta \in R$ divide $y + \sqrt{-p}$ and $y - \sqrt{-p}$. Then $\delta$ divides their
+difference $2\sqrt{-p}$, so $\Nm(\delta)$ divides $\Nm(2\sqrt{-p}) = 4p$. Also $\Nm(\delta)$
+divides $\Nm(y + \sqrt{-p}) = y^2 + p = x^3$. Since $\gcd(x, 2p) = 1$, $\Nm(\delta) = 1$, and
+$\delta = \pm 1$.
+\end{solution}
+  \item\label{mordell:it:ufd-cube} Show that $y + \sqrt{-p} = \alpha^3$ for some
+        $\alpha = (a + b\sqrt{-p})/2 \in R$. Use the identity
+        \[
+        (a + b\sqrt{-p})^3 = a(a^2 - 3pb^2) + b(3a^2 - pb^2)\sqrt{-p}
+        \]
+        to deduce that
+        \begin{equation}
+        \label{mordell:eq:ufd-norm}
+        b\,(3a^2 - pb^2) = 8, \qquad x = \frac{a^2 + pb^2}{4}, \qquad
+        y = \frac{a(a^2 - 3pb^2)}{8}.
+        \end{equation}
+\begin{solution}
+\ans{Coprime factors of a cube are cubes up to units, and $\pm 1$ are cubes.}
+The ring $R$ is a principal ideal domain, so it has unique factorization. By
+\ref{mordell:it:ufd-coprime}, no prime of $R$ divides both $y + \sqrt{-p}$ and $y - \sqrt{-p}$. Their
+product is $y^2 + p = x^3$. So in the factorization of $y + \sqrt{-p}$ every prime appears with
+exponent divisible by $3$, and $y + \sqrt{-p} = \varepsilon\alpha_0^3$ with
+$\varepsilon \in R^\times = \{\pm 1\}$. Take $\alpha \coloneqq \varepsilon\alpha_0$.
+
+By the identity, $8(y + \sqrt{-p}) = a(a^2 - 3pb^2) + b(3a^2 - pb^2)\sqrt{-p}$. Comparing the
+coefficients of $1$ and $\sqrt{-p}$ gives the equations for $y$ and for $b$ in
+\eqref{mordell:eq:ufd-norm}. Taking norms,
+$x^3 = \Nm(\alpha)^3$ with $x$ and $\Nm(\alpha)$ real, so $x = \Nm(\alpha)$.
+\end{solution}
+  \item\label{mordell:it:ufd-solve} Show that \eqref{mordell:eq:ufd-norm} forces one of
+        \[
+        b = 1,\ 3a^2 = p + 8; \qquad b = -1,\ 3a^2 = p - 8; \qquad
+        b = 2,\ a = 2a',\ 3a'^2 = p + 1.
+        \]
+        Find all the integer solutions of $y^2 = x^3 - p$ for the five primes, and compare
+        with the code below.\hint{if $b$ is even, so is $a$. Write $a = 2a'$ and $b = 2b'$.}
+\begin{magma}
+for p in [11, 19, 43, 67, 163] do
+  pts := IntegralPoints(EllipticCurve([0, -p]));
+  p, [ Q[1] : Q in pts ];
+end for;
+// 11 [ 3, 15 ]
+// 19 [ 7 ]
+// 43 []
+// 67 [ 23 ]
+// 163 []
+\end{magma}
+        \Magma\ computes one integral point of each pair $\pm Q$, and the code prints its
+        $x$-coordinate.
+\begin{solution}
+\ans{$(3, \pm 4)$ and $(15, \pm 58)$ for $p = 11$, $(7, \pm 18)$ for $19$, and $(23, \pm 110)$ for $67$.}
+By \eqref{mordell:eq:ufd-norm}, $b$ divides $8$. If $b$ is odd, then $b = \pm 1$ and
+$3a^2 - p = \pm 8$. If $b$ is even, then $a$ is even. Write $a = 2a'$ and $b = 2b'$. Then
+$8 = 2b'(12a'^2 - 4pb'^2)$, that is, $b'(3a'^2 - pb'^2) = 1$. So $b' = \pm 1$ and
+$3a'^2 = p \pm 1$. The case $3a'^2 = p - 1$ is impossible: $p - 1 \equiv 2 \pmod 4$, and
+$3a'^2$ is $0$ or $3$ modulo $4$.
+
+So a solution exists only if one of $(p + 8)/3$, $(p - 8)/3$, $(p + 1)/3$ is a square.
+Conversely, each pair $(a, b)$ in the list gives the solution $(x, y)$ of \eqref{mordell:eq:ufd-norm},
+and $(-a, b)$ gives $(x, -y)$. For $p = 43$ and $p = 163$ there is no solution.
+\par\medskip
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$p$ & $(p + 8)/3$ & $(p - 8)/3$ & $(p + 1)/3$ & $(a, b)$ & $(x, y)$ \\
+\midrule
+$11$ & $19/3$ & $1 = 1^2$ & $4 = 2^2$ & $(\pm 1, -1)$, $(\pm 4, 2)$ & $(3, \mp 4)$, $(15, \mp 58)$ \\
+$19$ & $9 = 3^2$ & $11/3$ & $20/3$ & $(\pm 3, 1)$ & $(7, \mp 18)$ \\
+$43$ & $17$ & $35/3$ & $44/3$ & & \\
+$67$ & $25 = 5^2$ & $59/3$ & $68/3$ & $(\pm 5, 1)$ & $(23, \mp 110)$ \\
+$163$ & $57$ & $155/3$ & $164/3$ & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\medskip
+For example, for $p = 67$ and $(a, b) = (5, 1)$, $x = (25 + 67)/4 = 23$ and
+$y = 5(25 - 201)/8 = -110$. The code finds the same $x$-coordinates.
+\end{solution}
+  \item\label{mordell:it:ufd-order} Let $p = 11$. Show that $4 + \sqrt{-11}$ and $4 - \sqrt{-11}$
+        generate the unit ideal of the subring $\Z[\sqrt{-11}]$ of $R$, and that their product
+        is a cube, but that $4 + \sqrt{-11}$ is not a cube in $\Z[\sqrt{-11}]$. Which of the
+        solutions of \ref{mordell:it:ufd-solve} would the same argument find in $\Z[\sqrt{-p}]$?
+\begin{solution}
+\ans{Only $(15, \pm 58)$: the solutions with $b$ even.}
+The ideal generated by $4 \pm \sqrt{-11}$ in $\Z[\sqrt{-11}]$ contains their sum $8$ and their
+product $16 + 11 = 27 = 3^3$, so it contains $1$. By \ref{mordell:it:ufd-solve}, the solution
+$(x, y) = (3, 4)$ comes from $(a, b) = (-1, -1)$, so
+\[
+4 + \sqrt{-11} = \alpha^3 \quad\text{with}\quad \alpha = \frac{-1 - \sqrt{-11}}{2}.
+\]
+If $\beta^3 = \alpha^3$ with $\beta \in R$, then $(\beta/\alpha)^3 = 1$ in the field
+$\Q(\sqrt{-11})$, which contains no primitive cube root of unity. So $\beta = \alpha$, which
+is not in $\Z[\sqrt{-11}]$. In $\Z[\sqrt{-p}]$, the argument only finds the cubes of elements
+$a' + b'\sqrt{-p}$, that is, the solutions with $b$ even. For the five primes this is only
+$(15, \pm 58)$.
+\begin{solremark}
+The ring $\Z[\sqrt{-11}]$ does not have unique factorization:
+$3 \cdot 3 \cdot 3 = (4 + \sqrt{-11})(4 - \sqrt{-11})$, and all five factors are irreducible.
+The hypothesis $p \equiv 3 \pmod 8$ is also needed, and so is $p \neq 3$: the ring $\calO_3$
+has six units, and not all of them are cubes. For $p = 7$ the ring $R$ is a principal
+ideal domain, but $y^2 = x^3 - 7$ has the solution $(2, 1)$, with $x$ even, and
+$1 + \sqrt{-7}$ and $1 - \sqrt{-7}$ are both divisible by $2$ in $R$.
+\end{solremark}
+\end{solution}
+\end{enumerate}
+\end{problem}
+
+
+\section{How large can an integral point be?}
+\label{mordell:sec:hall}
+
+\Cref{mordell:prob:hall} is based on \cite{Silverman09}*{Exercise~9.17}. Baker's method bounds the
+integral points of $E_D$, but the bound is slightly worse than exponential in $\lvert D \rvert$. The integral points of
+\cref{mordell:prob:hall}\ref{mordell:it:hall-examples} are those of \cite{Silverman09}*{Example~IX.7.3}.
+
+\begin{wstheorem}[{Stark \cite{Silverman09}*{Theorem~IX.7.2}}]
+\label{mordell:thm:stark}
+For every $\varepsilon > 0$ there is an effectively computable constant $C_\varepsilon$ such
+that, for every nonzero integer $D$ and every integral point $(x, y)$ of $E_D$,
+\[
+\log\max(\lvert x \rvert, \lvert y \rvert) \leq C_\varepsilon\lvert D \rvert^{1 + \varepsilon}.
+\]
+\end{wstheorem}
+
+Hall conjectured that the truth is polynomial in $D$.
+
+\begin{wsconjecture}[{Hall \cite{Silverman09}*{Conjecture~IX.7.4(a)}}]
+\label{mordell:conj:hall}
+For every $\varepsilon > 0$ there is a constant $C_\varepsilon$ such that, for every nonzero
+integer $D$ and every integral point $(x, y)$ of $E_D$,
+\[
+\lvert x \rvert \leq C_\varepsilon\lvert D \rvert^{2 + \varepsilon}.
+\]
+\end{wsconjecture}
+
+\begin{wsdefinition}[The radical]
+\label{mordell:def:radical}
+The \defi{radical} of a nonzero integer $n$ is $R(n) \coloneqq \prod_{p \mid n} p$, the product
+of the primes dividing $n$. It divides $n$, and $R(n)$ divides $R(n')$ when $n$ divides $n'$.
+\end{wsdefinition}
+
+\begin{wsconjecture}[{ABC \cite{Silverman09}*{Conjecture~VIII.11.4}}]
+\label{mordell:conj:abc}
+For every $\varepsilon > 0$ there is a constant $\lambda_\varepsilon \geq 1$ such that, for
+all nonzero integers $A, B, C$ with $A + B = C$ and $\gcd(A, B, C) = 1$,
+\[
+\max\bigl(\lvert A \rvert, \lvert B \rvert, \lvert C \rvert\bigr)
+\leq \lambda_\varepsilon R(ABC)^{1 + \varepsilon}.
+\]
+\end{wsconjecture}
+
+\begin{problem}[ABC implies Hall's conjecture]
+\label{mordell:prob:hall}
+Assume \cref{mordell:conj:abc}. Let $m, n \geq 2$ be integers, not both equal to $2$, so that
+$1/m + 1/n \leq 5/6$. Let $x, y, D$ be integers with $D \neq 0$ and
+\[
+y^m = x^n + D, \qquad\text{and let}\qquad M \coloneqq \max\bigl(\lvert x \rvert^n, \lvert y \rvert^m\bigr).
+\]
+\begin{enumerate}
+  \item\label{mordell:it:hall-radical} Suppose that $xy \neq 0$. Let $g \coloneqq \gcd(x^n, y^m)$, and
+        \[
+        A \coloneqq \frac{x^n}{g}, \qquad B \coloneqq \frac{D}{g}, \qquad C \coloneqq \frac{y^m}{g}.
+        \]
+        Show that $A, B, C$ are nonzero integers with $A + B = C$ and $\gcd(A, B, C) = 1$, and
+        that
+        \[
+        R(ABC) \leq \frac{\lvert x \rvert\,\lvert y \rvert\,\lvert D \rvert}{g}.
+        \]
+\begin{solution}
+\ans{$R(A) \leq \lvert x \rvert$, $R(C) \leq \lvert y \rvert$ and $R(B) \leq \lvert D \rvert/g$.}
+Since $g$ divides $x^n$ and $y^m$, it divides $D = y^m - x^n$. So $A, B, C$ are integers, they
+are nonzero because $xyD \neq 0$, and $A + B = C$. By the choice of $g$, $\gcd(A, C) = 1$.
+
+The radical of a product is at most the product of the radicals, so
+$R(ABC) \leq R(A)R(B)R(C)$. Since $A$ divides $x^n$, $R(A)$ divides $R(x^n) = R(x)$, and
+$R(A) \leq \lvert x \rvert$. In the same way $R(C) \leq \lvert y \rvert$. Finally
+$R(B) \leq \lvert B \rvert = \lvert D \rvert/g$.
+\end{solution}
+  \item\label{mordell:it:hall-uniform} Let $0 < \varepsilon < 1/5$. Show that
+        \begin{equation}
+        \label{mordell:eq:hall-uniform}
+        M^{(1 - 5\varepsilon)/6} \leq \lambda_\varepsilon\lvert D \rvert^{1 + \varepsilon},
+        \end{equation}
+        also when $xy = 0$.\hint{use $\lvert x \rvert \leq M^{1/n}$ and $\lvert y \rvert \leq M^{1/m}$.}
+\begin{solution}
+\ans{ABC gives $M \leq \lambda_\varepsilon(\lvert x \rvert\lvert y \rvert\lvert D \rvert)^{1 + \varepsilon}$, and $\lvert x \rvert\lvert y \rvert \leq M^{5/6}$.}
+Suppose that $xy \neq 0$. By \cref{mordell:conj:abc} and \ref{mordell:it:hall-radical},
+\[
+\frac{M}{g} = \max(\lvert A \rvert, \lvert C \rvert)
+\leq \lambda_\varepsilon\Bigl(\frac{\lvert x \rvert\lvert y \rvert\lvert D \rvert}{g}\Bigr)^{1 + \varepsilon}.
+\]
+Since $g \geq 1$, this gives
+$M \leq \lambda_\varepsilon(\lvert x \rvert\lvert y \rvert\lvert D \rvert)^{1 + \varepsilon}$. Now
+$M \geq 1$ and $\lvert x \rvert\lvert y \rvert \leq M^{1/n + 1/m} \leq M^{5/6}$. So
+\[
+M \leq \lambda_\varepsilon M^{5(1 + \varepsilon)/6}\lvert D \rvert^{1 + \varepsilon},
+\]
+and $1 - 5(1 + \varepsilon)/6 = (1 - 5\varepsilon)/6$. If $xy = 0$, then $M = \lvert D \rvert$,
+and \eqref{mordell:eq:hall-uniform} holds because $\lambda_\varepsilon \geq 1$, $\lvert D \rvert \geq 1$
+and $(1 - 5\varepsilon)/6 < 1 + \varepsilon$.
+\end{solution}
+  \item\label{mordell:it:hall-hall} Deduce \cref{mordell:conj:hall}. What does it say about
+        $\log\lvert x \rvert$, compared with \cref{mordell:thm:stark}?
+\begin{solution}
+\ans{$\lvert x \rvert \leq \lambda_\varepsilon^{2/(1 - 5\varepsilon)}\lvert D \rvert^{2(1 + \varepsilon)/(1 - 5\varepsilon)}$, and the exponent tends to $2$.}
+Take $(m, n) = (2, 3)$. Then $\lvert x \rvert^3 \leq M$, and \eqref{mordell:eq:hall-uniform} gives
+\[
+\lvert x \rvert^{(1 - 5\varepsilon)/2} \leq \lambda_\varepsilon\lvert D \rvert^{1 + \varepsilon}
+\quad\text{for } 0 < \varepsilon < 1/5.
+\]
+The exponent $2(1 + \varepsilon)/(1 - 5\varepsilon)$ of $\lvert D \rvert$ decreases to $2$ as
+$\varepsilon \to 0$. Given $\varepsilon' > 0$, the choice
+$\varepsilon \coloneqq \varepsilon'/(12 + 5\varepsilon')$ makes it equal to $2 + \varepsilon'$.
+This is \cref{mordell:conj:hall}, with constant $\lambda_\varepsilon^{2/(1 - 5\varepsilon)}$. It bounds
+$\log\lvert x \rvert$ by $(2 + \varepsilon')\log\lvert D \rvert$ plus a constant, where
+\cref{mordell:thm:stark} gives a power of $\lvert D \rvert$.
+\begin{solremark}
+For general $(m, n)$ the same computation gives
+$\lvert x \rvert^{mn - m - n} \leq \kappa\lvert D \rvert^{m + \varepsilon}$ and
+$\lvert y \rvert^{mn - m - n} \leq \kappa\lvert D \rvert^{n + \varepsilon}$, with $\kappa$
+depending on $\varepsilon$, $m$ and $n$ \cite{Silverman09}*{Exercise~9.17(a)}. The exponent $2$
+in \cref{mordell:conj:hall} cannot be lowered: for a suitable constant $\kappa$, the inequality
+$0 < \lvert y^2 - x^3 \rvert < \kappa\sqrt{\lvert x \rvert}$ has infinitely many integer
+solutions \cite{Silverman09}*{Exercise~9.10}.
+\end{solremark}
+\end{solution}
+  \item\label{mordell:it:hall-exponents} Now fix $D$. Use \eqref{mordell:eq:hall-uniform} with
+        $\varepsilon = 1/10$ to show that if $\lvert x \rvert \geq 2$ and
+        $\lvert y \rvert \geq 2$, then
+        \[
+        2^{\max(m, n)} \leq \lambda_{1/10}^{12}\,\lvert D \rvert^{66/5}.
+        \]
+        So for $\max(m, n)$ large, the equation $y^m = x^n + D$ has no such solutions. Why is
+        the hypothesis $\lvert x \rvert \geq 2$ needed?
+\begin{solution}
+\ans{$2^{\max(m, n)} \leq M \leq \lambda_{1/10}^{12}\lvert D \rvert^{66/5}$. For $x = 1$: $2^2 = 1^n + 3$ for every $n$.}
+For $\varepsilon = 1/10$, the exponent of $M$ in \eqref{mordell:eq:hall-uniform} is $1/12$, so
+$M \leq \lambda_{1/10}^{12}\lvert D \rvert^{66/5}$. If $\lvert x \rvert, \lvert y \rvert \geq 2$,
+then $M \geq \max(2^n, 2^m) = 2^{\max(m, n)}$. Without the hypothesis, $y^2 = x^n + 3$ has the
+solution $(x, y) = (1, 2)$ for every $n$.
+\begin{solremark}
+This is \cite{Silverman09}*{Exercise~9.17(b)}. What matters in \eqref{mordell:eq:hall-uniform} is that
+its constant does not depend on $m$ and $n$. The constant of \ref{mordell:it:hall-hall} is a power of
+$\lambda_\varepsilon$ with $\varepsilon \to 0$, and the ABC conjecture says nothing on how
+$\lambda_\varepsilon$ grows.
+\end{solremark}
+\end{solution}
+  \item\label{mordell:it:hall-examples} The code below takes four integral points $(x, y)$ of curves
+        $E_D$, and computes $D = y^2 - x^3$, $\gcd(x^3, y^2)$ and
+        $\lvert x \rvert^{1/2}/\lvert D \rvert$. For the last one, find $(A, B, C)$ as in
+        \ref{mordell:it:hall-radical}.
+\begin{magma}
+ex := [ <5234, 378661>, <939787, 911054064>, <28187351, 149651610621>,
+        <5853886516781223, 447884928428402042307918> ];
+[ e[2]^2 - e[1]^3 : e in ex ];
+// [ 17, -307, 1090, -1641843 ]
+[ GCD(e[1]^3, e[2]^2) : e in ex ];
+// [ 1, 1, 1, 27 ]
+[ RealField(4)!(Sqrt(e[1])/Abs(e[2]^2 - e[1]^3)) : e in ex ];
+// [ 4.256, 3.158, 4.871, 46.60 ]
+\end{magma}
+\begin{solution}
+\ans{$(A, B, C) = \bigl((x/3)^3, -60809, 3(y/9)^2\bigr)$, with $60809 = 7^2 \cdot 17 \cdot 73$.}
+For the last example $g = 27$, so $3$ divides $x$ and $9$ divides $y$. Then
+$A = x^3/27 = (x/3)^3$, $B = -1641843/27 = -60809$ and $C = y^2/27 = 3(y/9)^2$. In the other
+three examples $g = 1$ and $(A, B, C) = (x^3, D, y^2)$.
+\begin{solremark}
+In each example $\lvert x \rvert$ is larger than $\lvert D \rvert^2$, and in the last one
+$\lvert x \rvert > 2171\lvert D \rvert^2$. So the constant $C_\varepsilon$ of \cref{mordell:conj:hall}
+must be large when $\varepsilon$ is small. Such examples are found by computer search
+\cite{Silverman09}*{Example~IX.7.3}.
+\end{solremark}
+\end{solution}
+\end{enumerate}
+\end{problem}
+
+
+\section{A curve of rank four}
+\label{mordell:sec:rank}
+
+\Cref{mordell:prob:rank} is based on \cite{Silverman09}*{Exercise~9.18}, on the curve $E_{2089}$. Its
+integral points are small combinations of four generators. The following corollary and
+conjecture are the case of the curves $E_D$ over $\Q$ of the reduction exact sequence over
+$\Q_p$, and of a conjecture of Lang on the number of integral points.
+
+\begin{wscorollary}[{Reduction modulo $p$ \cite{Silverman09}*{Proposition~VII.2.1}}]
+\label{mordell:cor:reduction}
+Let $D$ be a nonzero integer and $p$ a prime not dividing $6D$. Then $y^2 = x^3 + D$ defines an
+elliptic curve over $\F_p$, also denoted $E_D$, and reduction modulo $p$ is a group
+homomorphism $E_D(\Q) \to E_D(\F_p)$.
+\end{wscorollary}
+
+\begin{wsconjecture}[{Lang \cite{Silverman09}*{Conjecture~IX.3.5}}]
+\label{mordell:conj:lang}
+There is a constant $C$ with the following property. Let $D$ be a nonzero integer divisible by
+no sixth power of a prime, and let $r$ be the rank of $E_D(\Q)$. Then $E_D$ has at most
+$C^{1 + r}$ integral points.
+\end{wsconjecture}
+
+\begin{problem}[The curve $y^2 = x^3 + 2089$]
+\label{mordell:prob:rank}
+Let $E \coloneqq E_{2089}$, with the integral points
+\[
+P_1 \coloneqq (-12, 19), \qquad P_2 \coloneqq (-10, 33), \qquad P_3 \coloneqq (-4, 45),
+\qquad P_4 \coloneqq (3, 46).
+\]
+\begin{enumerate}
+  \item\label{mordell:it:rank-two} Show that $E(\Q)$ has no point of order two. Let $p$ be a prime
+        with $p \equiv 2 \pmod 3$ and $p \nmid 6 \cdot 2089$. Show that $E(\F_p)$ has exactly
+        one point of order two, and deduce that $E(\F_p)/2E(\F_p)$ has order
+        two.\hint{for a finite abelian group $G$, compare the kernel and the image of
+        $G \xrightarrow{2} G$.} So
+        \cref{mordell:cor:reduction} gives a homomorphism
+        $\phi_p\colon E(\Q) \to E(\F_p)/2E(\F_p) \cong \Z/2$.
+\begin{solution}
+\ans{The points of order two are the $(e, 0)$ with $e^3 = -2089$.}
+Since $12^3 = 1728 < 2089 < 2197 = 13^3$, the integer $-2089$ is not a cube, so $E(\Q)$ has
+no point of order two. As $3$ is prime to $p - 1$, the map $t \mapsto t^3$ is a bijection of
+$\F_p$. So there is exactly one $e \in \F_p$ with $e^3 = -2089$, and $(e, 0)$ is the only
+point of order two of $E(\F_p)$. Let $G \coloneqq E(\F_p)$. The kernel $G[2]$ of
+multiplication by $2$ has order $2$, and its image $2G$ has order $\# G/\# G[2]$. So $G/2G$
+has order $\# G[2] = 2$.
+\end{solution}
+  \item\label{mordell:it:rank-independent} The code below computes, for $p = 17, 29, 41, 71$, whether
+        the reduction of $P_i$ lies in $2E(\F_p)$. Use it to prove that $P_1, P_2, P_3, P_4$
+        are linearly independent in $E(\Q)$.\hint{in a relation $\sum n_iP_i = O$, divide by a
+        power of $2$ until some $n_i$ is odd. Then apply the $\phi_p$.}
+\begin{magma}
+E := EllipticCurve([0, 2089]);
+P := [ E![-12, 19], E![-10, 33], E![-4, 45], E![3, 46] ];
+for p in [17, 29, 41, 71] do
+  Ep := ChangeRing(E, GF(p));
+  p, [ Ep!Eltseq(Q) in { 2*R : R in RationalPoints(Ep) } : Q in P ];
+end for;
+// 17 [ false, true, false, false ]
+// 29 [ false, true, false, true ]
+// 41 [ false, false, true, true ]
+// 71 [ true, true, false, true ]
+\end{magma}
+\begin{solution}
+\ans{The matrix $\bigl(\phi_p(P_i)\bigr)$ is invertible over $\F_2$.}
+The four primes are $2$ modulo $3$ and do not divide $6 \cdot 2089$. By the code, the values
+$\phi_p(P_i) \in \Z/2$, with \mg{false} read as $1$, are the rows of
+\[
+\begin{array}{c|cccc}
+p & P_1 & P_2 & P_3 & P_4 \\ \hline
+17 & 1 & 0 & 1 & 1 \\
+29 & 1 & 0 & 1 & 0 \\
+41 & 1 & 1 & 0 & 0 \\
+71 & 0 & 0 & 1 & 0
+\end{array}
+\]
+Suppose that $\sum n_iP_i = O$ with the $n_i$ not all zero. Let $2^k$ be the largest power of
+$2$ dividing every $n_i$, and $n_i = 2^km_i$. Then $2^k\sum m_iP_i = O$. By
+\ref{mordell:it:rank-two}, $E(\Q)$ has no point of order two, so $\sum m_iP_i = O$, with some $m_i$
+odd. Applying $\phi_p$ gives $\sum m_i\phi_p(P_i) = 0$ in $\Z/2$ for each $p$. The row of
+$71$ gives $m_3$ even. Then the row of $29$ gives $m_1$ even, the row of $41$ gives $m_2$
+even, and the row of $17$ gives $m_4$ even. This is a contradiction.
+\end{solution}
+  \item\label{mordell:it:rank-chords} Let $Q_1 = (x_1, y_1)$ and $Q_2 = (x_2, y_2)$ be integral points
+        of $E$ with $x_1 \neq x_2$. Show that $Q_1 + Q_2$ is an integral point if and only if
+        $x_2 - x_1$ divides $y_2 - y_1$. Compute $P_1 + P_2$, $P_2 + P_3$ and $P_2 + P_4$. Is
+        $P_1 + P_3$ an integral point?
+\begin{solution}
+\ans{The sums are $(71, -600)$, $(18, -89)$ and $(8, -51)$. No, the slope is $13/4$.}
+Let $\lambda \coloneqq (y_2 - y_1)/(x_2 - x_1)$ be the slope of the chord. Then
+\[
+x(Q_1 + Q_2) = \lambda^2 - x_1 - x_2, \qquad
+y(Q_1 + Q_2) = -\bigl(\lambda(x(Q_1 + Q_2) - x_1) + y_1\bigr).
+\]
+If $\lambda \in \Z$, both are integers. If $x(Q_1 + Q_2) \in \Z$, then $\lambda$ is a rational
+number with $\lambda^2 \in \Z$, so $\lambda \in \Z$. The slopes are
+\[
+\frac{33 - 19}{-10 + 12} = 7, \qquad \frac{45 - 33}{-4 + 10} = 2, \qquad
+\frac{46 - 33}{3 + 10} = 1, \qquad \frac{45 - 19}{-4 + 12} = \frac{13}{4}.
+\]
+So $x(P_1 + P_2) = 49 + 22 = 71$ and $y(P_1 + P_2) = -(7 \cdot 83 + 19) = -600$. In the same
+way $P_2 + P_3 = (4 + 14, -(2 \cdot 28 + 33)) = (18, -89)$ and
+$P_2 + P_4 = (1 + 7, -(18 + 33)) = (8, -51)$. The last slope is not an integer, so
+$P_1 + P_3$ is not integral.
+\end{solution}
+  \item\label{mordell:it:rank-list} The code below continues that of \ref{mordell:it:rank-independent}. It
+        shows that $E(\Q)$ has rank $4$ and that $P_1, \dots, P_4$ have the regulator of a set
+        of generators, so they generate $E(\Q)$ modulo torsion. It lists the integral points $Q$ with $y(Q) > 0$, as pairs of $x(Q)$ and the vector
+        $(n_1, \dots, n_4)$ with $Q = \sum n_iP_i$. How many integral points does $E$ have?
+        How large are the $n_i$? What does \cref{mordell:conj:lang} say for $E$, and why does it
+        exclude the integers $D$ divisible by a sixth power?
+\begin{magma}
+Rank(E), RealField(6)!(Regulator(P)/Regulator(Generators(E)));
+// 4 true 1.00000
+pts := [ Q[2] gt 0 select Q else -Q : Q in IntegralPoints(E) ];
+box := CartesianPower([-2..2], 4);
+[ <Q[1], n> : Q in pts, n in box | &+[ n[i]*P[i] : i in [1..4] ] eq Q ];
+// [ <71, <-1, -1, 0, 0>>, <18, <0, -1, -1, 0>>, <8, <0, -1, 0, -1>>, <129968, <0,
+// -1, 2, -1>>, <3, <0, 0, 0, 1>>, <170, <0, 0, 1, -1>>, <-4, <0, 0, 1, 0>>, <183,
+// <0, 1, -1, 0>>, <-10, <0, 1, 0, 0>>, <60, <0, 1, 1, 1>>, <698, <1, -1, 0, 0>>,
+// <80, <1, 0, -1, 0>>, <-12, <1, 0, 0, 0>>, <9278, <1, 2, 1, 1>> ]
+\end{magma}
+\begin{solution}
+\ans{$28$ integral points, all with $\lvert n_i \rvert \leq 2$. So $C^5 \geq 28$.}
+The first output line gives the rank, with \mg{true} meaning that it is proved, and the ratio
+$1$ of the two regulators. This ratio is the square of the index of the subgroup generated by
+$P_1, \dots, P_4$ in $E(\Q)$ modulo torsion, so the index is $1$.
+The list has $14$ integral points with $y > 0$, and no integral point has $y = 0$, since
+$-2089$ is not a cube. So $E$ has $28$ integral points. Twelve
+of the fourteen have all $n_i \in \{0, \pm 1\}$, and the other two have one coefficient
+$\pm 2$. The integer $2089$ is not divisible by a sixth power, and $r = 4$, so
+\cref{mordell:conj:lang} says that $28 \leq C^5$.
+
+The condition on $D$ is needed. Let $u \geq 1$ be an integer. The map
+$(x, y) \mapsto (u^2x, u^3y)$ is an isomorphism from $E$ to $E_{2089u^6}$, which also has rank
+$4$. It maps a rational point $Q$ to an integral point as soon as $u^2x(Q)$ and $u^3y(Q)$ are
+integers. Since $E(\Q)$ is infinite, for a suitable $u$ the curve $E_{2089u^6}$ has as many
+integral points as we like.
+\begin{solremark}
+The integral points with $x = 9278$ and $x = 129968$ are out of reach of a search by hand, but
+they are sums of at most five of the $\pm P_i$. This is the general picture. The canonical
+height is a positive definite quadratic form in $(n_1, \dots, n_4)$, and it differs from
+$\tfrac12\log\lvert x(Q) \rvert$ by a bounded amount on the integral points $Q$. So the $n_i$
+of an integral point are at most a constant times $\sqrt{\log\lvert x(Q) \rvert}$. That
+$E(\Q)$ has rank $4$ with basis $P_1, \dots, P_4$ is the starred part of
+\cite{Silverman09}*{Exercise~9.18}. It needs a descent, which \Magma\ carries out. By contrast
+$E_7(\Q)$ is trivial \cite{Silverman09}*{Remark~IX.7.1.1}, so $E_7$ has no integral points
+\cite{Silverman09}*{Proposition~IX.7.1(a)}.
 \end{solremark}
 \end{solution}
 \end{enumerate}

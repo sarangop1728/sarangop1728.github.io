@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-11-17 Tue 07:57 -->
+<!-- 2026-12-01 Tue 08:59 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Elliptic curves as algebraic curves</title>
@@ -40,10 +40,10 @@
 </ol></li>
 <li class="ec-toc-chapter"><a href="05-finite-fields.html"><span class="ec-toc-num">5</span><span class="ec-toc-text">Elliptic curves over finite fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="06-local-fields.html"><span class="ec-toc-num">6</span><span class="ec-toc-text">Elliptic curves over local fields<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 10 sections finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -57,7 +57,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 4</span>Elliptic curves as algebraic curves</h1>
-<div class="sources" id="org92e50cf">
+<div class="sources" id="orge0a5bdc">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Chapter III], with some material from
 [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Sections II.1, II.2, II.5 and II.6], and [<a class="ec-cite" href="#bib-Voight21">Voi21</a>, Chapters 2, 3, 5
@@ -476,30 +476,37 @@ function of the lattice, and by Proposition <a href="#prop-ec-change-of-variable
 
 <p>
 The \(j\)-invariant classifies elliptic curves up to isomorphism over \(\kbar\), but not
-over \(k\).  The failure is already visible in the short form.  Suppose
-\(\operatorname{char} k \neq 2\), let \(E\colon y^2 = x^3 + Ax + B\) and let
-\(d \in k^\times\).  The <dfn class="ec-cdef" id="gls-quadratic-twist" data-gls="quadratic-twist">quadratic twist</dfn> of \(E\) by \(d\) is
+over \(k\).  The failure is already visible in the short form.
+</p>
+
+<div class="ec-thm ec-definition" id="def-ec-quadratic-twist">
+<p>
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 4.1.9</span>.</span> Suppose \(\operatorname{char} k \neq 2, 3\), so that every elliptic curve has a short
+Weierstrass model.  Let \(E\colon y^2 = x^3 + Ax + B\), and let \(d \in k^\times\).  The
+<dfn class="ec-cdef" id="gls-quadratic-twist" data-gls="quadratic-twist">quadratic twist</dfn> of \(E\) by \(d\) is
 </p>
 \begin{equation*}
-E^d\colon y^2 = x^3 + d^2Ax + d^3B,
+E^{(d)}\colon y^2 = x^3 + d^2Ax + d^3B.
 \end{equation*}
+</div>
+
 <p>
-which is \(dy^2 = x^3 + Ax + B\) in the coordinates \(dx\) and \(d^2y\).  So
-\((x, y) \mapsto (dx, d^{3/2}y)\) is an isomorphism \(E \to E^d\) over \(k(\sqrt{d})\), and
-\(j(E^d) = j(E)\).  Suppose now that \(j(E) \neq 0, 1728\), that is \(AB \neq 0\).  By
-Proposition <a href="#prop-ec-change-of-variables">4.1.7</a> an isomorphism \(E \to E^d\) over \(k\) would be
+The curve \(E^{(d)}\) is \(dy^2 = x^3 + Ax + B\) in the coordinates \(dx\) and \(d^2y\).  So
+\((x, y) \mapsto (dx, d^{3/2}y)\) is an isomorphism \(E \to E^{(d)}\) over \(k(\sqrt{d})\), and
+\(j(E^{(d)}) = j(E)\).  Suppose now that \(j(E) \neq 0, 1728\), that is \(AB \neq 0\).  By
+Proposition <a href="#prop-ec-change-of-variables">4.1.7</a> an isomorphism \(E \to E^{(d)}\) over \(k\) would be
 a change of variables \(x = u^2x'\), \(y = u^3y'\) with \(u^4 = d^{-2}\) and
-\(u^6 = d^{-3}\), forcing \(u^2 = d^{-1}\).  So \(E\) and \(E^d\) are isomorphic over \(k\)
+\(u^6 = d^{-3}\), forcing \(u^2 = d^{-1}\).  So \(E\) and \(E^{(d)}\) are isomorphic over \(k\)
 exactly when \(d \in k^{\times 2}\), and the quadratic twists of \(E\) are indexed by
 \(d \in k^\times/k^{\times 2}\).  They all share one \(j\)-invariant.  For \(j = 0\) and
 \(j = 1728\) the curve has extra automorphisms and there are more twists than these. See
-Theorem <a href="#thm-ec-automorphisms">4.7.11</a> and Chapter <a href="10-selmer-sha.html">10</a>.
+Theorem <a href="#thm-ec-automorphisms">4.7.11</a> and Question <a href="10-selmer-sha.html#q-ss-twists-ell">10.1.16</a>.
 </p>
 
 <div class="ec-thm ec-example" id="eg-ec-quadratic-twist">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.1.9</span>.</span> Take \(E\colon y^2 = x^3 + x + 1\) over \(\Q\) and \(d = -1\), so that
-\(E^{-1}\colon y^2 = x^3 + x - 1\).  Here \(d^6 = 1\), so the two curves have the same
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.1.10</span>.</span> Take \(E\colon y^2 = x^3 + x + 1\) over \(\Q\) and \(d = -1\), so that
+\(E^{(-1)}\colon y^2 = x^3 + x - 1\).  Here \(d^6 = 1\), so the two curves have the same
 discriminant \(-496\) as well as the same \(j\)-invariant \(6912/31\). They are nonetheless
 not isomorphic over \(\Q\), because \(-1 \notin \Q^{\times 2}\).  They become isomorphic
 over \(\Q(i)\).  So \(\Delta\) and \(j\) together do not determine an elliptic curve up to
@@ -524,13 +531,13 @@ twists, the extra twists that \(j = 1728\) admits.
 </div>
 
 <p>
-Twists in general are the subject of Chapter <a href="07-galois-cohomology.html">7</a>, and those of elliptic curves of
-Chapter <a href="10-selmer-sha.html">10</a>. The cubic twists of
+Twists, in general and for elliptic curves, are the subject of
+Section <a href="10-selmer-sha.html#sec-ss-twists">10.1</a>. The cubic twists of
 Section <a href="#sec-ec-selmer">4.8</a> are the other case we meet in this chapter.
 </p>
 
 <div class="ec-thm ec-proposition" id="prop-ec-j-invariant">
-<p><span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.1.10</span>.</span> </p>
+<p><span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.1.11</span>.</span> </p>
 <ol class="org-ol">
 <li><a id="it-ec-j-isomorphism"></a> Two elliptic curves over \(k\) are isomorphic over \(\kbar\) if and only if they have
 the same \(j\)-invariant.</li>
@@ -602,7 +609,7 @@ produce \(u \in \kbar^\times\) with \(u^4 = A/A'\) and \(u^6 = B/B'\).  Now \(j 
 \(B = 0\), then \(B' = 0\), and \(u^4 = A/A'\) will do.  Otherwise take \(u^4 = A/A'\). Then
 \((u^6)^2 = (A/A')^3 = (B/B')^2\), and replacing \(u\) by \(\sqrt{-1}\,u\) if necessary
 gives \(u^6 = B/B'\).  The characteristics \(2\) and \(3\) need the normal forms of
-Proposition <a href="#prop-ec-normal-forms">4.1.12</a>, and are finished after it.
+Proposition <a href="#prop-ec-normal-forms">4.1.13</a>, and are finished after it.
 </p>
 
 <p>
@@ -618,7 +625,7 @@ The second row has \(b_6 = 1\) as its only non-zero \(b\), so \(\Delta = -27\) a
 
 <div class="ec-thm ec-remark" id="rem-ec-singular-cubics">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Remark 4.1.11</span>.</span> If \(\Delta = 0\), the cubic \eqref{eq:ec-weierstrass} has exactly one singular point
+<span class="ec-thm-head"><span class="ec-thm-name">Remark 4.1.12</span>.</span> If \(\Delta = 0\), the cubic \eqref{eq:ec-weierstrass} has exactly one singular point
 \(S\).  It is a node (two distinct tangent directions) if \(c_4 \neq 0\), and a cusp (one
 tangent direction) if \(c_4 = 0\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.1.4(a)].  In both
 cases the curve is birational to \(\PP^1\), as for the nodal cubic of
@@ -639,7 +646,7 @@ not.
 
 <div class="ec-thm ec-proposition" id="prop-ec-normal-forms">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.1.12</span>.</span> Let \(E\) be an elliptic curve over \(k\).  Then the Weierstrass coordinates of
+<span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.1.13</span>.</span> Let \(E\) be an elliptic curve over \(k\).  Then the Weierstrass coordinates of
 Theorem <a href="#thm-ec-weierstrass-model">4.1.6</a> can be chosen so that the model
 \eqref{eq:ec-weierstrass} is the short form \eqref{eq:ec-short-weierstrass} when
 \(\operatorname{char} k \neq 2, 3\), and otherwise is the one listed here.
@@ -812,7 +819,7 @@ with \(a_1 = a_3 = 0\).
 </p>
 
 <p>
-The normal forms finish the converse in Proposition <a href="#prop-ec-j-invariant">4.1.10</a>, which we left
+The normal forms finish the converse in Proposition <a href="#prop-ec-j-invariant">4.1.11</a>, which we left
 open in characteristic \(2\) and \(3\).  Let \(E\) and \(E'\) be elliptic curves over
 \(\kbar\) with \(j(E) = j(E')\), both put in the form of the same row of the table. We must
 find a change of variables \eqref{eq:ec-change-of-variables} over \(\kbar\) carrying one to
@@ -847,7 +854,7 @@ with \(u^3 = a_3/a_3'\), then \(s\) a root of \(s^4 + a_3s + a_4 - u^4a_4' = 0\)
 
 <p>
 Each equation has a root because \(\kbar\) is algebraically closed, so
-Proposition <a href="#prop-ec-j-invariant">4.1.10</a> holds in every characteristic.  Reading the same four
+Proposition <a href="#prop-ec-j-invariant">4.1.11</a> holds in every characteristic.  Reading the same four
 computations with \(E = E'\) counts the automorphisms, which is
 Theorem <a href="#thm-ec-automorphisms">4.7.11</a>.
 </p>
@@ -994,7 +1001,7 @@ the roots in \(y\) of \(f(x_0, y) = 0\), whose sum is \(-a_1x_0 - a_3\).  Part <
 </details>
 
 <figure class="ec-figure" id="fig-ec-chord-tangent">
-<img class="ec-tikz" src="figures/ed1165df60b1a8435045f905ff9894ba3dcafbc9.svg" style="--ec-w: 18.62em" alt=""/>
+<img class="ec-tikz" src="figures/dd9ff1f7da158015b2fc4cd2b959b0ddf420b220.svg" style="--ec-w: 18.62em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 4.2.1</span>. The chord-and-tangent law on \(y^2 = x^3 - x + 1\) over \(\R\): the line through \(P = (-1, 1)\) and \(Q = (0, 1)\) meets the curve again at \(R = (1, 1)\), and \(P + Q = -R = (1, -1)\).</figcaption>
 </figure>
 
@@ -1207,7 +1214,7 @@ one shows that \(\tau_Q\) is a morphism for each \(Q\), and then that the ration
 <p>
 So an elliptic curve is a group variety (Definition <a href="02-varieties.html#def-var-group-variety">2.1.7</a>), an abelian
 variety of dimension \(1\).  We end the section with the singular Weierstrass cubics of
-Remark <a href="#rem-ec-singular-cubics">4.1.11</a>: removing the singular point leaves one of the group
+Remark <a href="#rem-ec-singular-cubics">4.1.12</a>: removing the singular point leaves one of the group
 varieties \(\Ga\), \(\Gm\), \(\Gm^{(d)}\) of Example <a href="02-varieties.html#eg-var-one-dim-groups">2.1.8</a>.  We follow
 [<a class="ec-cite" href="#bib-Poonen08">Poo08</a>, Section 6.3] and [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Section II.3].
 </p>
@@ -1239,7 +1246,7 @@ L \coloneqq k[T]/(T^2 + a_1T - a_2)
 be the algebra of tangent slopes, and let \(\alpha\) and \(\alpha' = -a_1 - \alpha\) be the
 images of the roots.  Its discriminant is \(b_2\), so \(L\) is separable exactly when
 \(c_4 \neq 0\): then \(S\) is a node, with two tangent directions, and otherwise a cusp
-(Remark <a href="#rem-ec-singular-cubics">4.1.11</a>).  If \(c_4 \neq 0\), then \(L \cong L_d\)
+(Remark <a href="#rem-ec-singular-cubics">4.1.12</a>).  If \(c_4 \neq 0\), then \(L \cong L_d\)
 <a class="ec-eqref" href="02-varieties.html#mjx-eqn%3Aeq%3Avar-quadratic-algebra">(2.1.1)</a>, with
 </p>
 \begin{equation}
@@ -2506,8 +2513,8 @@ first collect what we need about quaternion algebras.
 </p>
 </div>
 
-<div id="outline-container-org853e95a" class="outline-3">
-<h3 id="org853e95a"><span class="section-number" id="s4.7.1">4.7.1</span> Quaternion algebras</h3>
+<div id="outline-container-org2414b97" class="outline-3">
+<h3 id="org2414b97"><span class="section-number" id="s4.7.1">4.7.1</span> Quaternion algebras</h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 We follow [<a class="ec-cite" href="#bib-Voight21">Voi21</a>].  Throughout this subsection, \(F\) is a field with
@@ -2660,8 +2667,8 @@ containing the others.</li>
 </div>
 </div>
 
-<div id="outline-container-org1263492" class="outline-3">
-<h3 id="org1263492"><span class="section-number" id="s4.7.2">4.7.2</span> The endomorphism ring</h3>
+<div id="outline-container-org48515ad" class="outline-3">
+<h3 id="org48515ad"><span class="section-number" id="s4.7.2">4.7.2</span> The endomorphism ring</h3>
 <div class="outline-text-3" id="text-7-2">
 <div class="ec-thm ec-theorem" id="thm-ec-endomorphism-ring">
 <p>
@@ -3306,7 +3313,7 @@ models \(y^2 = x^3 - 432d^2\) and \(y^2 = x^3 - 432d'^2\) of
 Proposition <a href="#prop-ec-selmer-weierstrass">4.8.4</a>.  By Proposition <a href="#prop-ec-change-of-variables">4.1.7</a>,
 an isomorphism between them has \(d^2 = u^6d'^2\) for some \(u \in k^\times\), so
 \(d/d' = \pm u^3\), and \(-1 = (-1)^3\).  They become isomorphic over \(\kbar\) by
-Proposition <a href="#prop-ec-j-invariant">4.1.10</a>, since \(j = 0\).
+Proposition <a href="#prop-ec-j-invariant">4.1.11</a>, since \(j = 0\).
 </p>
 </details>
 
@@ -3330,9 +3337,9 @@ descent.
 </div>
 </div>
 
-<div id="outline-container-org54fb3a5" class="outline-2 ec-references">
-<h2 id="org54fb3a5">References</h2>
-<div class="outline-text-2" id="text-org54fb3a5">
+<div id="outline-container-orgdff23bb" class="outline-2 ec-references">
+<h2 id="orgdff23bb">References</h2>
+<div class="outline-text-2" id="text-orgdff23bb">
 <dl class="ec-bibliography">
 <dt id="bib-Magma">[BCP97]</dt>
 <dd>Wieb Bosma, John Cannon and Catherine Playoust. &ldquo;The Magma algebra system. I. The user language&rdquo;. In: <i>J. Symbolic Comput.</i> 24.3&ndash;4 (1997), pp. 235&ndash;265. Computational algebra and number theory (London, 1993). <a href="https://doi.org/10.1006/jsco.1996.0125">doi:10.1006/jsco.1996.0125</a>.</dd>
