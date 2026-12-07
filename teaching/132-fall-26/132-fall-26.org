@@ -209,35 +209,35 @@ come with questions. A few sections are covered only in part:
 |     |       Date       | Topic                                                     | Reading                    |
 | <c> |       <c>        |                                                           |                            |
 |-----+------------------+-----------------------------------------------------------+----------------------------|
-|  1  | <2026-09-08 Tue> | The Fundamental Theorem of Calculus                       | 5.3                        |
-|  2  | <2026-09-10 Thu> | Indefinite integrals and the Net Change Theorem           | 5.4                        |
-|  3  | <2026-09-15 Tue> | The Substitution Rule                                     | 5.5                        |
-|  4  | <2026-09-17 Thu> | Area Between Curves                                       | 6.1                        |
-|  5  | <2026-09-22 Tue> | Volumes                                                   | 6.2                        |
-|  6  | <2026-09-24 Thu> | Integration by Parts                                      | 7.1                        |
-|  7  | <2026-09-29 Tue> | Trigonometric Integrals                                   | 7.2                        |
-|  8  | <2026-10-01 Thu> | Trigonometric Substitution                                | 7.3                        |
-|  9  | <2026-10-06 Tue> | Rational functions by partial fractions                   | 7.4                        |
-| 10  | <2026-10-08 Thu> | Improper Integrals                                        | 7.8                        |
+| 1 | <2026-09-08 Tue> | [[https://www.dropbox.com/scl/fi/p504qelqqsm3aruw4m0tp/1-ftc.pdf?rlkey=cuem8n6ziz9x0v64jiihnftc4&dl=0][The Fundamental Theorem of Calculus]] | 5.3                        |
+| 2 | <2026-09-10 Thu> | [[https://www.dropbox.com/scl/fi/9lhd7k8fux3k9sv2h90c7/2-indefinite-integrals-net-change.pdf?rlkey=oe8wl5srl2aa8mhysfxgy9qbv&dl=0][Indefinite integrals and the Net Change Theorem]] | 5.4                        |
+| 3 | <2026-09-15 Tue> | [[https://www.dropbox.com/scl/fi/lxexouo57mkce07egrjlt/3-substitution.pdf?rlkey=8ejr73n851l16h8jmia8alotx&dl=0][The Substitution Rule]] | 5.5                        |
+| 4 | <2026-09-17 Thu> | [[https://www.dropbox.com/scl/fi/qvnewjbodbef7v97x4ntt/4-area-between-curves.pdf?rlkey=6spmatgn6x6s88uoi19cs4aku&dl=0][Area Between Curves]] | 6.1                        |
+| 5 | <2026-09-22 Tue> | [[https://www.dropbox.com/scl/fi/bv3awaafs1lfze54jd8dx/5-volumes.pdf?rlkey=wzwgatb6lpally7sm9vu0qcz1&dl=0][Volumes]] | 6.2                        |
+| 6 | <2026-09-24 Thu> | [[https://www.dropbox.com/scl/fi/0qbsptexhofrdmjdwhyjx/6-integration-by-parts.pdf?rlkey=woyzzzc7pkaqzc9fvv1p1flv4&dl=0][Integration by Parts]] | 7.1                        |
+| 7 | <2026-09-29 Tue> | [[https://www.dropbox.com/scl/fi/ikciayzbnn30vrnp7zv0g/8-trig-integrals.pdf?rlkey=k6jr7sl29aanogwryv9dzk39q&dl=0][Trigonometric Integrals]] | 7.2                        |
+| 8 | <2026-10-01 Thu> | [[https://www.dropbox.com/scl/fi/fi2vseywo9ndwg8erh9s3/9-trig-substitution.pdf?rlkey=rdvjqbrlayg6ro2achb163tmu&dl=0][Trigonometric Substitution]] | 7.3                        |
+| 9 | <2026-10-06 Tue> | [[https://www.dropbox.com/scl/fi/yklm6xy3gzku35cnmuwtz/10-partial-fractions.pdf?rlkey=trfge16haq2imb38qspjzoofc&dl=0][Rational functions by partial fractions]] | 7.4                        |
+| 10 | <2026-10-08 Thu> | [[https://www.dropbox.com/scl/fi/ksizu2tzw90zfn85bx9kg/11-improper-integrals.pdf?rlkey=kpsm5rt7vx9fpgt0bpr83sljn&dl=0][Improper Integrals]] | 7.8                        |
 | 11  | <2026-10-13 Tue> | Strategy for Integration (review)                         | 7.5                        |
-| 12  | <2026-10-15 Thu> | Sequences                                                 | 11.1                       |
+| 12 | <2026-10-15 Thu> | [[https://www.dropbox.com/scl/fi/pzxxvn8jvxd5gr3qpngrx/13-sequences.pdf?rlkey=y64ibu9ex4eoo2c6yynnod34w&dl=0][Sequences]] | 11.1                       |
 |     | <2026-10-15 Thu> | *Exam 1*, 7:00 - 9:00 PM                                  | 5.3-5.5, 6.1, 6.2, 7.1-7.5 |
-| 13  | <2026-10-20 Tue> | Series                                                    | 11.2                       |
-| 14  | <2026-10-22 Thu> | The Integral Test and Estimates of Sums                   | 11.3                       |
-| 15  | <2026-10-27 Tue> | The Comparison Tests                                      | 11.4                       |
-| 16  | <2026-10-29 Thu> | Alternating Series and Absolute Convergence               | 11.5                       |
+| 13 | <2026-10-20 Tue> | [[https://www.dropbox.com/scl/fi/i8g51zoqele9d41d5w1at/14-series.pdf?rlkey=cg4s675pnwmu8pf84fur9ee5h&dl=0][Series]] | 11.2                       |
+| 14 | <2026-10-22 Thu> | [[https://www.dropbox.com/scl/fi/b8hdtjrepup2dkopox1d5/15-integral-test.pdf?rlkey=qwpwqtdlo2t6ex6id1w9qi1kg&dl=0][The Integral Test and Estimates of Sums]] | 11.3                       |
+| 15 | <2026-10-27 Tue> | [[https://www.dropbox.com/scl/fi/ws6ozsk8jt7f54zvuhwpj/16-comparison-tests.pdf?rlkey=que7xtnw2f0h3iwcrbz4o5f4j&dl=0][The Comparison Tests]] | 11.4                       |
+| 16 | <2026-10-29 Thu> | [[https://www.dropbox.com/scl/fi/0pqdccevzkuke5w809apq/17-alternating-series.pdf?rlkey=zyw6c6mvkjb3rdaum08aqmiez&dl=0][Alternating Series and Absolute Convergence]] | 11.5                       |
 |     | <2026-11-03 Tue> | @@html:<span style="color:red">@@No class@@html:</span>@@ | (Election Day)             |
-| 17  | <2026-11-05 Thu> | The Ratio and Root Tests                                  | 11.6                       |
+| 17 | <2026-11-05 Thu> | [[https://www.dropbox.com/scl/fi/5odg82ykxkyevio5lhvyj/18-Absolute-convergence-and-the-ratio-and-root-tests.pdf?rlkey=1k6hczjsb4e36lxidvh04f7yc&dl=0][The Ratio and Root Tests]] | 11.6                       |
 | 18  | <2026-11-10 Tue> | Strategy for Testing Series (review)                      | 11.7                       |
-| 19  | <2026-11-12 Thu> | Power Series                                              | 11.8                       |
-| 20  | <2026-11-17 Tue> | Representation of Functions as Power Series               | 11.9                       |
+| 19 | <2026-11-12 Thu> | [[https://www.dropbox.com/scl/fi/1yjvpysszt03wp3ykom3z/19-power-series.pdf?rlkey=r3pilh5j9hrvucic2nvy1nr8r&dl=0][Power Series]] | 11.8                       |
+| 20 | <2026-11-17 Tue> | [[https://www.dropbox.com/scl/fi/j5cqeurzalb6c7zikt0ce/20-representation-of-functions-as-power-series.pdf?rlkey=062427qurskp7xskqh5to1ikl&dl=0][Representation of Functions as Power Series]] | 11.9                       |
 |     | <2026-11-18 Wed> | *Exam 2*, 7:00 - 9:00 PM                                  | 7.8, 11.1-11.7             |
-| 21  | <2026-11-19 Thu> | Taylor and Maclaurin Series                               | 11.10                      |
+| 21 | <2026-11-19 Thu> | [[https://www.dropbox.com/scl/fi/wbxdg75gkh079xu122dvk/21-Taylor-and-Maclaurin-series.pdf?rlkey=3psollonj6l6tzfpayl85l5f0&dl=0][Taylor and Maclaurin Series]] | 11.10                      |
 |     | <2026-11-24 Tue> | @@html:<span style="color:red">@@No class@@html:</span>@@ | (Wednesday schedule)       |
 |     | <2026-11-26 Thu> | @@html:<span style="color:red">@@No class@@html:</span>@@ | (Thanksgiving)             |
-| 22  | <2026-12-01 Tue> | Curves Defined by Parametric Equations                    | 10.1                       |
-| 23  | <2026-12-03 Thu> | Calculus with Parametric Curves                           | 10.2                       |
-| 24  | <2026-12-08 Tue> | Polar Coordinates                                         | 10.3                       |
+| 22 | <2026-12-01 Tue> | [[https://www.dropbox.com/scl/fi/zo2na758pyh21r36njkej/22-parametric-curves.pdf?rlkey=9kvjoe11sjf3sv3rn098t6kck&dl=0][Curves Defined by Parametric Equations]] | 10.1                       |
+| 23 | <2026-12-03 Thu> | [[https://www.dropbox.com/scl/fi/iqzrzg0lu1qhqpiqrva59/23-calculus-with-parametric-curves.pdf?rlkey=m5sfvsatnm2u5kt011q3zpcpj&dl=0][Calculus with Parametric Curves]] | 10.2                       |
+| 24 | <2026-12-08 Tue> | [[https://www.dropbox.com/scl/fi/98jvh8gobagqna4o33pmr/24-polar-coordinates.pdf?rlkey=4nd30w7b75hom1a6p08gn74o4&dl=0][Polar Coordinates]] | 10.3                       |
 | 25  | <2026-12-10 Thu> | Calculus in Polar Coordinates                             | 10.4                       |
 | 26  | <2026-12-15 Tue> | Review for the final exam                                 |                            |
 |     | <2026-12-18 Fri> | *Final exam*, 8:00 - 10:00 AM                             | Cumulative                 |
