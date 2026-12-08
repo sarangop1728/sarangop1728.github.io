@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-12-01 Tue 08:59 -->
+<!-- 2026-12-08 Tue 04:57 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Algebraic curves</title>
@@ -40,7 +40,7 @@
 <li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -54,7 +54,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 3</span>Algebraic curves</h1>
-<div class="sources" id="org1d53a25">
+<div class="sources" id="orgced0b92">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Chapter 2] and [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Chapter II],
 with material on plane curves from [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Sections I.1 and I.6].  Unlike these
@@ -84,7 +84,7 @@ differently.  The basic example is Example <a href="02-varieties.html#eg-var-reg
 </p>
 
 <div id="outline-container-sec-crv-points" class="outline-2">
-<h2 id="sec-crv-points"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s3.1">3.1</span> Closed points and local rings</h2>
+<h2 id="sec-crv-points"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.1">3.1</span> Closed points and local rings</h2>
 <div class="outline-text-2" id="text-sec-crv-points">
 <div class="ec-thm ec-definition" id="def-crv-closed-point">
 <p>
@@ -152,8 +152,8 @@ its maximal ideal is principal, i.e.&nbsp;it is regular [<a class="ec-cite" href
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 3.1.6</span>.</span> Let \(P\) be a closed point of \(C\).  The normalized valuation of \(\calO_{C,P}\) extends to
 \(\ord_P\colon k(C)^\times \to \Z\).  A <dfn class="ec-cdef" id="gls-uniformizer" data-gls="uniformizer">uniformizer</dfn> at \(P\) is a \(t \in k(C)\) with
-\(\ord_P(t) = 1\).  If \(\ord_P(f) > 0\), then \(f\) has a zero at \(P\); if
-\(\ord_P(f) < 0\), a pole.  If \(\ord_P(f) \geq 0\), then \(f\) is regular at \(P\), with
+\(\ord_P(t) = 1\).  If \(\ord_P(f) > 0\), then \(f\) has a zero at \(P\).  If
+\(\ord_P(f) < 0\), then \(f\) has a pole at \(P\).  If \(\ord_P(f) \geq 0\), then \(f\) is regular at \(P\), with
 value \(f(P) \in k(P)\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section II.1].
 </p>
 </div>
@@ -168,7 +168,7 @@ no poles, then \(f \in k\).
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-See [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.1.2].  For the last statement over \(k\), note that
+See [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.1.2].  For the last statement over \(k\), we use that
 \(k\) is algebraically closed in \(k(C)\), since \(C\) is geometrically integral
 (Proposition <a href="02-varieties.html#prop-var-geometric-criteria">2.2.4</a>).
 </p>
@@ -176,12 +176,13 @@ See [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.1.2]. 
 
 <div class="ec-thm ec-example" id="eg-crv-uniformizer">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 3.1.8</span>.</span> Let \(f(x, y) = 0\) be an affine patch of \(C\), and \(P = (a, b) \in C(k)\).  If
+<span class="ec-thm-head"><span class="ec-thm-name">Example 3.1.8</span>.</span> Let \(f(x, y) = 0\) be an equation of an affine patch of \(C\), and \(P = (a, b) \in C(k)\).  If
 \(\partial f/\partial x(P) \neq 0\), then \(y - b\) is a uniformizer at \(P\).  If
 \(\partial f/\partial y(P) \neq 0\), then \(x - a\) is [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Example 1.8.5].  For
 instance, on \(y^2 = x^3 + x\) with \(\operatorname{char} k \neq 2\), the function \(y\) is a
-uniformizer at \(P = (0, 0)\).  Since \(x = y^2/(x^2 + 1)\), we get \(\ord_P(x) = 2\), and
-\(\ord_P(2y^2 - x) = \ord_P\bigl(x(2x^2 + 1)\bigr) = 2\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example II.1.3].
+uniformizer at \(P = (0, 0)\).  Since \(x = y^2/(x^2 + 1)\), we get \(\ord_P(x) = 2\).  Since
+\(2y^2 - x = x(2x^2 + 1)\) on the curve and \(2x^2 + 1\) is a unit at \(P\),
+\(\ord_P(2y^2 - x) = \ord_P\bigl(x(2x^2 + 1)\bigr) = \ord_P(x) = 2\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example II.1.3].
 </p>
 </div>
 
@@ -211,7 +212,7 @@ The hypothesis \(P \in C(k)\) cannot be dropped: see Warning <a href="#warn-crv-
 </div>
 
 <div id="outline-container-sec-crv-maps" class="outline-2">
-<h2 id="sec-crv-maps"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s3.2">3.2</span> Morphisms of curves</h2>
+<h2 id="sec-crv-maps"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.2">3.2</span> Morphisms of curves</h2>
 <div class="outline-text-2" id="text-sec-crv-maps">
 <div class="ec-thm ec-proposition" id="prop-crv-extend">
 <p>
@@ -228,7 +229,7 @@ regular, then \(\varphi\) is a morphism.
 Write \(\varphi = (f_0 : \dots : f_n)\), let \(t\) be a uniformizer at \(P\) and
 \(m \coloneqq \min_i \ord_P(f_i)\).  Then every \(t^{-m}f_i\) is regular at \(P\), and some
 \((t^{-m}f_i)(P) \in k(P)\) is non-zero [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.2.1].  The
-argument only uses that \(\calO_{X,P}\) is a discrete valuation ring, so it applies to
+argument uses only that \(\calO_{X,P}\) is a discrete valuation ring, so it applies to
 closed points of any degree.
 </p>
 </details>
@@ -267,8 +268,9 @@ equivalence, \(X\) is geometrically integral if and only if \(k\) is algebraical
 <p>
 See [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Section 2.1.2 and Remark 2.1.3] and [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Theorem I.6.3] for
 the equivalence.  The last statement follows from
-Proposition <a href="02-varieties.html#prop-var-geometric-criteria">2.2.4</a>.  If \(k(X)/k\) is separable, an element of
-\(k(X)\) that is algebraic over \(k\) is separable over \(k\).
+Proposition <a href="02-varieties.html#prop-var-geometric-criteria">2.2.4</a>: if \(k(X)/k\) is separable, then every element
+of \(k(X)\) that is algebraic over \(k\) is separable over \(k\), so \(k\) is separably
+closed in \(k(X)\) if and only if it is algebraically closed in \(k(X)\).
 </p>
 </details>
 
@@ -330,7 +332,7 @@ unramified at \(P\) if \(e_\varphi(P) = 1\) [<a class="ec-cite" href="#bib-Silve
 \(\sum_{P \mapsto Q} e_\varphi(P) f_\varphi(P) = \deg\varphi\).</li>
 <li><a id="it-crv-ram-fibers"></a> For all but finitely many \(Q \in C_2(\kbar)\), the fiber of \(\varphi_{\kbar}\) over \(Q\)
 has \(\deg_s\varphi\) elements.</li>
-<li><a id="it-crv-ram-composition"></a> If \(\psi\colon C_2 \to C_3\) is non-constant, then
+<li><a id="it-crv-ram-composition"></a> If \(\psi\colon C_2 \to C_3\) is non-constant, then for every closed point \(P\) of \(C_1\),
 \(e_{\psi\circ\varphi}(P) = e_\varphi(P)\,e_\psi(\varphi(P))\).</li>
 </ol>
 </div>
@@ -359,7 +361,7 @@ Over \(\kbar\) all residue degrees are \(1\), and this is
 <span class="ec-thm-head"><span class="ec-thm-name">Example 3.2.10</span>.</span> Suppose \(\operatorname{char} k \neq 2\).  Let \(E\colon y^2 = p(x)\) with \(p\) a separable
 cubic, a smooth plane cubic by Example <a href="#eg-crv-y-squared-h">3.7.9</a> below, and let
 \(O = (0 : 1 : 0)\).  The morphism \(x\colon E \to \PP^1_k\) has degree \(2\), since
-\(k(E) = k(x)(y)\) with \(y^2 \in k(x)\), and it is separable.  Above \(\infty\) lies only
+\(k(E) = k(x)(y)\) with \(y^2 \in k(x)\), and it is separable, since \(\operatorname{char} k \neq 2\).  Above \(\infty\) lies only
 \(O\), with \(e_x(O) = 2\).  Above the closed point of \(\AA^1_k\) given by an
 irreducible factor \(g\) of \(p\) lies only the closed point \(V(g, y)\), with ramification
 index \(2\).  All other closed points are unramified.  In characteristic \(2\) the
@@ -391,8 +393,8 @@ It lands in \(C^{(q)}\) because \(G^{(q)}(X_0^q, \dots, X_n^q) = G(X_0, \dots, X
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 3.2.12</span>.</span> Let \(\Frob\colon C \to C^{(q)}\) be the relative Frobenius morphism.
 </p>
 <ol class="org-ol">
-<li><a id="it-crv-frob-field"></a> \(\Frob^* k(C^{(q)}) = k \cdot k(C)^q\), the compositum of \(k\) and \(k(C)^q\) in \(k(C)\).</li>
-<li><a id="it-crv-frob-degree"></a> \(\Frob\) is purely inseparable of degree \(q\).</li>
+<li><a id="it-crv-frob-field"></a> The image \(\Frob^* k(C^{(q)})\) is \(k \cdot k(C)^q\), the compositum of \(k\) and \(k(C)^q\) in \(k(C)\).</li>
+<li><a id="it-crv-frob-degree"></a> The morphism \(\Frob\) is purely inseparable of degree \(q\).</li>
 </ol>
 </div>
 
@@ -400,7 +402,7 @@ It lands in \(C^{(q)}\) because \(G^{(q)}(X_0^q, \dots, X_n^q) = G(X_0, \dots, X
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 For perfect \(k\), part <a href="#it-crv-frob-field">1</a> reads \(\Frob^*k(C^{(q)}) = k(C)^q\), and this is
-[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.2.11].  In general, suppose \(X_0\) does not vanish on
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.2.11].  In general, suppose that \(X_0\) does not vanish on
 \(C\), and let \(x_i = X_i/X_0\) be the affine coordinates on the patch \(U_0\).  Then
 \(k(C)\) and \(k(C^{(q)})\) are generated over \(k\) by the \(x_i\), and
 \(\Frob^*(x_i) = x_i^q\).  Since \(\Frob^*\) is \(k\)-linear, its image is \(k(x_i^q)\).  This
@@ -461,14 +463,14 @@ endomorphism of \(E\) of degree \(q\).
 </div>
 
 <div id="outline-container-sec-crv-divisors" class="outline-2">
-<h2 id="sec-crv-divisors"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-14">14 Oct 2026</time></span><span class="section-number" id="s3.3">3.3</span> Divisors</h2>
+<h2 id="sec-crv-divisors"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.3">3.3</span> Divisors</h2>
 <div class="outline-text-2" id="text-sec-crv-divisors">
 <div class="ec-thm ec-definition" id="def-crv-divisor">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 3.3.1</span>.</span> The group \(\Div C\) of <dfn class="ec-cdef" id="gls-divisor" data-gls="divisor">divisors</dfn> on \(C\) is the free abelian group on the
 closed points of \(C\).  The degree of \(D = \sum n_P P\) is
-\(\deg D \coloneqq \sum n_P \deg P\), and \(\Div^0 C\) is the kernel of the degree.  \(D\) is
-effective, \(D \geq 0\), if all \(n_P \geq 0\).  For \(f \in k(C)^\times\), the
+\(\deg D \coloneqq \sum n_P \deg P\), and \(\Div^0 C\) is the kernel of the degree.  The divisor
+\(D\) is effective, written \(D \geq 0\), if all \(n_P \geq 0\).  For \(f \in k(C)^\times\), the
 <dfn class="ec-cdef" id="gls-principal-divisor" data-gls="principal-divisor">principal divisor</dfn> of \(f\) is \(\div(f) \coloneqq \sum_P \ord_P(f) P\).  Divisors are
 linearly equivalent if their difference is principal.  The <dfn class="ec-cdef" id="gls-picard-group" data-gls="picard-group">Picard group</dfn> is
 \(\Pic C \coloneqq \Div C/\div(k(C)^\times)\), and \(\Pic^0 C\) is the image of \(\Div^0 C\)
@@ -498,13 +500,13 @@ Proposition <a href="#prop-crv-zeros-poles">3.1.7</a>.
 <div class="ec-thm ec-definition" id="def-crv-eval-divisor">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 3.3.3</span>.</span> Let \(f \in \kbar(C)^\times\) and let \(D = \sum n_P P \in \Div C_{\kbar}\) be a divisor
-whose support is disjoint from that of \(\div(f)\).  The value of \(f\) at \(D\) is
+whose support is disjoint from that of \(\div(f)\).  The value of \(f\) at \(D\) is the product, over the points
+\(P \in C(\kbar)\) in the support of \(D\),
 </p>
 \begin{equation*}
-f(D) \coloneqq \prod_P f(P)^{n_P} \in \kbar^\times,
+f(D) \coloneqq \prod_P f(P)^{n_P} \in \kbar^\times
 \end{equation*}
 <p>
-the product over the points \(P \in C(\kbar)\) in the support of \(D\)
 [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Section 1.9.2].
 </p>
 </div>
@@ -515,7 +517,7 @@ zero nor a pole at \(P\), since \(P\) is not in the support of \(\div(f)\).  Two
 are immediate from the definition.  First, \(D \mapsto f(D)\) is a homomorphism on the group
 of divisors supported away from \(\div(f)\), and \(f \mapsto f(D)\) is a homomorphism on the
 functions whose divisors are supported away from \(D\).  Second, evaluation commutes with
-the Galois action: for \(\sigma \in \Aut(\kbar/k)\),
+the Galois action: for all \(\sigma \in \Aut(\kbar/k)\),
 </p>
 \begin{equation*}
 \sigma\bigl(f(D)\bigr) = f^\sigma(\sigma D),
@@ -577,10 +579,13 @@ and extend linearly to \(\varphi^*\colon \Div C_2 \to \Div C_1\) and
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 3.3.6</span>.</span> Let \(\varphi\colon C_1 \to C_2\) be non-constant.
 </p>
 <ol class="org-ol">
-<li><a id="it-crv-pullback-degree"></a> \(\deg \varphi^* D = (\deg\varphi)(\deg D)\) and \(\deg \varphi_* D = \deg D\).</li>
-<li><a id="it-crv-pullback-principal"></a> \(\varphi^* \div(f) = \div(\varphi^* f)\) and \(\varphi_* \div(f) = \div(\varphi_* f)\).</li>
-<li><a id="it-crv-pullback-push-pull"></a> \(\varphi_* \circ \varphi^*\) is multiplication by \(\deg\varphi\) on \(\Div C_2\).</li>
-<li><a id="it-crv-pullback-functorial"></a> \((\psi \circ \varphi)^* = \varphi^* \circ \psi^*\) and
+<li><a id="it-crv-pullback-degree"></a> For every \(D \in \Div C_2\), \(\deg \varphi^* D = (\deg\varphi)(\deg D)\), and for
+every \(D \in \Div C_1\), \(\deg \varphi_* D = \deg D\).</li>
+<li><a id="it-crv-pullback-principal"></a> For every \(f \in k(C_2)^\times\), \(\varphi^* \div(f) = \div(\varphi^* f)\), and for
+every \(f \in k(C_1)^\times\), \(\varphi_* \div(f) = \div(\varphi_* f)\).</li>
+<li><a id="it-crv-pullback-push-pull"></a> The composite \(\varphi_* \circ \varphi^*\) is multiplication by \(\deg\varphi\) on \(\Div C_2\).</li>
+<li><a id="it-crv-pullback-functorial"></a> If \(\psi\colon C_2 \to C_3\) is non-constant, then
+\((\psi \circ \varphi)^* = \varphi^* \circ \psi^*\) and
 \((\psi\circ\varphi)_* = \psi_* \circ \varphi_*\).</li>
 </ol>
 <p>
@@ -665,22 +670,22 @@ distinction matters we say which rational, closed or \(\kbar\)-points are meant.
 \end{equation*}
 <p>
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example II.3.3].  If instead \(y^2 = p(x)\) with \(p\) irreducible of
-degree \(3\), then \(\div(y) = P - 3O\), where \(P \coloneqq V(y, p(x))\) is a closed point
-of degree \(3\).
+degree \(3\), then \(P \coloneqq V(y, p(x))\) is a closed point of degree \(3\), and
+\(\div(y) = P - 3O\).
 </p>
 </div>
 </div>
 </div>
 
 <div id="outline-container-sec-crv-differentials" class="outline-2">
-<h2 id="sec-crv-differentials"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s3.4">3.4</span> Differentials</h2>
+<h2 id="sec-crv-differentials"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.4">3.4</span> Differentials</h2>
 <div class="outline-text-2" id="text-sec-crv-differentials">
 <div class="ec-thm ec-definition" id="def-crv-differentials">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 3.4.1</span>.</span> Let \(X\) be a curve over \(k\).  The space \(\Omega_{k(X)/k}\) of
 <dfn class="ec-cdef" id="gls-differential" data-gls="differential">meromorphic differentials</dfn> on \(X\) is the \(k(X)\)-vector space
-generated by symbols \(dx\), \(x \in k(X)\), subject to \(d(x + y) = dx + dy\),
-\(d(xy) = x\,dy + y\,dx\) and \(da = 0\) for \(a \in k\).  A non-constant morphism
+generated by symbols \(dx\) for all \(x \in k(X)\), subject to \(d(x + y) = dx + dy\) and
+\(d(xy) = x\,dy + y\,dx\) for all \(x, y \in k(X)\), and \(da = 0\) for all \(a \in k\).  A non-constant morphism
 \(\varphi\colon X_1 \to X_2\) induces
 \(\varphi^*\colon \Omega_{k(X_2)/k} \to \Omega_{k(X_1)/k}\)
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section II.4], [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Section 2.3.1].
@@ -693,8 +698,8 @@ generated by symbols \(dx\), \(x \in k(X)\), subject to \(d(x + y) = dx + dy\),
 reduced curve.
 </p>
 <ol class="org-ol">
-<li>\(\Omega_{k(X)/k}\) has dimension \(1\) over \(k(X)\).</li>
-<li>For \(x \in k(X)\), the differential \(dx\) is a basis if and only if it is non-zero,
+<li>The space \(\Omega_{k(X)/k}\) has dimension \(1\) over \(k(X)\).</li>
+<li>For every \(x \in k(X)\), the differential \(dx\) is a basis if and only if it is non-zero,
 if and only if \(k(X)/k(x)\) is finite separable.</li>
 <li>A non-constant morphism \(\varphi\colon X_1 \to X_2\) of such curves is separable if and
 only if \(\varphi^* \neq 0\) on differentials.</li>
@@ -746,7 +751,8 @@ For \(P \in C(k)\) see the proof of Proposition <a href="#prop-crv-separating-un
 
 <div class="ec-thm ec-warning" id="warn-crv-uniformizer">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Warning 3.4.5</span>.</span> If \(k(P)/k\) is inseparable, a uniformizer need not work.  Let \(k \coloneqq \F_p(a)\) and
+<span class="ec-thm-head"><span class="ec-thm-name">Warning 3.4.5</span>.</span> If \(k(P)/k\) is inseparable, the differential of a uniformizer need not generate
+\(\Omega_{C/k,P}\).  Let \(k \coloneqq \F_p(a)\) and
 \(P \coloneqq V(x^p - a)\) on \(\PP^1_k\).  Then \(t \coloneqq x^p - a\) is a uniformizer at
 \(P\), but \(dt = px^{p-1}\,dx - da = 0\).  The stalk \(\Omega_{\PP^1/k,P}\) is generated by
 \(dx\), so \(\ord_P(dx) = 0\).  This is why Definition <a href="#def-crv-canonical">3.4.3</a> uses a
@@ -776,7 +782,7 @@ group \(\Gm\) of Example <a href="02-varieties.html#eg-var-gm">2.1.6</a>, which 
 differential on \(\PP^1_k\).  Let \(\omega \coloneqq dt/t\).
 </p>
 <ol class="org-ol">
-<li><b>Invariance.</b>  For \(a \in k^\times\), the translation \(\tau_a\colon \Gm \to \Gm\),
+<li><b>Invariance.</b>  For every \(a \in k^\times\), the translation \(\tau_a\colon \Gm \to \Gm\),
 \(t \mapsto at\), gives \(\tau_a^*\omega = d(at)/(at) = \omega\).  Conversely, suppose
 that \(g \in \kbar(t)\) and \(\tau_a^*(g\,dt) = g\,dt\) for every \(a \in \kbar^\times\).
 Then \(a\,g(at) = g(t)\), so \(g(a) = g(1)/a\) for all but finitely many
@@ -813,11 +819,11 @@ polynomial \(T^{\lvert m\rvert} - t^{\lvert m\rvert}\) is Eisenstein over
 \(k[t^{\lvert m\rvert}]\), so \(\deg[m] = [k(t) : k(t^m)] = \lvert m\rvert\).
 </p>
 <ol class="org-ol">
-<li><a id="it-crv-gm-pullback"></a> <b>Pullback.</b>  \([m]^*\omega = d(t^m)/t^m = m\,t^{m-1}\,dt/t^m = m\omega\).  By
+<li><a id="it-crv-gm-pullback"></a> <b>Pullback.</b>  We have \([m]^*\omega = d(t^m)/t^m = m\,t^{m-1}\,dt/t^m = m\omega\).  By
 Proposition <a href="#prop-crv-differentials">3.4.2</a>, \([m]\) is separable if and only if
 \(\operatorname{char} k \nmid m\).</li>
 <li><a id="it-crv-gm-additivity"></a> <b>Additivity.</b>  By the Leibniz rule, \(d(uv)/(uv) = du/u + dv/v\).  Since
-\(t^{m + n} = t^m \cdot t^n\), this gives \([m + n]^*\omega = [m]^*\omega + [n]^*\omega\)
+\(t^{m + n} = t^m t^n\), this gives \([m + n]^*\omega = [m]^*\omega + [n]^*\omega\)
 without computing either side.  The same statement for elliptic curves is
 Theorem <a href="04-ec-algebraic.html#thm-ec-omega-additive">4.4.2</a>, whose proof is much harder.</li>
 <li><a id="it-crv-gm-kernel"></a> <b>Kernel.</b>  The fiber of \([m]\) over \(1\) is \(\mu_m \coloneqq \Spec k[t]/(t^m - 1)\) for
@@ -834,7 +840,8 @@ is unramified elsewhere, by part <a href="#it-crv-gm-kernel">3</a> and translati
 </ol>
 <p>
 For an elliptic curve, too, \([m]^*\omega = m\omega\) (Corollary <a href="04-ec-algebraic.html#cor-ec-mult-omega">4.4.3</a>), but
-\(\deg[m] = m^2\) (Theorem <a href="04-ec-algebraic.html#thm-ec-dual">4.3.10</a>), and \([m]\) is unramified everywhere.
+\(\deg[m] = m^2\) (Theorem <a href="04-ec-algebraic.html#thm-ec-dual">4.3.10</a>), and \([m]\) is unramified everywhere if
+\(\operatorname{char} k \nmid m\).
 </p>
 </div>
 
@@ -843,15 +850,17 @@ For an elliptic curve, too, \([m]^*\omega = m\omega\) (Corollary <a href="04-ec-
 <span class="ec-thm-head"><span class="ec-thm-name">Example 3.4.9</span>.</span> Suppose \(\operatorname{char} k \neq 2\).  Let \(E\colon y^2 = p(x)\) with \(p\) a separable
 cubic, and \(O = (0 : 1 : 0)\).  On the affine part, \(2y\,dy = p'(x)\,dx\), and \(y\) and
 \(p'(x)\) have no common zero.  So \(dx/y = 2\,dy/p'(x)\) generates \(\Omega_{E/k}\) there.
-At \(O\), \(\ord_O(x) = -2\) and \(\ord_O(y) = -3\), so \(\ord_O(dx) = -3\) and
-\(\div(dx/y) = 0\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example II.4.6].
+At \(O\), \(\ord_O(x) = -2\) by Example <a href="#eg-crv-x-coordinate">3.2.10</a>, and so \(\ord_O(y) = -3\),
+since \(y^2 = p(x)\).  Since \(O \in E(k)\) and \(\operatorname{char} k \neq 2\),
+Proposition <a href="#prop-crv-uniformizer-differential">3.4.4</a> gives
+\(\ord_O(dx) = \ord_O(x) - 1 = -3\), so \(\div(dx/y) = 0\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example II.4.6].
 </p>
 </div>
 </div>
 </div>
 
 <div id="outline-container-sec-crv-rr" class="outline-2">
-<h2 id="sec-crv-rr"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s3.5">3.5</span> The Riemann&#x2013;Roch theorem</h2>
+<h2 id="sec-crv-rr"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.5">3.5</span> The Riemann&#x2013;Roch theorem</h2>
 <div class="outline-text-2" id="text-sec-crv-rr">
 <div class="ec-thm ec-definition" id="def-crv-rr-space">
 <p>
@@ -878,7 +887,7 @@ a finite-dimensional \(k\)-vector space, and \(\ell(D) \coloneqq \dim_k \mcL(D)\
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-\(\mcL(D)\) is the space of global sections of the invertible sheaf \(\calO_C(D)\), and
+Here \(\mcL(D)\) is the space of global sections of the invertible sheaf \(\calO_C(D)\), and
 \(\calO_C(D)\) pulls back to \(\calO_{C_L}(D_L)\).  Taking global sections commutes with the
 flat base change \(\Spec L \to \Spec k\) [<a class="ec-cite" href="#bib-Hartshorne77">Har77</a>, Proposition III.9.3].  For
 \(L = \kbar\) and perfect \(k\), [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition II.5.8] proves this with
@@ -906,7 +915,7 @@ space of regular differentials on \(C\) [<a class="ec-cite" href="#bib-Poonen06"
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 See [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem II.5.4] and [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Theorem 2.4.7].  To reduce to
-\(k = \kbar\), note that \(\Omega_{C_{\kbar}/\kbar}\) is the pullback of \(\Omega_{C/k}\), so
+\(k = \kbar\), we use that \(\Omega_{C_{\kbar}/\kbar}\) is the pullback of \(\Omega_{C/k}\), so
 \(K_C\) pulls back to a canonical divisor.  Then apply Proposition <a href="#prop-crv-base-change-ld">3.5.2</a>.
 </p>
 </details>
@@ -916,7 +925,7 @@ See [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem II.5.4] and [
 <span class="ec-thm-head"><span class="ec-thm-name">Corollary 3.5.5</span>.</span> Let \(C\) be a nice curve of genus \(g\).
 </p>
 <ol class="org-ol">
-<li><a id="it-crv-rr-canonical-degree"></a> \(\deg K_C = 2g - 2\).</li>
+<li><a id="it-crv-rr-canonical-degree"></a> The canonical divisor \(K_C\) has degree \(2g - 2\).</li>
 <li><a id="it-crv-rr-large-degree"></a> If \(\deg D > 2g - 2\), then \(\ell(D) = \deg D - g + 1\).</li>
 <li><a id="it-crv-rr-base-change"></a> For every field extension \(L \supseteq k\), the nice curve \(C_L\) has genus \(g\).</li>
 </ol>
@@ -942,7 +951,7 @@ whenever \(\deg D \geq -1\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 3.5.7</span>.</span> Let \(E\colon y^2 = p(x)\) be as in Example <a href="#eg-crv-div-dx-y">3.4.9</a>.  We may take \(K_E = 0\),
 so \(E\) has genus \(\ell(0) = 1\), and \(\ell(D) = \deg D\) whenever \(\deg D \geq 1\).  In
-particular \(\ell(P) = 1\) for \(P \in E(k)\), so no function has a single simple pole.  For
+particular \(\ell(P) = 1\) for every \(P \in E(k)\), so no function has a single simple pole.  For
 \(O = (0 : 1 : 0)\), the functions \(1, x\) form a basis of \(\mcL(2O)\), and \(1, x, y\) a basis of
 \(\mcL(3O)\).  The seven functions \(1, x, y, x^2, xy, x^3, y^2\) lie in the \(6\)-dimensional
 space \(\mcL(6O)\), and the linear relation between them is the equation of \(E\)
@@ -953,12 +962,12 @@ space \(\mcL(6O)\), and the linear relation between them is the equation of \(E\
 </div>
 
 <div id="outline-container-sec-crv-hurwitz" class="outline-2">
-<h2 id="sec-crv-hurwitz"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-09-21">21 Sep 2026</time></span><span class="section-number" id="s3.6">3.6</span> The Hurwitz formula</h2>
+<h2 id="sec-crv-hurwitz"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.6">3.6</span> The Hurwitz formula</h2>
 <div class="outline-text-2" id="text-sec-crv-hurwitz">
 <div class="ec-thm ec-definition" id="def-crv-ramification-divisor">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 3.6.1</span>.</span> Let \(\varphi\colon C_1 \to C_2\) be a non-constant separable morphism, and \(\omega\) a
-non-zero differential on \(C_2\), so that \(\varphi^*\omega \neq 0\)
+non-zero differential on \(C_2\), so \(\varphi^*\omega \neq 0\)
 (Proposition <a href="#prop-crv-differentials">3.4.2</a>).  The <dfn class="ec-cdef" id="gls-ramification-divisor" data-gls="ramification-divisor">ramification divisor</dfn> of \(\varphi\) is
 </p>
 \begin{equation*}
@@ -978,8 +987,8 @@ genera \(g_1\) and \(g_2\).  Then
 2g_1 - 2 = (\deg\varphi)(2g_2 - 2) + \deg R_\varphi.
 \end{equation*}
 <p>
-For every \(P \in C_1(\kbar)\), the base change \(\varphi_{\kbar}\) satisfies
-\(\ord_P(R_{\varphi_{\kbar}}) \geq e(P) - 1\), where \(e(P) \coloneqq e_{\varphi_{\kbar}}(P)\),
+For every \(P \in C_1(\kbar)\), let \(e(P) \coloneqq e_{\varphi_{\kbar}}(P)\).  Then the
+base change \(\varphi_{\kbar}\) satisfies \(\ord_P(R_{\varphi_{\kbar}}) \geq e(P) - 1\),
 with equality if and only if
 \(\operatorname{char} k \nmid e(P)\).  So if no ramification index is divisible by
 \(\operatorname{char} k\), then
@@ -1003,8 +1012,8 @@ and [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem II.5.9].
 <div class="ec-thm ec-example" id="eg-crv-hurwitz-cubic">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 3.6.3</span>.</span> Let \(x\colon E \to \PP^1_k\) be the morphism of Example <a href="#eg-crv-x-coordinate">3.2.10</a>, with
-\(\operatorname{char} k \neq 2\).  Over \(\kbar\) it is ramified exactly at the three roots
-\((e_i, 0)\) of \(p\) and at \(O\), each with index \(2\).  Hurwitz gives
+\(\operatorname{char} k \neq 2\).  Over \(\kbar\) it is ramified exactly at the three \(\kbar\)-points
+\((e_i, 0)\), with \(e_i\) the roots of \(p\) in \(\kbar\), and at \(O\), each with index \(2\).  Hurwitz gives
 \(2g - 2 = 2 \cdot (-2) + 4 = 0\), so \(g = 1\), in agreement with
 Example <a href="#eg-crv-rr-cubic">3.5.7</a>.
 </p>
@@ -1028,7 +1037,7 @@ give the impossible value \(2 \cdot (-2) + 1\).
 </div>
 
 <div id="outline-container-sec-crv-plane-curves" class="outline-2">
-<h2 id="sec-crv-plane-curves"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s3.7">3.7</span> Plane curves</h2>
+<h2 id="sec-crv-plane-curves"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s3.7">3.7</span> Plane curves</h2>
 <div class="outline-text-2" id="text-sec-crv-plane-curves">
 <p>
 We follow [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Section I.1], and use coordinates \((X : Y : Z)\) on
@@ -1164,10 +1173,11 @@ because \(\partial F/\partial Y\) is homogeneous of degree \(d - 1\).  Substitut
 \omega = -v^{d - 3}\,\eta,
 \end{equation*}
 <p>
-so \(\ord_P(\omega) = (d - 3)\ord_P(v)\), where \(v\) is a local equation of the line
-\(Z = 0\).  The case \(X \neq 0\) is symmetric.  Hence \(\div(\omega) = (d - 3)H\).
-The degree of \(H\) is \(d\) by Theorem <a href="#thm-crv-bezout">3.7.4</a>: on a smooth curve,
-\(I_P(C, L) = \ord_P(\ell)\deg P\) for a local equation \(\ell\) of the line \(L\).
+so \(\ord_P(\omega) = (d - 3)\ord_P(v)\).  The function \(v\) is a local equation of the
+line \(Z = 0\) at \(P\).  The case \(X \neq 0\) is symmetric.  Hence \(\div(\omega) = (d - 3)H\).
+The degree of \(H\) is \(d\) by Theorem <a href="#thm-crv-bezout">3.7.4</a>: on a smooth curve \(C\), for every line \(L \neq C\),
+every closed point \(P\) of \(C \cap L\) and every local equation \(\ell\) of \(L\) at \(P\),
+we have \(I_P(C, L) = \ord_P(\ell)\deg P\).
 </p>
 </details>
 
@@ -1195,8 +1205,8 @@ By Proposition <a href="#prop-crv-plane-canonical">3.7.6</a>, \(\deg K_C = d(d -
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 3.7.8</span>.</span> Smoothness cannot be weakened to regularity here.  The curve \(E\colon y^2 = x^3 - t\)
 over \(k = \F_3(t)\) of Example <a href="02-varieties.html#eg-var-regular-not-smooth">2.4.6</a> is regular and geometrically
-integral, and as a plane cubic it has arithmetic genus \(1\).  Over \(k' \coloneqq k(s)\),
-where \(s^3 = t\), it becomes the cuspidal cubic \(y^2 = (x - s)^3\), whose normalization
+integral, and as a plane cubic it has arithmetic genus \(1\).  Let \(s\) be a cube root of
+\(t\), and \(k' \coloneqq k(s)\).  Over \(k'\), the curve \(E\) becomes the cuspidal cubic \(y^2 = (x - s)^3\), whose normalization
 \(u \mapsto (s + u^2, u^3)\) is \(\PP^1_{k'}\).  So the genus drops under base extension,
 and Corollary <a href="#cor-crv-rr">3.5.5</a> fails for \(E\).  Also \(\Omega_{E/k}\) is not
 invertible at the non-smooth point, so Definition <a href="#def-crv-canonical">3.4.3</a> does not apply.
@@ -1206,18 +1216,17 @@ invertible at the non-smooth point, so Definition <a href="#def-crv-canonical">3
 <div class="ec-thm ec-example" id="eg-crv-y-squared-h">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 3.7.9</span>.</span> Let \(h \in k[x]\) have degree \(n \geq 3\) and leading coefficient \(c\), let
-\(H(X, Z) \coloneqq Z^nh(X/Z)\) be its homogenization, and let
-\(C \coloneqq V_+(F) \subseteq \PP^2_k\), where
+\(H(X, Z) \coloneqq Z^nh(X/Z)\) be its homogenization, let
 </p>
 \begin{equation*}
 F \coloneqq Y^2Z^{n - 2} - H(X, Z),
 \end{equation*}
 <p>
-the projective closure of the affine curve \(y^2 = h(x)\).  Both \(F\) and \(C\) have
+and let \(C \coloneqq V_+(F) \subseteq \PP^2_k\), the projective closure of the affine curve \(y^2 = h(x)\).  Both \(F\) and \(C\) have
 degree \(n\).
 </p>
 <ol class="org-ol">
-<li><a id="it-crv-y2h-plane-curve"></a> <b>\(C\) is a plane curve.</b>  Since \(F \equiv -cX^n \pmod Z\), the polynomial \(Z\) does
+<li><a id="it-crv-y2h-plane-curve"></a> <b>The curve \(C\) is a plane curve.</b>  Since \(F \equiv -cX^n \pmod Z\), the polynomial \(Z\) does
 not divide \(F\), so a repeated factor of \(F\) is one of \(y^2 - h(x)\).  A
 factorization \(y^2 - h(x) = (y - g)(y + g)\) over \(\kbar\) has a repeated factor only
 if \(2g = 0\), so \(F\) has one exactly when \(\operatorname{char} k = 2\) and
@@ -1269,17 +1278,17 @@ singular: by part <a href="#it-crv-y2h-affine">2</a> when \(n\) is odd, and by p
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section III.1].</li>
 </ol>
 <p>
-So a curve \(y^2 = h(x)\) with \(\deg h \geq 4\) has no smooth plane model, and must be
-studied through some other embedding.  The case \(n = 3\) is the one we pursue, in
+So for \(\deg h \geq 4\) the plane curve \(C\) is singular, and the curve \(y^2 = h(x)\) must be
+studied through some other model.  The case \(n = 3\) is the one we pursue, in
 Section <a href="04-ec-algebraic.html#sec-ec-weierstrass">4.1</a>.
 </p>
 </div>
 </div>
 </div>
 
-<div id="outline-container-org249acfd" class="outline-2 ec-references">
-<h2 id="org249acfd">References</h2>
-<div class="outline-text-2" id="text-org249acfd">
+<div id="outline-container-org44413ae" class="outline-2 ec-references">
+<h2 id="org44413ae">References</h2>
+<div class="outline-text-2" id="text-org44413ae">
 <dl class="ec-bibliography">
 <dt id="bib-Hartshorne77">[Har77]</dt>
 <dd>Robin Hartshorne. <i>Algebraic geometry</i>. Vol. No. 52. Graduate Texts in Mathematics. Springer-Verlag, New York-Heidelberg, 1977.</dd>

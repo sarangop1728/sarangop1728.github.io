@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-12-01 Tue 08:59 -->
+<!-- 2026-12-08 Tue 04:57 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Elliptic curves as algebraic curves</title>
@@ -43,7 +43,7 @@
 <li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -57,12 +57,12 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 4</span>Elliptic curves as algebraic curves</h1>
-<div class="sources" id="orge0a5bdc">
+<div class="sources" id="org9ad4173">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Chapter III], with some material from
 [<a class="ec-cite" href="#bib-Milne20">Mil20</a>, Sections II.1, II.2, II.5 and II.6], and [<a class="ec-cite" href="#bib-Voight21">Voi21</a>, Chapters 2, 3, 5
-and 10] for quaternion algebras and their orders.  As in the previous two chapters, we
-do not assume that the ground field is perfect.
+and 10] for quaternion algebras and their orders.  As in Chapters <a href="02-varieties.html">2</a> and
+<a href="03-curves.html">3</a>, we do not assume that the ground field is perfect.
 </p>
 
 </div>
@@ -97,8 +97,8 @@ the end of Section <a href="#sec-ec-tate">4.5</a>.
 <div class="outline-text-2" id="text-sec-ec-weierstrass">
 <div class="ec-thm ec-definition" id="def-ec-elliptic-curve">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Definition 4.1.1</span>.</span> An <dfn class="ec-cdef" id="gls-elliptic-curve" data-gls="elliptic-curve">elliptic curve</dfn> over \(k\) is a pair \((E, O)\), where \(E\) is a nice
-curve over \(k\) of genus \(1\) and \(O \in E(k)\). We usually write \(E\) for
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 4.1.1</span>.</span> An <dfn class="ec-cdef" id="gls-elliptic-curve" data-gls="elliptic-curve">elliptic curve</dfn> over \(k\) is a nice curve \(E\) over \(k\) of genus \(1\)
+together with a rational point \(O \in E(k)\), written as a pair \((E, O)\). We usually write \(E\) for
 the pair. A morphism of elliptic curves \((E, O) \to (E', O')\) is a morphism
 of curves \(E \to E'\) sending \(O\) to \(O'\).
 </p>
@@ -130,8 +130,8 @@ Y^2Z + a_1XYZ + a_3YZ^2 = X^3 + a_2X^2Z + a_4XZ^2 + a_6Z^3 \tag{4.1.1}
 <p>
 with \(a_1, a_2, a_3, a_4, a_6 \in k\), which on the affine patch \(Z \neq 0\)
 reads \(y^2 + a_1xy + a_3y = x^3 + a_2x^2 + a_4x + a_6\). Intersecting with
-<dfn class="ec-cdef" id="gls-line-at-infinity" data-gls="line-at-infinity">the line at infinity</dfn> \(Z = 0\) leaves \(X^3 = 0\), so the only point at
-infinity is the flex \(O \coloneqq (0 : 1 : 0)\). We define the
+<dfn class="ec-cdef" id="gls-line-at-infinity" data-gls="line-at-infinity">the line at infinity</dfn> \(Z = 0\) leaves \(X^3 = 0\), so the only \(\kbar\)-point at
+infinity is \(O \coloneqq (0 : 1 : 0)\). We define the
 <dfn class="ec-cdef" id="gls-b-invariants" data-gls="b-invariants">\(b\)-invariants</dfn> and <dfn class="ec-cdef" id="gls-c-invariants" data-gls="c-invariants">\(c\)-invariants</dfn> of the Weierstrass equation by
 </p>
 \begin{align*}
@@ -149,13 +149,17 @@ the <dfn class="ec-cdef" id="gls-discriminant" data-gls="discriminant">discrimin
 \omega \coloneqq \frac{dx}{2y + a_1x + a_3} = \frac{dy}{3x^2 + 2a_2x + a_4 - a_1y}.
 \end{equation*}
 <p>
-These quantities satisfy \(4b_8 = b_2b_6 - b_4^2\) and \(1728\Delta = c_4^3 - c_6^2\).
+By direct computation (Example <a href="#eg-ec-magma-invariants">4.1.3</a>), these quantities satisfy
+\(4b_8 = b_2b_6 - b_4^2\) and \(1728\Delta = c_4^3 - c_6^2\).
 </p>
 </div>
 
 <p>
 A <dfn class="ec-cdef" id="gls-flex" data-gls="flex">flex</dfn> of a plane cubic is a smooth \(\kbar\)-point \(P\) whose tangent line meets
-the cubic at \(P\) with multiplicity \(3\). The tangent line at \(O\) is \(Z = 0\).  The two
+the cubic at \(P\) with multiplicity \(3\). The gradient of the cubic form
+\eqref{eq:ec-weierstrass} at \(O\) is \((0, 0, 1)\), so the tangent line at \(O\) is
+\(Z = 0\), which meets the cubic only at \(O\), with multiplicity \(3\).  So \(O\) is a
+flex.  The two
 expressions for \(\omega\) agree because
 \(f \coloneqq y^2 + a_1xy + a_3y - x^3 - a_2x^2 - a_4x - a_6\) satisfies
 \(\frac{\partial f}{\partial x}\,dx + \frac{\partial f}{\partial y}\,dy = 0\), and
@@ -195,9 +199,9 @@ c4, c6 := <span class="org-function-name">Explode</span>(<span class="org-functi
 
 <div class="ec-thm ec-lemma" id="lem-ec-short-form">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Lemma 4.1.4</span> <span class="ec-thm-title">(Short Weierstrass form)</span>.</span> If \(\operatorname{char} k \neq 2\), completing the square in \(y\), and then, if also
-\(\operatorname{char} k \neq 3\), completing the cube in \(x\), brings the equation to the
-short form
+<span class="ec-thm-head"><span class="ec-thm-name">Lemma 4.1.4</span> <span class="ec-thm-title">(Short Weierstrass form)</span>.</span> If \(\operatorname{char} k \neq 2\), completing the square in \(y\) brings a Weierstrass
+equation to the form \(y^2 = f(x)\) with \(f \in k[x]\) a monic cubic.  If moreover
+\(\operatorname{char} k \neq 3\), completing the cube in \(x\) then brings it to the short form
 </p>
 \begin{equation}
 \label{eq:ec-short-weierstrass}
@@ -265,8 +269,9 @@ A := -c4/48;  B := -c6/864;
 </div>
 
 <p>
-The last line records that neither substitution changes \(\Delta\), as both have
-\(u = 1\). The same holds for \(j\) and for \(\omega\).  The displayed formulas are those of
+The last line records that neither substitution changes \(\Delta\).  Neither changes
+\(j\) or \(\omega\) either, since both have \(u = 1\)
+(Proposition <a href="#prop-ec-change-of-variables">4.1.7</a>).  The displayed formulas are those of
 Definition <a href="#def-ec-weierstrass">4.1.2</a> read off the short form.
 </p>
 </details>
@@ -280,7 +285,7 @@ define elliptic curves over any field \(k\).
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.1.5</span>.</span> Let \(E\) be the plane cubic \eqref{eq:ec-weierstrass}.
 </p>
 <ol class="org-ol">
-<li>\(E\) is smooth if and only if \(\Delta \neq 0\).</li>
+<li>The curve \(E\) is smooth if and only if \(\Delta \neq 0\).</li>
 <li>If \(\Delta \neq 0\), then \((E, O)\) is an elliptic curve over \(k\), and the invariant
 differential satisfies \(\div(\omega) = 0\).</li>
 </ol>
@@ -308,8 +313,7 @@ Proposition <a href="03-curves.html#prop-crv-plane-canonical">3.7.6</a>.
 <p>
 The converse is the first application of the Riemann&#x2013;Roch theorem: every
 elliptic curve is a Weierstrass cubic. Example <a href="03-curves.html#eg-crv-rr-cubic">3.5.7</a> already contains
-the idea, run backwards. The following is [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition
-III.3.1].
+the idea, run backwards.
 </p>
 
 <div class="ec-thm ec-theorem" id="thm-ec-weierstrass-model">
@@ -340,7 +344,8 @@ The functions \(x\) and \(y\) are <dfn class="ec-cdef" id="gls-weierstrass-coord
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-Since \(E\) has genus \(1\), Corollary <a href="03-curves.html#cor-crv-rr">3.5.5</a> gives \(\ell(nO) = n\) for every
+This is [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.3.1].  Since \(E\) has genus \(1\),
+Corollary <a href="03-curves.html#cor-crv-rr">3.5.5</a> gives \(\ell(nO) = n\) for every
 \(n \geq 1\).  So \(\mcL(O) = k\), and we may choose \(x \in \mcL(2O)\) and \(y \in \mcL(3O)\) with
 \(\{1, x\}\) and \(\{1, x, y\}\) bases. Then \(\ord_O(x) = -2\) and \(\ord_O(y) = -3\).  The
 seven functions \(1, x, y, x^2, xy, y^2, x^3\) lie in the \(6\)-dimensional space
@@ -356,13 +361,13 @@ Proposition <a href="03-curves.html#prop-crv-extend">3.2.1</a>, and \(\varphi(O)
 The morphism \(x\colon E \to \PP^1_k\) pulls \(\infty\) back to \(2O\), so it
 has degree \(2\) by Proposition <a href="03-curves.html#prop-crv-ramification">3.2.8</a>. Likewise \(y\) has
 degree \(3\). Hence \([k(E) : k(x, y)]\) divides \(2\) and \(3\), so \(k(E) =
-k(x, y)\) and \(\varphi\) is birational onto \(C\). If \(C\) were singular,
-then \(C_{\kbar}\), and so \(E_{\kbar}\), would be birational to
-\(\PP^1_{\kbar}\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.1.6]. Compare Example
-<a href="02-varieties.html#eg-var-nodal-cubic">2.3.5</a>. By Corollary <a href="03-curves.html#cor-crv-degree-one">3.2.6</a> this would make the nice
-curve \(E_{\kbar}\) isomorphic to \(\PP^1_{\kbar}\), which has genus \(0\),
-whereas \(E_{\kbar}\) has genus \(1\) by Corollary <a href="03-curves.html#cor-crv-rr">3.5.5</a>. Since the genus
-is a geometric invariant, \(C\) is smooth, and \(\varphi\) is an isomorphism by
+k(x, y)\) and \(\varphi\) is birational onto \(C\). Since the genus is a geometric
+invariant, the nice curve \(E_{\kbar}\) has genus \(1\) by Corollary <a href="03-curves.html#cor-crv-rr">3.5.5</a>, so it
+is not isomorphic to \(\PP^1_{\kbar}\), which has genus \(0\). By Corollary
+<a href="03-curves.html#cor-crv-degree-one">3.2.6</a>, it is therefore not birational to \(\PP^1_{\kbar}\), and neither is
+\(C_{\kbar}\). A singular Weierstrass cubic over \(\kbar\) is birational to
+\(\PP^1_{\kbar}\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.1.6] (compare Example
+<a href="02-varieties.html#eg-var-nodal-cubic">2.3.5</a>), so \(C\) is smooth, and \(\varphi\) is an isomorphism by
 Corollary <a href="03-curves.html#cor-crv-degree-one">3.2.6</a>.
 </p>
 
@@ -481,8 +486,8 @@ over \(k\).  The failure is already visible in the short form.
 
 <div class="ec-thm ec-definition" id="def-ec-quadratic-twist">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Definition 4.1.9</span>.</span> Suppose \(\operatorname{char} k \neq 2, 3\), so that every elliptic curve has a short
-Weierstrass model.  Let \(E\colon y^2 = x^3 + Ax + B\), and let \(d \in k^\times\).  The
+<span class="ec-thm-head"><span class="ec-thm-name">Definition 4.1.9</span>.</span> Suppose that \(\operatorname{char} k \neq 2, 3\).  Then every elliptic curve has a short
+Weierstrass model (Lemma <a href="#lem-ec-short-form">4.1.4</a>).  Let \(E\colon y^2 = x^3 + Ax + B\), and let \(d \in k^\times\).  The
 <dfn class="ec-cdef" id="gls-quadratic-twist" data-gls="quadratic-twist">quadratic twist</dfn> of \(E\) by \(d\) is
 </p>
 \begin{equation*}
@@ -491,7 +496,8 @@ E^{(d)}\colon y^2 = x^3 + d^2Ax + d^3B.
 </div>
 
 <p>
-The curve \(E^{(d)}\) is \(dy^2 = x^3 + Ax + B\) in the coordinates \(dx\) and \(d^2y\).  So
+The substitution \(x = dx'\), \(y = d^2y'\) turns the equation of \(E^{(d)}\) into
+\(dy'^2 = x'^3 + Ax' + B\).  So
 \((x, y) \mapsto (dx, d^{3/2}y)\) is an isomorphism \(E \to E^{(d)}\) over \(k(\sqrt{d})\), and
 \(j(E^{(d)}) = j(E)\).  Suppose now that \(j(E) \neq 0, 1728\), that is \(AB \neq 0\).  By
 Proposition <a href="#prop-ec-change-of-variables">4.1.7</a> an isomorphism \(E \to E^{(d)}\) over \(k\) would be
@@ -500,13 +506,13 @@ a change of variables \(x = u^2x'\), \(y = u^3y'\) with \(u^4 = d^{-2}\) and
 exactly when \(d \in k^{\times 2}\), and the quadratic twists of \(E\) are indexed by
 \(d \in k^\times/k^{\times 2}\).  They all share one \(j\)-invariant.  For \(j = 0\) and
 \(j = 1728\) the curve has extra automorphisms and there are more twists than these. See
-Theorem <a href="#thm-ec-automorphisms">4.7.11</a> and Question <a href="10-selmer-sha.html#q-ss-twists-ell">10.1.16</a>.
+Theorem <a href="#thm-ec-automorphisms">4.7.11</a> and Question <a href="10-selmer-sha.html#q-ss-twists-ell">10.2.16</a>.
 </p>
 
 <div class="ec-thm ec-example" id="eg-ec-quadratic-twist">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.1.10</span>.</span> Take \(E\colon y^2 = x^3 + x + 1\) over \(\Q\) and \(d = -1\), so that
-\(E^{(-1)}\colon y^2 = x^3 + x - 1\).  Here \(d^6 = 1\), so the two curves have the same
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.1.10</span>.</span> Take \(E\colon y^2 = x^3 + x + 1\) over \(\Q\) and \(d = -1\).  Then
+\(E^{(-1)}\) is the curve \(y^2 = x^3 + x - 1\).  Here \(d^6 = 1\), so the two curves have the same
 discriminant \(-496\) as well as the same \(j\)-invariant \(6912/31\). They are nonetheless
 not isomorphic over \(\Q\), because \(-1 \notin \Q^{\times 2}\).  They become isomorphic
 over \(\Q(i)\).  So \(\Delta\) and \(j\) together do not determine an elliptic curve up to
@@ -532,7 +538,7 @@ twists, the extra twists that \(j = 1728\) admits.
 
 <p>
 Twists, in general and for elliptic curves, are the subject of
-Section <a href="10-selmer-sha.html#sec-ss-twists">10.1</a>. The cubic twists of
+Section <a href="10-selmer-sha.html#sec-ss-twists">10.2</a>. The cubic twists of
 Section <a href="#sec-ec-selmer">4.8</a> are the other case we meet in this chapter.
 </p>
 
@@ -599,7 +605,8 @@ applies, so the single special value is covered.
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 In part <a href="#it-ec-j-isomorphism">1</a>, an isomorphism over \(\kbar\) is a change of variables
-\eqref{eq:ec-change-of-variables} over \(\kbar\), so it preserves \(j\) by
+\eqref{eq:ec-change-of-variables} over \(\kbar\) by part <a href="#it-ec-model-uniqueness">2</a> of
+Theorem <a href="#thm-ec-weierstrass-model">4.1.6</a>, so it preserves \(j\) by
 Proposition <a href="#prop-ec-change-of-variables">4.1.7</a>.  For the converse, suppose
 \(\operatorname{char} k \neq 2, 3\) and put both curves in the short form
 \eqref{eq:ec-short-weierstrass}.  The changes of variables preserving that form are
@@ -719,7 +726,7 @@ that produced \eqref{eq:ec-short-weierstrass}.  In the two remaining characteris
 model \eqref{eq:ec-weierstrass} and apply a substitution \eqref{eq:ec-change-of-variables},
 reading off the new coefficients from the transformation table
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Table 3.1].  Nothing deep goes into the choice of \(u, r, s, t\): one
-only asks that certain coefficients become \(0\) or \(1\).  Each step below can be watched
+asks only that certain coefficients become \(0\) or \(1\).  Each step below can be watched
 in Magma over the function field in the coefficients, in the characteristic at hand, with
 <code>subst</code> as defined above. The blocks run in one session, in order, and each redefines the
 \(a_i\) it needs.
@@ -815,7 +822,7 @@ There \(b_2 = b_4 = 0\) and \(b_6 = a_3^2\), so \(\Delta = -27a_3^4 = a_3^4\), w
 <p>
 Since \(\Delta \neq 0\), the two characteristic \(2\) rows force \(a_6 \neq 0\) and
 \(a_3 \neq 0\) respectively. In characteristic \(2\) there is no smooth Weierstrass equation
-with \(a_1 = a_3 = 0\).
+with \(a_1 = a_3 = 0\), since then \(b_2 = b_4 = b_6 = 0\), so \(\Delta = 0\).
 </p>
 
 <p>
@@ -862,13 +869,14 @@ Theorem <a href="#thm-ec-automorphisms">4.7.11</a>.
 </div>
 
 <div id="outline-container-sec-ec-group-law" class="outline-2">
-<h2 id="sec-ec-group-law"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.2">4.2</span> The group law</h2>
+<h2 id="sec-ec-group-law"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.2">4.2</span> The group law</h2>
 <div class="outline-text-2" id="text-sec-ec-group-law">
 <p>
 On \(\C/\Lambda\) the group law comes for free from addition in \(\C\).  On an elliptic
 curve over \(k\) it comes from the group \(\Pic^0 E\) of degree-\(0\) divisors modulo
 principal divisors (Proposition <a href="03-curves.html#prop-crv-principal">3.3.2</a>): for a curve of genus \(1\), the
-map \(P \mapsto [P - O]\) is a bijection \(E(k) \to \Pic^0 E\).
+map \(P \mapsto [P - O]\) is a bijection \(E(k) \to \Pic^0 E\)
+(Proposition <a href="#prop-ec-abel-jacobi">4.2.2</a>).
 </p>
 
 <div class="ec-thm ec-lemma" id="lem-ec-points-not-equivalent">
@@ -911,12 +919,15 @@ Uniqueness in part <a href="#it-ec-aj-sigma">1</a> is Lemma <a href="#lem-ec-poi
 \(\deg(D + O) = 1\), so \(\ell(D + O) = 1\) by Corollary <a href="03-curves.html#cor-crv-rr">3.5.5</a>.  Let \(f\) span
 \(\mcL(D + O)\).  Then \(\div(f) + D + O\) is an effective divisor of degree \(1\), so it is a
 single closed point \(P\) of degree \(1\), that is, a rational point, and
-\(D \sim P - O\).  Part <a href="#it-ec-aj-kappa">2</a> follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.3.4].
+\(D \sim P - O\).  Part <a href="#it-ec-aj-kappa">2</a> follows from part <a href="#it-ec-aj-sigma">1</a>: by
+uniqueness, \(\sigma\) is constant on linear equivalence classes, and the map
+\(\Pic^0 E \to E(k)\) it induces is inverse to \(\kappa\)
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.3.4].
 </p>
 </details>
 
 <p>
-Note that the argument works over \(k\) itself, with no Galois descent: an effective
+The argument works over \(k\) itself, with no Galois descent: an effective
 divisor of degree \(1\) is automatically a rational point.  Since \(O\) is a rational point,
 \(\Pic^0 E\) is also \((\Pic^0 E_{\ksep})^{\Gal_k}\) by
 Warning <a href="03-curves.html#warn-crv-pic-rational-point">3.3.8</a>, so both readings of \(\Pic^0\) give \(E(k)\).  This
@@ -957,7 +968,7 @@ Combine Proposition <a href="03-curves.html#prop-crv-principal">3.3.2</a> with P
 <p>
 For a smooth plane cubic whose base point is a flex, such as a Weierstrass cubic, this
 group law is the classical chord-and-tangent construction, illustrated in
-Figure <a href="#fig-ec-chord-tangent">4.2.1</a>.  By Definition <a href="#def-ec-weierstrass">4.1.2</a>, the point at infinity
+Figure <a href="#fig-ec-chord-tangent">4.2.1</a>.  By the discussion after Definition <a href="#def-ec-weierstrass">4.1.2</a>, the point at infinity
 of a Weierstrass cubic is a flex, with tangent line \(Z = 0\).
 </p>
 
@@ -970,7 +981,7 @@ of a Weierstrass cubic is a flex, with tangent line \(Z = 0\).
 <li><a id="it-ec-chord-rule"></a> If a line meets \(E\) in \(P, Q, R \in E(\kbar)\), counted with intersection
 multiplicity, then \(P + Q + R = O\).</li>
 <li><a id="it-ec-chord-negation"></a> If \(E\) is a Weierstrass cubic \eqref{eq:ec-weierstrass} and \(O = (0 : 1 : 0)\), then
-\(-P = (x_0, -y_0 - a_1x_0 - a_3)\) for \(P = (x_0, y_0)\).</li>
+\(-P = (x_0, -y_0 - a_1x_0 - a_3)\) for every \(P = (x_0, y_0) \in E(\kbar)\) other than \(O\).</li>
 </ol>
 <p>
 So \(P + Q\) is obtained by drawing the line through \(P\) and \(Q\) (the tangent line if
@@ -984,9 +995,9 @@ the third intersection point of the line through \(R\) and \(O\).
 <p>
 We may assume that \(k = \kbar\).  Let \(L_O\) be a linear form defining the tangent line at
 \(O\), which meets \(E\) only at \(O\), with multiplicity \(3\). For a Weierstrass cubic,
-\(L_O = Z\) (Definition <a href="#def-ec-weierstrass">4.1.2</a>).  Let \(L\) be a linear form defining the
-line.  On a smooth curve the intersection number at a closed point \(P\) is
-\(\ord_P(L/L_O)\deg P\) away from \(L_O = 0\) (see the proof of
+\(L_O = Z\) (the discussion after Definition <a href="#def-ec-weierstrass">4.1.2</a>).  Let \(L\) be a linear form defining the
+line.  On a smooth curve the intersection number at a closed point \(P'\) is
+\(\ord_{P'}(L/L_O)\deg P'\) away from \(L_O = 0\) (see the proof of
 Proposition <a href="03-curves.html#prop-crv-plane-canonical">3.7.6</a>), so by Theorem <a href="03-curves.html#thm-crv-bezout">3.7.4</a>
 </p>
 \begin{equation*}
@@ -1001,19 +1012,19 @@ the roots in \(y\) of \(f(x_0, y) = 0\), whose sum is \(-a_1x_0 - a_3\).  Part <
 </details>
 
 <figure class="ec-figure" id="fig-ec-chord-tangent">
-<img class="ec-tikz" src="figures/dd9ff1f7da158015b2fc4cd2b959b0ddf420b220.svg" style="--ec-w: 18.62em" alt=""/>
+<img class="ec-tikz" src="figures/8a81deab279b14eb8b1f9180e25731854e5fb1a6.svg" style="--ec-w: 18.62em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 4.2.1</span>. The chord-and-tangent law on \(y^2 = x^3 - x + 1\) over \(\R\): the line through \(P = (-1, 1)\) and \(Q = (0, 1)\) meets the curve again at \(R = (1, 1)\), and \(P + Q = -R = (1, -1)\).</figcaption>
 </figure>
 
 <p>
-To compute the third intersection point we expand the cubic form along a line.  For
-vectors \(P, Q \in k^3\) we write
+To compute the third intersection point we expand the cubic form along a line.  For a
+cubic form \(F \in k[X, Y, Z]\) and vectors \(P, Q \in k^3\) we write
 \(\nabla F(P) \cdot Q \coloneqq \sum_i \frac{\partial F}{\partial X_i}(P)\, Q_i\).
 </p>
 
 <div class="ec-thm ec-lemma" id="lem-ec-polar-expansion">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Lemma 4.2.5</span> <span class="ec-thm-title">(Polar expansion)</span>.</span> Let \(F \in k[X, Y, Z]\) be a cubic form, and \(P, Q \in k^3\).  Then, for \(s, t \in k\),
+<span class="ec-thm-head"><span class="ec-thm-name">Lemma 4.2.5</span> <span class="ec-thm-title">(Polar expansion)</span>.</span> Let \(F \in k[X, Y, Z]\) be a cubic form, and \(P, Q \in k^3\).  Then, for all \(s, t \in k\),
 </p>
 \begin{equation}
 \label{eq:ec-polar-expansion}
@@ -1053,8 +1064,8 @@ Proposition <a href="#prop-ec-chord-tangent">4.2.4</a>.  We write \(\kbar\)-poin
 Then \(A\) and \(B\) do not both vanish, the line through \(P_1\) and \(P_2\) meets
 \(E\) in the third intersection point \(R \coloneqq BP_1 - AP_2\), and
 \(P_1 + P_2 = -R\).</li>
-<li><a id="it-ec-add-tangent"></a> <b>Tangent.</b>  Let \(P \in E(\kbar)\), and let \(Q \in \kbar^3\) be a vector on the tangent
-line at \(P\), that is \(\nabla F(P) \cdot Q = 0\), which is not a multiple of \(P\).
+<li><a id="it-ec-add-tangent"></a> <b>Tangent.</b>  Let \(P \in E(\kbar)\), and let \(Q \in \kbar^3\), not a multiple of \(P\), satisfy
+\(\nabla F(P) \cdot Q = 0\), that is, lie on the tangent line at \(P\).
 Then \(F(Q)\) and \(\nabla F(Q) \cdot P\) do not both vanish, the tangent line meets
 \(E\) again in \(R \coloneqq F(Q)P - (\nabla F(Q) \cdot P)\,Q\), and \([2]P = -R\).</li>
 <li><a id="it-ec-add-weierstrass"></a> <b>Weierstrass cubics.</b>  If \(E\) is the Weierstrass cubic \eqref{eq:ec-weierstrass}
@@ -1082,7 +1093,8 @@ For part <a href="#it-ec-add-tangent">2</a>, \(F(P) = 0\) and \(\nabla F(P) \cdo
 \(F(sP + tQ) = t^2\bigl(s\,\nabla F(Q) \cdot P + tF(Q)\bigr)\).  The double root at
 \(t = 0\) is the tangency at \(P\), and the remaining root
 \((s : t) = \bigl(F(Q) : -\nabla F(Q) \cdot P\bigr)\) is \(R\). As before the two
-coefficients cannot both vanish.  Then \(P + P + R = O\).
+coefficients cannot both vanish.  Then \(P + P + R = O\) by
+Proposition <a href="#prop-ec-chord-tangent">4.2.4</a>.
 </p>
 
 <p>
@@ -1091,8 +1103,8 @@ The vector \(Q\) satisfies \(\nabla F(P) \cdot Q = \frac{\partial F}{\partial X}
 \frac{\partial F}{\partial Y} - \frac{\partial F}{\partial Y} \frac{\partial F}{\partial X} = 0\).
 It is non-zero: if both partial derivatives vanished at \(P\), the Euler relation
 \(X \frac{\partial F}{\partial X} + Y \frac{\partial F}{\partial Y} + Z \frac{\partial F}{\partial Z} = 3F\)
-evaluated at \(P\) would give \(Z_0 \frac{\partial F}{\partial Z}(P) = 0\), so, as
-\(Z_0 \neq 0\) for \(P \neq O\), the \(\kbar\)-point \(P\) would be singular.  Finally, \(Q\) has
+evaluated at \(P = (X_0 : Y_0 : Z_0)\) would give \(Z_0 \frac{\partial F}{\partial Z}(P) = 0\),
+so, since \(Z_0 \neq 0\) for \(P \neq O\), the \(\kbar\)-point \(P\) would be singular.  Finally, \(Q\) has
 third coordinate \(0\) and \(P\) does not, so \(Q\) is not a multiple of \(P\).
 </p>
 </details>
@@ -1111,19 +1123,22 @@ the classical algorithm.
 <ol class="org-ol">
 <li>If \(x_1 = x_2\) and \(y_1 + y_2 + a_1x_2 + a_3 = 0\), then \(P_1 + P_2 = O\).</li>
 <li><p>
-Otherwise set
+Otherwise, if \(x_1 \neq x_2\), set
 </p>
-\begin{align*}
-\lambda &\coloneqq \frac{y_2 - y_1}{x_2 - x_1}, &
-\nu &\coloneqq \frac{y_1x_2 - y_2x_1}{x_2 - x_1}
-&& \text{if } x_1 \neq x_2, \\
-\lambda &\coloneqq \frac{3x_1^2 + 2a_2x_1 + a_4 - a_1y_1}{2y_1 + a_1x_1 + a_3}, &
-\nu &\coloneqq \frac{-x_1^3 + a_4x_1 + 2a_6 - a_3y_1}{2y_1 + a_1x_1 + a_3}
-&& \text{if } x_1 = x_2,
-\end{align*}
+\begin{equation*}
+\lambda \coloneqq \frac{y_2 - y_1}{x_2 - x_1}, \qquad
+\nu \coloneqq \frac{y_1x_2 - y_2x_1}{x_2 - x_1}.
+\end{equation*}
 <p>
-so that \(y = \lambda x + \nu\) is the line through \(P_1\) and \(P_2\), or the tangent
-line if \(P_1 = P_2\).  Then \(P_1 + P_2 = (x_3, y_3)\) with
+If \(x_1 = x_2\), set
+</p>
+\begin{gather*}
+\lambda \coloneqq \frac{3x_1^2 + 2a_2x_1 + a_4 - a_1y_1}{2y_1 + a_1x_1 + a_3}, \\
+\nu \coloneqq \frac{-x_1^3 + a_4x_1 + 2a_6 - a_3y_1}{2y_1 + a_1x_1 + a_3}.
+\end{gather*}
+<p>
+In both cases \(y = \lambda x + \nu\) is the line through \(P_1\) and \(P_2\), or the
+tangent line if \(P_1 = P_2\).  Then \(P_1 + P_2 = (x_3, y_3)\) with
 </p>
 \begin{equation*}
 x_3 = \lambda^2 + a_1\lambda - a_2 - x_1 - x_2, \qquad
@@ -1196,7 +1211,7 @@ define morphisms of \(k\)-varieties
 +\colon E \times E \to E, \qquad -\colon E \to E.
 \end{equation*}
 <p>
-In particular, for \(Q \in E(k)\), translation \(\tau_Q\colon E \to E\),
+In particular, for every \(Q \in E(k)\), the translation \(\tau_Q\colon E \to E\),
 \(P \mapsto P + Q\), is an isomorphism of curves.
 </p>
 </div>
@@ -1243,8 +1258,8 @@ lines are the roots of \(T^2 + a_1T - a_2\).  Let
 L \coloneqq k[T]/(T^2 + a_1T - a_2)
 \end{equation*}
 <p>
-be the algebra of tangent slopes, and let \(\alpha\) and \(\alpha' = -a_1 - \alpha\) be the
-images of the roots.  Its discriminant is \(b_2\), so \(L\) is separable exactly when
+be the algebra of tangent slopes, let \(\alpha\) be the image of \(T\) in \(L\), and let
+\(\alpha' \coloneqq -a_1 - \alpha\).  The discriminant of \(T^2 + a_1T - a_2\) is \(b_2\), so \(L\) is separable exactly when
 \(c_4 \neq 0\): then \(S\) is a node, with two tangent directions, and otherwise a cusp
 (Remark <a href="#rem-ec-singular-cubics">4.1.12</a>).  If \(c_4 \neq 0\), then \(L \cong L_d\)
 <a class="ec-eqref" href="02-varieties.html#mjx-eqn%3Aeq%3Avar-quadratic-algebra">(2.1.1)</a>, with
@@ -1292,7 +1307,9 @@ is an isomorphism of group varieties \(E^{\ns} \to \Ga\).
 </p></li>
 </ol>
 <p>
-Both hypotheses on \(S\) hold if \(k\) is perfect, and the one on the tangent line holds if
+Both hypotheses on \(S\) hold if \(k\) is perfect: the singular point and, for a cusp, its
+tangent line are unique, hence fixed by \(\Gal_k\), hence defined over \(k\), since
+\(\ksep = \kbar\).  The hypothesis on the tangent line also holds if
 \(\operatorname{char} k \neq 2\), where \(\beta = -a_1/2\).  Over \(\kbar\), these are the
 isomorphisms \(E^{\ns}(\kbar) \cong \kbar^\times\) and \(E^{\ns}(\kbar) \cong \kbar\) of
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.2.5].
@@ -1308,8 +1325,8 @@ at \(S\).  So a line through two points of \(E^{\ns}(K)\), or tangent to \(E\) a
 not pass through \(S\), and its third intersection point with \(E\), counted with
 multiplicity as a root of the restriction of \(F\) to the line, lies in \(E^{\ns}(K)\).  As
 in Proposition <a href="#prop-ec-chord-tangent">4.2.4</a>, define \(-P\) as the third intersection point of the
-line through \(P\) and \(O\), and \(P + Q \coloneqq -R\), where \(R\) is the third
-intersection point of the line through \(P\) and \(Q\).  Suppose that
+line through \(P\) and \(O\), and, letting \(R\) be the third intersection point of the
+line through \(P\) and \(Q\), set \(P + Q \coloneqq -R\).  Suppose that
 \(\varphi\colon E^{\ns}(K) \to G(K)\) is a bijection onto the \(K\)-points of a group
 variety \(G\), written additively, with \(\varphi(O) = 0\), and such that whenever
 \(P_1, P_2, P_3 \in E^{\ns}(K)\) are the three intersection points of a line with \(E\),
@@ -1341,11 +1358,12 @@ the \(\kbar\)-points with parameters the roots of \(ct^3 + at + b\).  Since this
 <p>
 <b>The node, split.</b>  Suppose first that \(\alpha, \alpha' \in k\).  The coordinates
 \(U \coloneqq Y - \alpha X\), \(W \coloneqq Y - \alpha' X\) and \(Z\) are projective
-coordinates on \(\PP^2\), since \(\alpha \neq \alpha'\). In them \(S = (0 : 0 : 1)\),
-\(O = (1 : 1 : 0)\), \(X = (U - W)/(\alpha' - \alpha)\), and \(E\) is
+coordinates on \(\PP^2\), since \(\alpha \neq \alpha'\). Let \(c \coloneqq (\alpha' - \alpha)^3\).
+In these coordinates \(S = (0 : 0 : 1)\), \(O = (1 : 1 : 0)\),
+\(X = (U - W)/(\alpha' - \alpha)\), and \(E\) is
 </p>
 \begin{equation*}
-c\,UWZ = (U - W)^3, \qquad c \coloneqq (\alpha' - \alpha)^3,
+c\,UWZ = (U - W)^3,
 \end{equation*}
 <p>
 because \(Y^2 + a_1XY - a_2X^2 = UW\).  On \(E^{\ns}\), \(U\) and \(W\) are non-zero, since
@@ -1388,13 +1406,14 @@ the split case.
 </div>
 
 <div id="outline-container-sec-ec-isogenies" class="outline-2">
-<h2 id="sec-ec-isogenies"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.3">4.3</span> Isogenies</h2>
+<h2 id="sec-ec-isogenies"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.3">4.3</span> Isogenies</h2>
 <div class="outline-text-2" id="text-sec-ec-isogenies">
 <p>
 By Proposition <a href="01-riemann-surfaces.html#prop-rs-torus-maps">1.3.1</a>, every holomorphic map of complex tori is a
 homomorphism followed by a translation, and holomorphic homomorphisms are the maps
 \(z \mapsto \alpha z\) with \(\alpha\Lambda_1 \subseteq \Lambda_2\) (Corollary <a href="01-riemann-surfaces.html#cor-rs-torus-homs">1.3.2</a>).
-We now prove the algebraic analogue.
+The algebraic analogues are Example <a href="#eg-ec-translation">4.3.5</a> and
+Theorem <a href="#thm-ec-isogeny-homomorphism">4.3.6</a>.
 </p>
 
 <div class="ec-thm ec-definition" id="def-ec-isogeny">
@@ -1402,7 +1421,7 @@ We now prove the algebraic analogue.
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 4.3.1</span>.</span> Let \(E_1\) and \(E_2\) be elliptic curves over \(k\).  An
 <dfn class="ec-cdef" id="gls-isogeny-of-elliptic-curves" data-gls="isogeny-of-elliptic-curves">isogeny</dfn> is a morphism \(\varphi\colon E_1 \to E_2\) with
 \(\varphi(O_1) = O_2\).  By Proposition <a href="03-curves.html#prop-crv-surjective">3.2.2</a>, either
-\(\varphi = 0\) is constant, or \(\varphi\) is surjective and has a degree
+\(\varphi\) is constant, equal to \(O_2\) (written \(\varphi = 0\)), or \(\varphi\) is surjective and has a degree
 (Definition <a href="03-curves.html#def-crv-degree">3.2.5</a>). We set \(\deg 0 \coloneqq 0\).  The curves are isogenous if
 there is a non-zero isogeny between them.  We write \(\Hom(E_1, E_2)\) for the set of
 isogenies, \(\End(E) \coloneqq \Hom(E, E)\) and \(\Aut(E)\) for the invertible elements of
@@ -1416,20 +1435,22 @@ Unlike Definition <a href="01-riemann-surfaces.html#def-rs-isogeny">1.3.3</a>, w
 Remark <a href="02-varieties.html#rem-var-defined-over-k">2.3.2</a>, elements of \(\Hom(E_1, E_2)\) are morphisms over \(k\),
 and \(\Hom(E_1, E_2) \subseteq \Hom(E_{1,\kbar}, E_{2,\kbar})\). Silverman writes
 \(\Hom(E_1, E_2)\) for the latter.  By Theorem <a href="#thm-ec-group-variety">4.2.10</a>, \(\Hom(E_1, E_2)\) is a group under
-\((\varphi + \psi)(P) \coloneqq \varphi(P) + \psi(P)\), and \(\End(E)\) is a ring under
-composition.
+\((\varphi + \psi)(P) \coloneqq \varphi(P) + \psi(P)\).  With composition, \(\End(E)\) is a
+ring: distributivity on the left uses that isogenies are homomorphisms
+(Theorem <a href="#thm-ec-isogeny-homomorphism">4.3.6</a> below).
 </p>
 
 <div class="ec-thm ec-example" id="eg-ec-isogeny-mult">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.2</span>.</span> For \(m \in \Z\), the multiplication by \(m\) map \([m]\colon E \to E\) is an isogeny,
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.2</span>.</span> For every \(m \in \Z\), the multiplication by \(m\) map \([m]\colon E \to E\) is an isogeny,
 by Theorem <a href="#thm-ec-group-variety">4.2.10</a>.  Its kernel is the group scheme \(E[m]\), and \(E[m](\kbar)\) is the \(m\)-torsion subgroup of \(E(\kbar)\).
 </p>
 </div>
 
 <div class="ec-thm ec-example" id="eg-ec-isogeny-frobenius">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.3</span>.</span> Suppose \(\operatorname{char} k = p > 0\) and \(q = p^r\).  The relative Frobenius
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.3</span>.</span> Suppose that \(\operatorname{char} k = p > 0\), and let \(q \coloneqq p^r\) for some
+\(r \geq 1\).  The relative Frobenius
 morphism \(\Frob\colon E \to E^{(q)}\) of Definition <a href="03-curves.html#def-crv-frobenius">3.2.11</a> sends
 \((0 : 1 : 0)\) to \((0 : 1 : 0)\), and \(E^{(q)}\) is the Weierstrass cubic with
 coefficients \(a_i^q\), which has discriminant \(\Delta^q \neq 0\).  So \(\Frob\) is an
@@ -1448,7 +1469,7 @@ isogeny, purely inseparable of degree \(q\) by Proposition <a href="03-curves.ht
 
 <div class="ec-thm ec-example" id="eg-ec-translation">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.5</span>.</span> For \(Q \in E(k)\), \(Q \neq O\), the translation \(\tau_Q\) is a morphism but not an
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.3.5</span>.</span> For every \(Q \in E(k)\) other than \(O\), the translation \(\tau_Q\) is a morphism but not an
 isogeny.  Every morphism \(\psi\colon E_1 \to E_2\) is
 \(\tau_{\psi(O_1)} \circ \varphi\) with \(\varphi \coloneqq \tau_{-\psi(O_1)} \circ \psi\)
 an isogeny, as in Proposition <a href="01-riemann-surfaces.html#prop-rs-torus-maps">1.3.1</a>.
@@ -1466,10 +1487,13 @@ every field \(L \supseteq k\).
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 After base extension we may assume \(L = k\), and that \(\varphi \neq 0\).  By
-Proposition <a href="03-curves.html#prop-crv-pullback">3.3.6</a>, \(\varphi_*\colon \Pic^0 E_1 \to \Pic^0 E_2\) is a
+Proposition <a href="03-curves.html#prop-crv-pullback">3.3.6</a>, the map \(\varphi_*\) from \(\Pic^0 E_1\) to \(\Pic^0 E_2\) is a
 homomorphism, and \(\varphi_*(P - O_1) = \varphi(P) - O_2\) for \(P \in E_1(k)\), because
-rational points have residue degree \(1\).  So \(\varphi = \kappa_2^{-1} \circ \varphi_*
-\circ \kappa_1\) on \(E_1(k)\), a composition of homomorphisms
+rational points have residue degree \(1\).  So, on \(E_1(k)\),
+\[
+\varphi = \kappa_2^{-1} \circ \varphi_* \circ \kappa_1,
+\]
+a composition of homomorphisms
 (Proposition <a href="#prop-ec-abel-jacobi">4.2.2</a>) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem III.4.8].
 </p>
 </details>
@@ -1478,8 +1502,8 @@ rational points have residue degree \(1\).  So \(\varphi = \kappa_2^{-1} \circ \
 <p><span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.3.7</span>.</span> </p>
 <ol class="org-ol">
 <li><a id="it-ec-hom-mult-nonzero"></a> If \(m \neq 0\), then \([m] \neq 0\).</li>
-<li><a id="it-ec-hom-torsion-free"></a> \(\Hom(E_1, E_2)\) is a torsion-free \(\Z\)-module.</li>
-<li><a id="it-ec-hom-end-domain"></a> \(\End(E)\) is a ring of characteristic \(0\) without zero divisors.</li>
+<li><a id="it-ec-hom-torsion-free"></a> The group \(\Hom(E_1, E_2)\) is a torsion-free \(\Z\)-module.</li>
+<li><a id="it-ec-hom-end-domain"></a> The ring \(\End(E)\) has characteristic \(0\) and no zero divisors.</li>
 </ol>
 </div>
 
@@ -1495,7 +1519,7 @@ non-constant morphisms compose to non-constant morphisms.  This gives parts <a h
 
 <p>
 We write \(\ker\varphi\) for the kernel of \(\varphi\) on \(E_1(\kbar)\).  The kernel of a
-non-zero isogeny is finite, being a fiber.  The next theorem is the
+non-zero isogeny is finite, being a fiber.  Theorem <a href="#thm-ec-isogeny-kernel">4.3.8</a> is the
 analogue of Lemma <a href="01-riemann-surfaces.html#lem-rs-isogeny-kernel">1.3.6</a>. It is the Galois theory of function fields of
 elliptic curves.
 </p>
@@ -1508,7 +1532,7 @@ elliptic curves.
 <li><a id="it-ec-kernel-fibers"></a> For every \(Q \in E_2(\kbar)\), the fiber \(\varphi^{-1}(Q) \subseteq E_1(\kbar)\) has
 \(\deg_s \varphi\) elements, and \(e_\varphi(P) = \deg_i \varphi\) for every
 \(P \in E_1(\kbar)\).</li>
-<li><a id="it-ec-kernel-separable"></a> Suppose \(\varphi\) is separable.  Then \(\varphi\) is unramified,
+<li><a id="it-ec-kernel-separable"></a> Suppose that \(\varphi\) is separable.  Then \(\varphi\) is unramified,
 \(\#\ker\varphi = \deg\varphi\), and \(\kbar(E_1)/\varphi^*\kbar(E_2)\) is a Galois
 extension, with Galois group \(\ker\varphi\) acting by \(T \mapsto \tau_T^*\).</li>
 </ol>
@@ -1518,13 +1542,13 @@ extension, with Galois group \(\ker\varphi\) acting by \(T \mapsto \tau_T^*\).</
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 By Proposition <a href="03-curves.html#prop-crv-ramification">3.2.8</a>, all but finitely many fibers have
-\(\deg_s\varphi\) elements.  But for \(Q, Q' \in E_2(\kbar)\) with \(\varphi(P) = Q\) and
-\(\varphi(P') = Q'\), translation by \(P' - P\) is a bijection
+\(\deg_s\varphi\) elements.  Now let \(Q, Q' \in E_2(\kbar)\), and choose
+\(P, P' \in E_1(\kbar)\) with \(\varphi(P) = Q\) and \(\varphi(P') = Q'\).  Then translation by \(P' - P\) is a bijection
 \(\varphi^{-1}(Q) \to \varphi^{-1}(Q')\), by Theorem <a href="#thm-ec-isogeny-homomorphism">4.3.6</a>, and it
 preserves ramification indices.  So all fibers have the same size and the same
 ramification indices, and part <a href="#it-ec-kernel-fibers">1</a> follows from
 \(\sum_{P \mapsto Q} e_\varphi(P) = \deg\varphi\).  In part <a href="#it-ec-kernel-separable">2</a>, \(e_\varphi = 1\), so
-\(\#\ker\varphi = \deg\varphi\).  The translations \(\tau_T\), \(T \in \ker\varphi\), give
+\(\#\ker\varphi = \deg\varphi\).  The translations \(\tau_T\) for \(T \in \ker\varphi\) give
 \(\deg\varphi\) distinct automorphisms of \(\kbar(E_1)\) over \(\varphi^*\kbar(E_2)\), so
 the extension is Galois [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem III.4.10].
 </p>
@@ -1534,7 +1558,7 @@ the extension is Galois [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, T
 If \(\varphi\) is separable, the scheme-theoretic fiber \(\varphi^{-1}(O_2)\) is étale over
 \(k\), so \(\ker\varphi \subseteq E_1(\ksep)\), and it is a \(\Gal_k\)-stable subgroup.  So
 an isogeny determines a finite \(\Gal_k\)-module.  Conversely, every finite subgroup is a
-kernel. This replaces the lattice \(\Lambda_2 \supseteq \Lambda_1\) of Chapter <a href="01-riemann-surfaces.html">1</a>.
+kernel (Proposition <a href="#prop-ec-quotient">4.3.9</a>). This replaces the lattice \(\Lambda_2 \supseteq \Lambda_1\) of Chapter <a href="01-riemann-surfaces.html">1</a>.
 </p>
 
 <div class="ec-thm ec-proposition" id="prop-ec-quotient">
@@ -1543,9 +1567,9 @@ kernel. This replaces the lattice \(\Lambda_2 \supseteq \Lambda_1\) of Chapter <
 over \(\kbar\), unique up to isomorphism, and a separable isogeny
 \(\varphi\colon E_{\kbar} \to E'\) with \(\ker\varphi = \Phi\).  We write
 \(E/\Phi \coloneqq E'\).  If \(\Phi \subseteq E(\ksep)\) is \(\Gal_k\)-stable, then \(E'\)
-and \(\varphi\) can be defined over \(k\).  Moreover, if \(\varphi\colon E_1 \to E_2\) is
+and \(\varphi\) can be defined over \(k\).  Moreover, if \(\alpha\colon E_1 \to E_2\) is
 separable and \(\psi\colon E_1 \to E_3\) is an isogeny with
-\(\ker\varphi \subseteq \ker\psi\), then \(\psi = \lambda \circ \varphi\) for a unique
+\(\ker\alpha \subseteq \ker\psi\), then \(\psi = \lambda \circ \alpha\) for a unique
 isogeny \(\lambda\colon E_2 \to E_3\).
 </p>
 </div>
@@ -1573,18 +1597,19 @@ Theorem <a href="01-riemann-surfaces.html#thm-rs-dual-isogeny">1.3.8</a>.
 <span class="ec-thm-head"><span class="ec-thm-name">Theorem 4.3.10</span>.</span> Let \(\varphi\colon E_1 \to E_2\) be an isogeny of degree \(d\).
 </p>
 <ol class="org-ol">
-<li><a id="it-ec-dual-unique"></a> There is a unique isogeny \(\hat\varphi\colon E_2 \to E_1\), the
-<dfn class="ec-cdef" id="gls-dual-isogeny" data-gls="dual-isogeny">dual isogeny</dfn>, with \(\hat\varphi \circ \varphi = [d]\).  If \(\varphi \neq 0\),
+<li><a id="it-ec-dual-unique"></a> There is an isogeny \(\hat\varphi\colon E_2 \to E_1\), the
+<dfn class="ec-cdef" id="gls-dual-isogeny" data-gls="dual-isogeny">dual isogeny</dfn>, with \(\hat\varphi \circ \varphi = [d]\).  It is unique if
+\(\varphi \neq 0\), and for \(\varphi = 0\) we set \(\hat\varphi \coloneqq 0\).  If \(\varphi \neq 0\),
 then on rational points \(\hat\varphi = \sigma \circ \varphi^* \circ \kappa_2\), that is,
 \(Q \mapsto \sigma\bigl(\varphi^*(Q - O_2)\bigr)\), with \(\sigma\) as in
 Proposition <a href="#prop-ec-abel-jacobi">4.2.2</a>.  We set \(\hat 0 \coloneqq 0\).</li>
-<li><a id="it-ec-dual-other-side"></a> \(\varphi \circ \hat\varphi = [d]\) on \(E_2\).</li>
-<li><a id="it-ec-dual-composition"></a> \(\widehat{\lambda \circ \varphi} = \hat\varphi \circ \hat\lambda\) for an isogeny
-\(\lambda\colon E_2 \to E_3\).</li>
-<li><a id="it-ec-dual-sum"></a> \(\widehat{\varphi + \psi} = \hat\varphi + \hat\psi\) for
-\(\psi \in \Hom(E_1, E_2)\).</li>
-<li><a id="it-ec-dual-mult"></a> \(\widehat{[m]} = [m]\) and \(\deg[m] = m^2\) for all \(m \in \Z\).</li>
-<li><a id="it-ec-dual-degree"></a> \(\deg\hat\varphi = \deg\varphi\) and \(\hat{\hat\varphi} = \varphi\).</li>
+<li><a id="it-ec-dual-other-side"></a> The composite \(\varphi \circ \hat\varphi\) is \([d]\) on \(E_2\).</li>
+<li><a id="it-ec-dual-composition"></a> For every isogeny \(\lambda\colon E_2 \to E_3\), we have
+\(\widehat{\lambda \circ \varphi} = \hat\varphi \circ \hat\lambda\).</li>
+<li><a id="it-ec-dual-sum"></a> For every \(\psi \in \Hom(E_1, E_2)\), we have
+\(\widehat{\varphi + \psi} = \hat\varphi + \hat\psi\).</li>
+<li><a id="it-ec-dual-mult"></a> For all \(m \in \Z\), we have \(\widehat{[m]} = [m]\) and \(\deg[m] = m^2\).</li>
+<li><a id="it-ec-dual-degree"></a> The dual satisfies \(\deg\hat\varphi = \deg\varphi\) and \(\hat{\hat\varphi} = \varphi\).</li>
 </ol>
 </div>
 
@@ -1678,10 +1703,10 @@ by parts <a href="#it-ec-dual-unique">1</a>, <a href="#it-ec-dual-other-side">2<
 </p>
 \begin{equation*}
 E_1\colon y_1^2 = x_1^3 + ax_1^2 + bx_1, \qquad
-E_2\colon y_2^2 = x_2^3 - 2ax_2^2 + (a^2 - 4b)x_2,
+E_2\colon y_2^2 = x_2^3 - 2ax_2^2 + (a^2 - 4b)x_2.
 \end{equation*}
 <p>
-with \(x_i, y_i\) the affine coordinates of \(E_i\).  Both cubics have distinct roots, so
+Both cubics have distinct roots, so
 both curves are smooth, and \(T \coloneqq (0, 0)\) is a point of order \(2\) on \(E_1\).  Let
 </p>
 \begin{equation*}
@@ -1734,7 +1759,7 @@ rank \(2\), whereas \(\C^\times \cong \C/2\pi i\Z\) is the quotient by a subgrou
 </div>
 
 <div id="outline-container-sec-ec-invariant-differential" class="outline-2">
-<h2 id="sec-ec-invariant-differential"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.4">4.4</span> The invariant differential</h2>
+<h2 id="sec-ec-invariant-differential"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.4">4.4</span> The invariant differential</h2>
 <div class="outline-text-2" id="text-sec-ec-invariant-differential">
 <p>
 On \(\C/\Lambda\), the differential \(dz\) is invariant under translation, and an isogeny
@@ -1788,7 +1813,7 @@ projections, and translation invariance forces both coefficients to be \(1\).
 
 <p>
 The two plus signs have different meanings: the first is addition in
-\(\Hom(E', E)\), the second is addition of differentials.
+\(\Hom(E', E)\), and the second is addition of differentials.
 </p>
 
 <div class="ec-thm ec-corollary" id="cor-ec-mult-omega">
@@ -1820,7 +1845,7 @@ separable if and only if \(p \nmid m\).  In particular \(1 - \Frob\) is separabl
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-\(\Frob\) is inseparable, so \(\Frob^*\omega = 0\) by Proposition <a href="03-curves.html#prop-crv-differentials">3.4.2</a>.  By
+The isogeny \(\Frob\) is inseparable, so \(\Frob^*\omega = 0\) by Proposition <a href="03-curves.html#prop-crv-differentials">3.4.2</a>.  By
 Theorem <a href="#thm-ec-omega-additive">4.4.2</a> and Corollary <a href="#cor-ec-mult-omega">4.4.3</a>,
 \((m + n\Frob)^*\omega = m\omega\), which vanishes if and only if \(p \mid m\)
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Corollary III.5.5].
@@ -1848,13 +1873,13 @@ models of elliptic curves \(E_1\), \(E_2\) and \(E_3\).
 <ol class="org-ol">
 <li><a id="it-ec-c-phi-unique"></a> For every isogeny \(\varphi\colon E_1 \to E_2\) there is a unique \(c_\varphi \in k\) with
 \(\varphi^*\omega_2 = c_\varphi\,\omega_1\).</li>
-<li><a id="it-ec-c-phi-ring"></a> \(c_{\lambda \circ \varphi} = c_\lambda c_\varphi\) for \(\lambda\colon E_2 \to E_3\), and
-\(c_{\varphi + \psi} = c_\varphi + c_\psi\) for \(\psi \in \Hom(E_1, E_2)\).</li>
+<li><a id="it-ec-c-phi-ring"></a> For all isogenies \(\lambda\colon E_2 \to E_3\) and all \(\psi \in \Hom(E_1, E_2)\),
+we have \(c_{\lambda \circ \varphi} = c_\lambda c_\varphi\) and \(c_{\varphi + \psi} = c_\varphi + c_\psi\).</li>
 <li><a id="it-ec-c-phi-rescale"></a> Replacing \(\omega_1\) by \(u\omega_1\), with \(u \in k^\times\), replaces \(c_\varphi\) by
 \(c_\varphi/u\).</li>
-<li><a id="it-ec-c-phi-separable"></a> \(\varphi\) is separable if and only if \(c_\varphi \neq 0\).</li>
-<li><a id="it-ec-c-phi-dual"></a> \(c_{\hat\varphi}\,c_\varphi = \deg\varphi\), where \(c_{\hat\varphi}\) is computed with
-\(\omega_2\) and \(\omega_1\).</li>
+<li><a id="it-ec-c-phi-separable"></a> The isogeny \(\varphi\) is separable if and only if \(c_\varphi \neq 0\).</li>
+<li><a id="it-ec-c-phi-dual"></a> Computing \(c_{\hat\varphi}\) with \(\omega_2\) and \(\omega_1\), we have
+\(c_{\hat\varphi}\,c_\varphi = \deg\varphi\).</li>
 </ol>
 </div>
 
@@ -1870,8 +1895,9 @@ Theorem <a href="#thm-ec-isogeny-homomorphism">4.3.6</a>, so by Proposition <a h
 \end{equation*}
 <p>
 Write \(\varphi^*\omega_2 = g\omega_1\) with \(g \in k(E_1)\).  Since \(\omega_1\) is invariant
-too, \(g \circ \tau_P = g\) for every \(P\).  If \(g \neq 0\) had a pole, it would have a pole
-at every point of \(E_1(\kbar)\). So \(g\) is constant, and \(g \in k\) by
+too, \(g \circ \tau_P = g\) for every \(P\).  So the set of poles of \(g\) is a finite subset of
+\(E_1(\kbar)\) stable under all translations.  A non-empty such subset would be all of the
+infinite set \(E_1(\kbar)\), so \(g\) has no poles.  So \(g\) is constant, and \(g \in k\) by
 Proposition <a href="03-curves.html#prop-crv-zeros-poles">3.1.7</a>.  Part <a href="#it-ec-c-phi-ring">2</a> follows from
 \((\lambda \circ \varphi)^* = \varphi^* \circ \lambda^*\) and Theorem <a href="#thm-ec-omega-additive">4.4.2</a>,
 part <a href="#it-ec-c-phi-rescale">3</a> is immediate, and part <a href="#it-ec-c-phi-separable">4</a> is Proposition <a href="03-curves.html#prop-crv-differentials">3.4.2</a>.  For part <a href="#it-ec-c-phi-dual">5</a>, by
@@ -1887,7 +1913,7 @@ parts <a href="#it-ec-c-phi-ring">2</a> and <a href="#it-ec-c-phi-rescale">3</a>
 that \(\varphi^*\omega = c_\varphi\,\omega\).  Then \(\varphi \mapsto c_\varphi\) is a ring
 homomorphism \(\End(E) \to k\) whose kernel consists of \(0\) and the inseparable
 endomorphisms.  If \(\operatorname{char} k = 0\), then \(\End(E_{\kbar})\) embeds in \(\kbar\),
-and so it is commutative.
+so it is commutative.
 </p>
 </div>
 
@@ -1921,7 +1947,7 @@ on \(E_i\).  Since \(\varphi^*y_2 = y_1(x_1^2 - b)/x_1^2\) and
 The same computation gives \(c_\psi = 1\), and
 \(\iota^*\omega_1 = (dx_3/4)/(2y_3/8) = 2\,\omega_3\), so \(c_\iota = 2\).  Hence
 \(c_{\hat\varphi} = 2\) and \(c_{\hat\varphi}c_\varphi = 2 = \deg\varphi\), as part <a href="#it-ec-c-phi-dual">5</a> of
-Proposition <a href="#prop-ec-c-phi">4.4.5</a> requires.  If we only knew that
+Proposition <a href="#prop-ec-c-phi">4.4.5</a> requires.  If we knew only that
 \(\iota \circ \psi \circ \varphi = \pm[2]\), this would decide the sign, since
 \(c_{[-2]} = -2 \neq 2\).
 </p>
@@ -1929,11 +1955,11 @@ Proposition <a href="#prop-ec-c-phi">4.4.5</a> requires.  If we only knew that
 
 <div class="ec-thm ec-corollary" id="cor-ec-dual-inseparable">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Corollary 4.4.8</span>.</span> Suppose \(\operatorname{char} k = p > 0\).
+<span class="ec-thm-head"><span class="ec-thm-name">Corollary 4.4.8</span>.</span> Suppose that \(\operatorname{char} k = p > 0\), and let \(\varphi\) be an isogeny.
 </p>
 <ol class="org-ol">
 <li><a id="it-ec-insep-dual"></a> If \(p \mid \deg\varphi\), then \(\varphi\) or \(\hat\varphi\) is inseparable.</li>
-<li><a id="it-ec-insep-p"></a> \([p]\) is inseparable.</li>
+<li><a id="it-ec-insep-p"></a> The isogeny \([p]\) is inseparable.</li>
 </ol>
 </div>
 
@@ -1958,9 +1984,9 @@ elements.
 <div class="ec-thm ec-warning" id="warn-ec-torsion-imperfect">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Warning 4.4.9</span>.</span> If \(k\) is imperfect, the points of \(E[p](\kbar)\) need not lie in \(E(\ksep)\).  Let
-\(k \coloneqq \F_5(u)\) and \(E\colon y^2 = x^3 + 3x + u\), with \(j = 2/(u^2 + 4)\).  Its
-\(5\)-division polynomial is \((x^5 - c_1)(x^5 - c_2)\), with \(c_1 = 4u^2 + 2u + 1\) and
-\(c_2 = u^2 + 2u + 4\).  So the four non-zero points of \(E[5](\kbar)\) have \(x\)-coordinates
+\(k \coloneqq \F_5(u)\) and \(E\colon y^2 = x^3 + 3x + u\), with \(j = 2/(u^2 + 4)\).  Let
+\(c_1 \coloneqq 4u^2 + 2u + 1\) and \(c_2 \coloneqq u^2 + 2u + 4\).  The \(5\)-division polynomial
+of \(E\) is \((x^5 - c_1)(x^5 - c_2)\).  So the four non-zero points of \(E[5](\kbar)\) have \(x\)-coordinates
 \(c_1^{1/5}\) and \(c_2^{1/5}\), which are purely inseparable over \(k\) and not in \(k\).
 Hence \(E[5](\kbar) \cong \Z/5\Z\), but \(E[5](\kbar) \cap E(\ksep) = \{O\}\).  This does not contradict
 the discussion after Theorem <a href="#thm-ec-isogeny-kernel">4.3.8</a>, since \([5]\) is inseparable.
@@ -1970,7 +1996,7 @@ the discussion after Theorem <a href="#thm-ec-isogeny-kernel">4.3.8</a>, since \
 </div>
 
 <div id="outline-container-sec-ec-tate" class="outline-2">
-<h2 id="sec-ec-tate"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.5">4.5</span> The Tate module</h2>
+<h2 id="sec-ec-tate"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.5">4.5</span> The Tate module</h2>
 <div class="outline-text-2" id="text-sec-ec-tate">
 <div class="ec-thm ec-corollary" id="cor-ec-torsion">
 <p>
@@ -1982,9 +2008,6 @@ the discussion after Theorem <a href="#thm-ec-isogeny-kernel">4.3.8</a>, since \
 <li><a id="it-ec-torsion-p"></a> If \(\operatorname{char} k = p > 0\), then either \(E[p^e](\kbar) = 0\) for all \(e \geq 1\), or
 \(E[p^e](\kbar) \cong \Z/p^e\Z\) for all \(e \geq 1\).</li>
 </ol>
-<p>
-Here \(E[N](\kbar)\) is the kernel of \([N]\) on \(E(\kbar)\).
-</p>
 </div>
 
 <details class="ec-proof">
@@ -1998,7 +2021,9 @@ The same holds for every divisor of \(N\).  A finite abelian group of order \(N^
 <li>Write \([p] = \Versch \circ \Frob\), with \(\Frob\) the \(p\)-th power relative
 Frobenius and \(\Versch\) its Verschiebung (Definition <a href="#def-ec-verschiebung">4.3.12</a>).
 Here \(\Frob\) is purely inseparable of degree \(p\).  Then
-\(\#E[p^e](\kbar) = \deg_s[p^e] = (\deg_s\Versch)^e\), and \(\deg_s\Versch \in \{1, p\}\)
+\(\#E[p^e](\kbar) = \deg_s[p^e] = (\deg_s\Versch)^e\), the first equality by
+part <a href="#it-ec-kernel-fibers">1</a> of Theorem <a href="#thm-ec-isogeny-kernel">4.3.8</a>, the second since
+\(\deg_s\) is multiplicative and \(\deg_s\Frob = 1\).  Moreover \(\deg_s\Versch \in \{1, p\}\)
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Corollary III.6.4].</li>
 </ol>
 </details>
@@ -2015,8 +2040,8 @@ Compare with Example <a href="01-riemann-surfaces.html#eg-rs-mult-by-m">1.3.4</a
 <p>
 the second isomorphism depending on a choice of basis.  For instance, for
 \(y^2 = (x - e_1)(x - e_2)(x - e_3)\) as in Example <a href="#eg-ec-two-torsion">4.2.9</a>, \(E[2](\kbar)\) consists
-of rational points and \(\bar\rho_{E,2}\) is trivial.  If \(y^2 = p(x)\) with \(p\)
-irreducible, then \(\Gal_k\) permutes the three roots of \(p\), and \(\bar\rho_{E,2}\) has
+of rational points and \(\bar\rho_{E,2}\) is trivial.  If \(E\colon y^2 = h(x)\) with
+\(h \in k[x]\) irreducible, then \(\Gal_k\) permutes the three roots of \(h\), and \(\bar\rho_{E,2}\) has
 image containing an element of order \(3\) in \(\GL_2(\F_2) \cong S_3\).
 </p>
 
@@ -2069,21 +2094,22 @@ on each \(E[\ell^n](\ksep)\).
 </div>
 
 <p>
-Likewise, \(T_\ell(\Gm) \coloneqq \varprojlim_n \mu_{\ell^n}(\ksep)\), with the maps
-\(\zeta \mapsto \zeta^\ell\), is also written \(\Z_\ell(1)\).  Choosing primitive
+Likewise, let \(T_\ell(\Gm) \coloneqq \varprojlim_n \mu_{\ell^n}(\ksep)\), with the maps
+\(\zeta \mapsto \zeta^\ell\).  It is also written \(\Z_\ell(1)\).  Choosing primitive
 \(\ell^n\)-th roots of unity \(\zeta_{\ell^n}\) with \(\zeta_{\ell^{n+1}}^\ell = \zeta_{\ell^n}\),
 which is possible because \(\zeta \mapsto \zeta^\ell\) maps \(\mu_{\ell^{n+1}}(\ksep)\) onto
 \(\mu_{\ell^n}(\ksep)\), gives an isomorphism \(\Z_\ell \to T_\ell(\Gm)\),
 \((a_n)_n \mapsto (\zeta_{\ell^n}^{a_n})_n\).  Over \(\C\) one can take
 \(\zeta_{\ell^n} = e^{2\pi i/\ell^n}\).  The group \(\Gal_k\) acts on \(T_\ell(\Gm)\) through
 the \(\ell\)-adic cyclotomic character \(\chi_\ell\colon \Gal_k \to \Z_\ell^\times\),
-defined by \(\sigma(\zeta) = \zeta^{\chi_\ell(\sigma)}\).  In characteristic \(p\),
+defined by \(\sigma(\zeta) = \zeta^{\chi_\ell(\sigma)}\) for all \(\sigma \in \Gal_k\), all \(n\)
+and all \(\zeta \in \mu_{\ell^n}(\ksep)\).  In characteristic \(p\),
 \(T_p(\Gm) = 0\).
 </p>
 
 <p>
-By Corollary <a href="#cor-ec-torsion">4.5.1</a>, \(T_\ell(E) \cong \Z_\ell^2\) as a \(\Z_\ell\)-module, so
-\(\rho_{E,\ell}\) takes values in \(\GL_2(\Z_\ell)\) after choosing a basis. And
+Using Corollary <a href="#cor-ec-torsion">4.5.1</a>, we show below that \(T_\ell(E) \cong \Z_\ell^2\) as a
+\(\Z_\ell\)-module.  So \(\rho_{E,\ell}\) takes values in \(\GL_2(\Z_\ell)\) after choosing a basis. And
 \(T_p(E)\) is \(0\) or \(\Z_p\) if \(p = \operatorname{char} k > 0\)
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition III.7.1].  Concretely, \([\ell]\colon E[\ell^{n+1}](\ksep) \to
 E[\ell^n](\ksep)\) is surjective, because \([\ell]\) is surjective on \(E(\kbar)\).  Choose a basis
@@ -2124,7 +2150,8 @@ instance \(P_2 \coloneqq (i, 1 - i)\) and \(Q_2 \coloneqq (1 + \sqrt 2, 2 + \sqr
 \(x = 1 + \sqrt 2\).  They satisfy \([2]P_2 = (0, 0)\) and \([2]Q_2 = (1, 0)\), so, with
 \(P_1 \coloneqq (0, 0)\) and \(Q_1 \coloneqq (1, 0)\), \((P_2, Q_2)\) is a basis of \(E[4](\Qbar)\) as
 above.  Hence \(E[4](\Qbar) \subseteq E(\Q(i, \sqrt 2))\), and \(\Q(i, \sqrt 2) = \Q(\zeta_8)\) is the
-field generated by \(\mu_8(\Qbar)\), which it must contain by Corollary <a href="#cor-ec-weil-roots-of-unity">4.6.5</a>.
+field generated by \(\mu_8(\Qbar)\).  It contains \(\mu_4(\Qbar)\), as it must by
+Corollary <a href="#cor-ec-weil-roots-of-unity">4.6.5</a>.
 Complex conjugation \(\sigma\) fixes \(Q_2\) and sends \(P_2\) to
 \((-i, 1 + i) = [3]P_2 + [2]Q_2\), so in this basis
 </p>
@@ -2141,7 +2168,7 @@ just as \((-1, i, \zeta_8, \dots)\) is a \(\Z_2\)-basis of \(T_2(\Gm)\).
 
 <p>
 An isogeny \(\varphi\colon E_1 \to E_2\) restricts to maps \(E_1[\ell^n](\ksep) \to E_2[\ell^n](\ksep)\)
-compatible with \([\ell]\), and so induces a \(\Z_\ell\)-linear map
+compatible with \([\ell]\), so it induces a \(\Z_\ell\)-linear map
 \(\varphi_\ell\colon T_\ell(E_1) \to T_\ell(E_2)\).  Since \(\varphi\) is a morphism of
 \(k\)-varieties, \(\varphi_\ell\) commutes with \(\Gal_k\).  The construction respects
 composition and sums, and \([m]_\ell = m\), so Theorem <a href="#thm-ec-dual">4.3.10</a> gives
@@ -2266,7 +2293,7 @@ We summarize the comparison between the multiplicative group and an elliptic cur
 </div>
 
 <div id="outline-container-sec-ec-weil" class="outline-2">
-<h2 id="sec-ec-weil"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-14">14 Oct 2026</time></span><span class="section-number" id="s4.6">4.6</span> The Weil pairing</h2>
+<h2 id="sec-ec-weil"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.6">4.6</span> The Weil pairing</h2>
 <div class="outline-text-2" id="text-sec-ec-weil">
 <p>
 In Example <a href="01-riemann-surfaces.html#eg-rs-mult-by-m">1.3.4</a> we compared \((\C/\Lambda)[N]\) with the group \(\mu_N(\C)\) of
@@ -2280,13 +2307,13 @@ roots of unity.  There is a deeper link: if \(\Lambda = \Z\omega_1 \oplus \Z\ome
 <p>
 is a well defined, bilinear, alternating and non-degenerate map
 \((\C/\Lambda)[N] \times (\C/\Lambda)[N] \to \mu_N(\C)\).  Over an arbitrary field there
-is no \(e^{2\pi i t}\), but the pairing can be built from functions.  Its values lie in
-\(\mu_N(\ksep)\), where \(\mu_N = \Gm[N]\), so the Weil pairing relates the torsion of \(E\) to the torsion of the
+is no \(e^{2\pi i t}\), but the pairing can be built from functions.  Recall that \(\mu_N = \Gm[N]\).  The values of the
+pairing lie in \(\mu_N(\ksep)\), so the Weil pairing relates the torsion of \(E\) to the torsion of the
 multiplicative group.
 </p>
 
 <p>
-Fix \(N \geq 2\) with \(\operatorname{char} k \nmid N\), so that
+Fix \(N \geq 2\) with \(\operatorname{char} k \nmid N\).  Then
 \(E[N](\kbar) = E[N](\ksep) \cong (\Z/N\Z)^2\) by Corollary <a href="#cor-ec-torsion">4.5.1</a>.  Let
 \(S, T \in E[N](\ksep)\).  Choose divisors
 </p>
@@ -2345,7 +2372,7 @@ Proposition <a href="03-curves.html#prop-crv-principal">3.3.2</a>, and replacing
 
 <p>
 Now replace \(D_S\) by \(D_S + \div(h)\), which is the general divisor linearly equivalent
-to \(D_S\). Moving \(D_T\) if necessary, we may assume the supports stay disjoint.  Then \(f_S\)
+to \(D_S\). Moving \(D_T\) if necessary, we may assume that the supports stay disjoint.  Then \(f_S\)
 is replaced by \(f_S h^N\), and \(e_N(S, T)\) is multiplied by
 </p>
 \begin{equation*}
@@ -2356,7 +2383,7 @@ the last equality by reciprocity.  The same argument applies to \(D_T\).
 </p>
 
 <p>
-Finally, \(\deg D_S = \deg D_T = 0\) gives
+Finally, since \(\div f_S = N D_S\) and \(\div f_T = N D_T\), reciprocity gives
 </p>
 \begin{equation*}
 e_N(S, T)^N = \frac{f_S(D_T)^N}{f_T(D_S)^N} = \frac{f_S(N D_T)}{f_T(N D_S)}
@@ -2381,18 +2408,18 @@ defined, and neither fact needs \(e^{2\pi i t}\).
 <li><a id="it-ec-weil-bilinear"></a> bilinear;</li>
 <li><a id="it-ec-weil-alternating"></a> alternating: \(e_N(T, T) = 1\), so \(e_N(S, T) = e_N(T, S)^{-1}\);</li>
 <li><a id="it-ec-weil-non-degenerate"></a> non-degenerate: if \(e_N(S, T) = 1\) for all \(S \in E[N](\ksep)\), then \(T = O\);</li>
-<li><a id="it-ec-weil-galois"></a> Galois equivariant: \(\sigma(e_N(S, T)) = e_N(\sigma(S), \sigma(T))\) for
+<li><a id="it-ec-weil-galois"></a> Galois equivariant: \(\sigma(e_N(S, T)) = e_N(\sigma(S), \sigma(T))\) for all
 \(\sigma \in \Gal_k\);</li>
-<li><a id="it-ec-weil-compatible"></a> compatible: \(e_{NN'}(S, T) = e_N([N']S, T)\) for \(S \in E[NN'](\ksep)\) and \(T \in E[N](\ksep)\);</li>
-<li><a id="it-ec-weil-adjoint"></a> adjoint for isogenies: \(e_N(\varphi S, T) = e_N(S, \hat\varphi T)\) for
-\(\varphi\colon E_1 \to E_2\), \(S \in E_1[N](\ksep)\) and \(T \in E_2[N](\ksep)\).</li>
+<li><a id="it-ec-weil-compatible"></a> compatible: \(e_{NN'}(S, T) = e_N([N']S, T)\) for all \(S \in E[NN'](\ksep)\) and \(T \in E[N](\ksep)\);</li>
+<li><a id="it-ec-weil-adjoint"></a> adjoint for isogenies: \(e_N(\varphi S, T) = e_N(S, \hat\varphi T)\) for every
+isogeny \(\varphi\colon E_1 \to E_2\) and all \(S \in E_1[N](\ksep)\) and \(T \in E_2[N](\ksep)\).</li>
 </ol>
 </div>
 
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-Parts <a href="#it-ec-weil-bilinear">1</a> and <a href="#it-ec-weil-galois">4</a> come straight from the definition.  For additivity in the first variable,
+For part <a href="#it-ec-weil-bilinear">1</a>, consider additivity in the first variable, and
 take \(D_{S_1}\), \(D_{S_2}\) and \(D_{S_1 + S_2}\) supported away from \(D_T\).  Their
 difference is linearly equivalent to \((S_1) + (S_2) - (S_1 + S_2) - (O)\), a divisor of
 degree \(0\) that sums to \(O\) in \(E(\ksep)\), hence is \(\div(h)\) for some \(h\) by
@@ -2415,8 +2442,8 @@ and for parts <a href="#it-ec-weil-non-degenerate">3</a>, <a href="#it-ec-weil-c
 \(T' \in E[N^2](\ksep)\) with \([N]T' = T\).  The divisor
 \(\sum_{R \in E[N](\ksep)} \bigl((T' + R) - (R)\bigr)\) has degree \(0\) and sums to
 \([N^2]T' = O\), so it is \(\div(g)\) for some \(g\), and then \(f \circ [N]\) and \(g^N\)
-have the same divisor. Rescaling \(f\) gives \(f \circ [N] = g^N\).  For
-\(S \in E[N](\ksep)\) and \(X \in E(\ksep)\) we get \(g(X + S)^N = f([N]X) = g(X)^N\), so
+have the same divisor. Rescaling \(f\) gives \(f \circ [N] = g^N\).  For all
+\(S \in E[N](\ksep)\) and \(X \in E(\ksep)\), we get \(g(X + S)^N = f([N]X) = g(X)^N\), so
 \(g(X + S)/g(X)\) is an \(N\)-th root of unity, and as a function of \(X\) it is a
 morphism \(E \to \PP^1\) that is not surjective, hence constant.  That constant is
 \(e_N(S, T)\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Exercise 3.16].  This construction makes the analogy with
@@ -2445,8 +2472,8 @@ Corollary <a href="#cor-ec-torsion">4.5.1</a>.  If \(E[N](\ksep) \subseteq E(k)\
 
 <div class="ec-thm ec-example" id="eg-ec-weil-q">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.6.6</span>.</span> If \(E\) is an elliptic curve over \(\Q\) and \(N \geq 3\), then \(E[N](\Qbar) \not\subseteq E(\Q)\),
-since \(\mu_N(\Qbar) \not\subseteq \Q\).  So \(E(\Q)_{\tors}\) never contains a copy of
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.6.6</span>.</span> If \(E\) is an elliptic curve over \(\Q\) and \(N \geq 3\), then \(E[N](\Qbar) \not\subseteq E(\Q)\)
+by Corollary <a href="#cor-ec-weil-roots-of-unity">4.6.5</a>, since \(\mu_N(\Qbar) \not\subseteq \Q\).  So \(E(\Q)_{\tors}\) never contains a copy of
 \((\Z/N\Z)^2\) with \(N \geq 3\), while \((\Z/2\Z)^2\) does occur
 (Example <a href="#eg-ec-two-torsion">4.2.9</a>).
 </p>
@@ -2496,7 +2523,7 @@ the degree (Corollary <a href="#cor-ec-degree-quadratic">4.3.11</a>) gives Hasse
 </div>
 
 <div id="outline-container-sec-ec-end-aut" class="outline-2">
-<h2 id="sec-ec-end-aut"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.7">4.7</span> Endomorphisms and automorphisms</h2>
+<h2 id="sec-ec-end-aut"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.7">4.7</span> Endomorphisms and automorphisms</h2>
 <div class="outline-text-2" id="text-sec-ec-end-aut">
 <p>
 For complex tori, \(\End(\C/\Lambda) = \{\alpha \in \C : \alpha\Lambda \subseteq \Lambda\}\)
@@ -2513,8 +2540,8 @@ first collect what we need about quaternion algebras.
 </p>
 </div>
 
-<div id="outline-container-org2414b97" class="outline-3">
-<h3 id="org2414b97"><span class="section-number" id="s4.7.1">4.7.1</span> Quaternion algebras</h3>
+<div id="outline-container-org542a257" class="outline-3">
+<h3 id="org542a257"><span class="section-number" id="s4.7.1">4.7.1</span> Quaternion algebras</h3>
 <div class="outline-text-3" id="text-7-1">
 <p>
 We follow [<a class="ec-cite" href="#bib-Voight21">Voi21</a>].  Throughout this subsection, \(F\) is a field with
@@ -2551,7 +2578,8 @@ with the same basis.</li>
 </div>
 
 <p>
-Every \(\alpha = t + xi + yj + zij \in B\) has a conjugate
+Let \(B \coloneqq (a, b \mid F)\) with \(a, b \in F^\times\).  Every \(\alpha = t + xi + yj + zij \in B\), with
+\(t, x, y, z \in F\), has a conjugate
 \(\bar\alpha \coloneqq t - xi - yj - zij\).  The map \(\alpha \mapsto \bar\alpha\) is
 \(F\)-linear, fixes \(1\), and satisfies \(\bar{\bar\alpha} = \alpha\) and
 \(\overline{\alpha\beta} = \bar\beta\bar\alpha\). It is the
@@ -2590,9 +2618,10 @@ The field \(F\), and a quadratic extension of \(F\) with its conjugation, have o
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-See [<a class="ec-cite" href="#bib-Voight21">Voi21</a>, Theorem 3.5.1 and Corollary 3.5.4].  The involution makes every
-\(\alpha \in B\) a root of \(T^2 - \trd(\alpha)T + \nrd(\alpha) \in F[T]\), where
-\(\trd(\alpha) \coloneqq \alpha + \bar\alpha\) and \(\nrd(\alpha) \coloneqq \alpha\bar\alpha\).
+See [<a class="ec-cite" href="#bib-Voight21">Voi21</a>, Theorem 3.5.1 and Corollary 3.5.4].  Define
+\(\trd(\alpha) \coloneqq \alpha + \bar\alpha\) and \(\nrd(\alpha) \coloneqq \alpha\bar\alpha\), as for
+quaternion algebras.  The involution makes every \(\alpha \in B\) a root of
+\(T^2 - \trd(\alpha)T + \nrd(\alpha) \in F[T]\).
 The theorem says that a division algebra all of whose elements are quadratic over
 \(F\) has dimension at most \(4\), with the three shapes listed.
 </p>
@@ -2667,8 +2696,8 @@ containing the others.</li>
 </div>
 </div>
 
-<div id="outline-container-org48515ad" class="outline-3">
-<h3 id="org48515ad"><span class="section-number" id="s4.7.2">4.7.2</span> The endomorphism ring</h3>
+<div id="outline-container-orga9b4ae8" class="outline-3">
+<h3 id="orga9b4ae8"><span class="section-number" id="s4.7.2">4.7.2</span> The endomorphism ring</h3>
 <div class="outline-text-3" id="text-7-2">
 <div class="ec-thm ec-theorem" id="thm-ec-endomorphism-ring">
 <p>
@@ -2699,7 +2728,7 @@ cases, as follows.  The degree is a positive definite quadratic form on \(\End(E
 = \hat\varphi\psi + \hat\psi\varphi
 \end{equation*}
 <p>
-is \(\Z\)-bilinear.  Taking \(\psi = 1\) shows that the trace
+is \(\Z\)-bilinear.  Taking \(\psi = -1\) shows that the trace
 \(t(\varphi) \coloneqq \varphi + \hat\varphi\) is the integer
 \(1 + \deg\varphi - \deg(1 - \varphi)\), and multiplying \(\varphi + \hat\varphi = [t(\varphi)]\)
 by \(\varphi\) gives the monic integral quadratic relation
@@ -2728,7 +2757,7 @@ and \(\nrd(\varphi) = \deg\varphi\).  Theorem <a href="#thm-ec-division-algebras
 possibilities for \(B\): the field \(\Q\); a quadratic field, which is imaginary because
 \(t(\varphi)^2 - 4\deg\varphi < 0\) for \(\varphi \notin \Q\); or a quaternion algebra
 \((a, b \mid \Q)\), in which \(a = i^2 = -\nrd(i) = -\deg i < 0\) because
-\(\trd(i) = 0\), and likewise \(b < 0\), so that \(B\) is definite by
+\(\trd(i) = 0\), and likewise \(b < 0\), so \(B\) is definite by
 Proposition <a href="#prop-ec-quaternion-split">4.7.5</a>.  Finally, \(\End(E)\) is a subring of \(B\), and
 a free \(\Z\)-module of finite rank (Theorem <a href="#thm-ec-tate-injective">4.5.6</a>) spanning \(B\). So
 it is an order (Definition <a href="#def-ec-order">4.7.6</a>).  Compare [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem III.9.3
@@ -2746,7 +2775,7 @@ case <a href="#it-ec-end-quaternion">3</a> happens exactly for supersingular cur
 
 <div class="ec-thm ec-example" id="eg-ec-cm-i">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.7.9</span>.</span> Suppose \(\operatorname{char} k \neq 2, 3\).  On \(y^2 = x^3 + x\), the automorphism
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.7.9</span>.</span> Suppose that \(\operatorname{char} k \neq 2, 3\).  On \(E\colon y^2 = x^3 + x\), the automorphism
 \([i]\) of Example <a href="#eg-ec-aut-i">4.3.4</a> satisfies \([i]^2 = [-1]\), so
 \(\Z[i] \subseteq \End(E_{\kbar})\).
 </p>
@@ -2754,7 +2783,7 @@ case <a href="#it-ec-end-quaternion">3</a> happens exactly for supersingular cur
 
 <div class="ec-thm ec-example" id="eg-ec-cm-zeta">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.7.10</span>.</span> Suppose \(\operatorname{char} k \neq 2, 3\).  On \(y^2 = x^3 + 1\), let \(\zeta \in \kbar\)
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.7.10</span>.</span> Suppose that \(\operatorname{char} k \neq 2, 3\).  On \(E\colon y^2 = x^3 + 1\), let \(\zeta \in \kbar\)
 be a primitive cube root of \(1\).  Then \([\zeta](x, y) \coloneqq (\zeta x, y)\) satisfies
 \([\zeta]^2 + [\zeta] + 1 = 0\), so \(\Z[\zeta] \subseteq \End(E_{\kbar})\).
 </p>
@@ -2769,7 +2798,7 @@ in Theorem <a href="01-riemann-surfaces.html#thm-rs-uniformization">1.7.1</a> \(
 </p>
 
 <p>
-Automorphisms are the units of \(\End(E_{\kbar})\), and so there are very few of them.
+Automorphisms are the units of \(\End(E_{\kbar})\), so there are very few of them.
 </p>
 
 <div class="ec-thm ec-theorem" id="thm-ec-automorphisms">
@@ -2788,9 +2817,9 @@ Automorphisms are the units of \(\End(E_{\kbar})\), and so there are very few of
 \end{equation*}
 <p>
 If \(\operatorname{char} k \neq 2, 3\), let \(n \coloneqq \#\Aut(E_{\kbar})\).  Then
-\(\Aut(E_{\kbar}) = \Aut(E_{\ksep})\), and \([\zeta](x, y) \coloneqq (\zeta^2x, \zeta^3y)\)
-defines an isomorphism of \(\Gal_k\)-modules \(\mu_n(\ksep) \to \Aut(E_{\ksep})\) for a short
-Weierstrass model.
+\(\Aut(E_{\ksep})\) equals \(\Aut(E_{\kbar})\).  Choose a short Weierstrass model of \(E\), and
+for every \(\zeta \in \mu_n(\ksep)\) let \(\iota_\zeta(x, y) \coloneqq (\zeta^2x, \zeta^3y)\).  Then
+\(\zeta \mapsto \iota_\zeta\) is an isomorphism of \(\Gal_k\)-modules \(\mu_n(\ksep) \to \Aut(E_{\ksep})\).
 </p>
 </div>
 
@@ -2813,7 +2842,12 @@ and \(\sigma(u)\) corresponds to the conjugate automorphism
 The last two cases are the non-abelian ones, and they are no accident: in characteristic
 \(2\) and \(3\) the curve with \(j = 0\) is supersingular, so \(\End(E_{\kbar})\) is a
 quaternion order by case <a href="#it-ec-end-quaternion">3</a> of Theorem <a href="#thm-ec-endomorphism-ring">4.7.8</a>, and its unit group need
-not be cyclic.  The description of \(\Aut(E_{\kbar})\) as \(\mu_n(\ksep)\) holds exactly in
+not be cyclic.  That curve is supersingular by Corollary <a href="05-finite-fields.html#cor-ff-supersingular-trace">5.5.7</a>, since
+over \(\kbar\) it is the curve with \(j = 0\) of part <a href="#it-ec-j-existence">2</a> of
+Proposition <a href="#prop-ec-j-invariant">4.1.11</a>: in
+characteristic \(3\) it is \(y^2 = x^3 + x\), which has trace \(0\) over \(\F_3\)
+(Example <a href="05-finite-fields.html#eg-ff-weil-ec-supersingular">5.3.13</a>), and in characteristic \(2\) it is
+\(y^2 + y = x^3\), which has \(3\) rational points over \(\F_2\), hence trace \(0\).  The description of \(\Aut(E_{\kbar})\) as \(\mu_n(\ksep)\) holds exactly in
 the cases where \(\End(E_{\kbar})\) is commutative.
 </p>
 
@@ -2835,7 +2869,8 @@ group is the group of order \(12\) in Theorem <a href="#thm-ec-automorphisms">4.
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 4.7.13</span>.</span> Over \(\C\), the values \(j = 1728\) and \(j = 0\) come from the lattices \(\Lambda_i\) and
 \(\Lambda_\omega\) (Examples <a href="#eg-ec-cm-i">4.7.9</a> and <a href="#eg-ec-cm-zeta">4.7.10</a>), that is, from the points \(i\) and \(\omega\) of
-the fundamental domain in Figure <a href="01-riemann-surfaces.html#fig-rs-sl2z-domain">1.8.1</a>.  These are exactly the points of
+the fundamental domain in Figure <a href="01-riemann-surfaces.html#fig-rs-sl2z-domain">1.8.1</a>.  Up to the action of \(\SL_2(\Z)\),
+these are the only points of
 \(\bbH\) whose stabilizers in \(\SL_2(\Z)\) are larger than \(\{\pm 1\}\): the stabilizer of
 \(i\) has order \(4\) and that of \(\omega\) has order \(6\), matching
 Theorem <a href="#thm-ec-automorphisms">4.7.11</a>.  Indeed, by the proof of
@@ -2849,7 +2884,7 @@ multiplication by some \(\alpha\) with \(\alpha\Lambda_\tau = \Lambda_\tau\), an
 </div>
 
 <div id="outline-container-sec-ec-selmer" class="outline-2">
-<h2 id="sec-ec-selmer"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s4.8">4.8</span> Selmer elliptic curves</h2>
+<h2 id="sec-ec-selmer"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s4.8">4.8</span> Selmer elliptic curves</h2>
 <div class="outline-text-2" id="text-sec-ec-selmer">
 <p>
 We end the chapter by running its results on a single family of plane cubics, where
@@ -2881,7 +2916,7 @@ We write \(F \coloneqq X^3 + Y^3 - dZ^3\), and
 <div class="ec-thm ec-proposition" id="prop-ec-selmer-elliptic">
 <p><span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.8.3</span>.</span> </p>
 <ol class="org-ol">
-<li><a id="it-ec-selmer-elliptic"></a> \((C_d, O)\) is an elliptic curve over \(k\).</li>
+<li><a id="it-ec-selmer-elliptic"></a> The pair \((C_d, O)\) is an elliptic curve over \(k\).</li>
 <li><a id="it-ec-selmer-flex"></a> The tangent line to \(C_d\) at \(O\) is \(X + Y = 0\), and it meets \(C_d\) only at
 \(O\), with multiplicity \(3\): the base point \(O\) is a flex.  The line \(Z = 0\) meets
 \(C_d\) in the three distinct \(\ksep\)-points \(O\), \(Q_1\) and \(Q_2\).</li>
@@ -2919,10 +2954,10 @@ line.
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 4.8.4</span>.</span> Let \(w \coloneqq Z/(X + Y)\) and \(v \coloneqq X/(X + Y)\) in \(k(C_d)\).
 </p>
 <ol class="org-ol">
-<li><a id="it-ec-selmer-rr-basis"></a> \(\div(w) = Q_1 + Q_2 - 2O\), and \(v\) has a pole of order \(3\) at \(O\) and no other
+<li><a id="it-ec-selmer-rr-basis"></a> The divisor of \(w\) is \(Q_1 + Q_2 - 2O\), and \(v\) has a pole of order \(3\) at \(O\) and no other
 pole.  So \(\{1, w\}\) is a basis of \(\mcL(2O)\), and \(\{1, w, v\}\) is a basis of
 \(\mcL(3O)\).</li>
-<li><a id="it-ec-selmer-relation"></a> \(3v^2 - 3v + 1 = dw^3\).</li>
+<li><a id="it-ec-selmer-relation"></a> The functions \(v\) and \(w\) satisfy \(3v^2 - 3v + 1 = dw^3\).</li>
 <li><p>
 <a id="it-ec-selmer-coordinates"></a> The functions \(x \coloneqq 3dw\) and \(y \coloneqq 9dv\) are Weierstrass coordinates:
 \(\varphi \coloneqq (x : y : 1)\) is an isomorphism from \(C_d\) onto
@@ -3025,7 +3060,7 @@ The torsion points of \(C_d\) are cut out by lines.
 </p>
 \begin{equation*}
 O,\ Q_1,\ Q_2, \qquad (0 : \zeta^i\delta : 1), \qquad (\zeta^i\delta : 0 : 1),
-\qquad i = 0, 1, 2.
+\qquad \text{for } i \in \{0, 1, 2\}.
 \end{equation*}</li>
 </ol>
 </div>
@@ -3033,7 +3068,8 @@ O,\ Q_1,\ Q_2, \qquad (0 : \zeta^i\delta : 1), \qquad (\zeta^i\delta : 0 : 1),
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-For part <a href="#it-ec-selmer-2-torsion">1</a>, by part <a href="#it-ec-selmer-negation">4</a> of Proposition <a href="#prop-ec-selmer-weierstrass">4.8.4</a>, \(P = -P\) if and
+For part <a href="#it-ec-selmer-2-torsion">1</a>, let \(P = (X_0 : Y_0 : Z_0) \in C_d(\kbar)\).  By part
+<a href="#it-ec-selmer-negation">4</a> of Proposition <a href="#prop-ec-selmer-weierstrass">4.8.4</a>, \(P = -P\) if and
 only if \((X_0 : Y_0 : Z_0) = (Y_0 : X_0 : Z_0)\).  Either \(X_0 = Y_0\), or
 \(X_0 = -Y_0\) and \(Z_0 = 0\), which is \(P = O\).  If \(X_0 = Y_0\) and \(Z_0 = 0\), then
 \(2X_0^3 = 0\), so \(\operatorname{char} k = 2\) and again \(P = (1 : 1 : 0) = O\).
@@ -3090,7 +3126,7 @@ Corollary <a href="#cor-ec-weil-roots-of-unity">4.6.5</a> requires, and \(C_d[3]
 
 <div class="ec-thm ec-example" id="eg-ec-selmer-fermat">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 4.8.8</span>.</span> \(C_1\) is the Fermat cubic \(X^3 + Y^3 = Z^3\).  Fermat's Last Theorem for exponent
+<span class="ec-thm-head"><span class="ec-thm-name">Example 4.8.8</span>.</span> The curve \(C_1\) is the Fermat cubic \(X^3 + Y^3 = Z^3\).  Fermat's Last Theorem for exponent
 \(3\) says exactly that \(C_1(\Q) = \{O, (1 : 0 : 1), (0 : 1 : 1)\}\): every rational
 point is a flex.
 </p>
@@ -3166,7 +3202,7 @@ and \([2]P = -R\) is \eqref{eq:ec-selmer-doubling}.
 
 <p>
 On the line \(X = Y\), \eqref{eq:ec-selmer-doubling} gives \((-3X_0^4 : 3X_0^4 : 0) = O\),
-recovering part <a href="#it-ec-selmer-2-torsion">1</a> of Proposition <a href="#prop-ec-selmer-torsion">4.8.5</a>.  Note that the derivation
+recovering part <a href="#it-ec-selmer-2-torsion">1</a> of Proposition <a href="#prop-ec-selmer-torsion">4.8.5</a>.  The derivation
 collapses in characteristic \(3\), where the middle terms of
 \eqref{eq:ec-selmer-expansion} vanish, and \(F = (X + Y - \delta Z)^3\) over \(\kbar\) is a
 triple line.
@@ -3203,7 +3239,7 @@ endomorphisms beyond \(\Z\) come from.
 \(C_{d,k(\zeta)} \to C_{d,k(\zeta)}\).
 </p>
 <ol class="org-ol">
-<li><a id="it-ec-selmer-cm-alpha"></a> \(\alpha\) is an automorphism of \(C_{d,k(\zeta)}\) with
+<li><a id="it-ec-selmer-cm-alpha"></a> The morphism \(\alpha\) is an automorphism of \(C_{d,k(\zeta)}\) with
 \(\alpha^2 + \alpha + 1 = 0\), so \(\Z[\alpha] \cong \Z[\zeta]\) is a subring of
 \(\End(C_{d,k(\zeta)})\).  In the coordinates of \eqref{eq:ec-selmer-model},
 \(\alpha(x, y) = (\zeta x, y)\), and \(\alpha^*\omega = \zeta\omega\).</li>
@@ -3220,7 +3256,7 @@ endomorphisms beyond \(\Z\) come from.
 For part <a href="#it-ec-selmer-cm-alpha">1</a>, \(F(X, Y, \zeta Z) = F\) and \(\alpha(O) = O\), so \(\alpha\) is an isogeny with
 inverse \(\alpha^2\).  Since \(\alpha \neq 1\) and \((\alpha - 1)(\alpha^2 + \alpha + 1) =
 \alpha^3 - 1 = 0\), Proposition <a href="#prop-ec-hom-torsion-free">4.3.7</a> gives
-\(\alpha^2 + \alpha + 1 = 0\).  The kernel of \(\Z[T]/(T^2 + T + 1) \to \End(C_d)\) is an
+\(\alpha^2 + \alpha + 1 = 0\).  The kernel of \(\Z[T]/(T^2 + T + 1) \to \End(C_{d,k(\zeta)})\) is an
 ideal of \(\Z[\zeta]\), with finite quotient if it is non-zero, which would contradict
 Proposition <a href="#prop-ec-hom-torsion-free">4.3.7</a>.  Next, \(\alpha^*w = \zeta w\) and
 \(\alpha^*v = v\), so \(\alpha^*x = \zeta x\) and \(\alpha^*y = y\), and
@@ -3272,8 +3308,8 @@ become the \(\kbar\)-points \((0, \pm\sqrt{D})\).  The isogeny is
 \psi\colon \bigl(y^2 = x^3 + D\bigr) \to \bigl(y^2 = x^3 - 27D\bigr),
 \end{equation*}
 <p>
-which lands on the target because \((u + D)(u - 8D)^2 = (u + 4D)^3 - 27Du^2\) with
-\(u = x^3\).  Since \(-27D = 3^6 \cdot 16d^2\), the target is isomorphic to
+which lands on the target because \((z + D)(z - 8D)^2 = (z + 4D)^3 - 27Dz^2\) with
+\(z = x^3\).  Since \(-27D = 3^6 \cdot 16d^2\), the target is isomorphic to
 \(y^2 = x^3 + 16d^2\), by Proposition <a href="#prop-ec-change-of-variables">4.1.7</a> with \(u = 3\).  Over
 \(k(\zeta)\) this curve is isomorphic to \(C_d\), because \(-432d^2/(16d^2) = -27 =
 (\sqrt{-3})^6\) and \(\sqrt{-3} = 2\zeta + 1\).  Composed with such an isomorphism,
@@ -3309,8 +3345,8 @@ So the Selmer curves all become isomorphic over \(\kbar\), and if
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 Part <a href="#it-ec-selmer-twists-cube">1</a> is immediate, since \(d'(Z/c)^3 = dZ^3\) and \(O\) is fixed.  For part <a href="#it-ec-selmer-twists-converse">2</a>, use the
-models \(y^2 = x^3 - 432d^2\) and \(y^2 = x^3 - 432d'^2\) of
-Proposition <a href="#prop-ec-selmer-weierstrass">4.8.4</a>.  By Proposition <a href="#prop-ec-change-of-variables">4.1.7</a>,
+models \(y^2 = x^3 - 432d^2\) and \(y^2 = x^3 - 432d'^2\) of part <a href="#it-ec-selmer-short-model">6</a> of
+Proposition <a href="#prop-ec-selmer-weierstrass">4.8.4</a>, which needs \(\operatorname{char} k \neq 2\).  By Proposition <a href="#prop-ec-change-of-variables">4.1.7</a>,
 an isomorphism between them has \(d^2 = u^6d'^2\) for some \(u \in k^\times\), so
 \(d/d' = \pm u^3\), and \(-1 = (-1)^3\).  They become isomorphic over \(\kbar\) by
 Proposition <a href="#prop-ec-j-invariant">4.1.11</a>, since \(j = 0\).
@@ -3319,7 +3355,7 @@ Proposition <a href="#prop-ec-j-invariant">4.1.11</a>, since \(j = 0\).
 
 <p>
 The \(C_d\) are the <dfn class="ec-cdef" id="gls-cubic-twist" data-gls="cubic-twist">cubic twists</dfn> of the Fermat cubic \(C_1\). Twists in
-general are the subject of Chapter <a href="07-galois-cohomology.html">7</a>, and these return in Chapter <a href="10-selmer-sha.html">10</a>.
+general are the subject of Section <a href="10-selmer-sha.html#sec-ss-twists">10.2</a>, where these return.
 </p>
 
 <div class="ec-thm ec-remark" id="rem-ec-selmer-name">
@@ -3337,9 +3373,9 @@ descent.
 </div>
 </div>
 
-<div id="outline-container-orgdff23bb" class="outline-2 ec-references">
-<h2 id="orgdff23bb">References</h2>
-<div class="outline-text-2" id="text-orgdff23bb">
+<div id="outline-container-org321dceb" class="outline-2 ec-references">
+<h2 id="org321dceb">References</h2>
+<div class="outline-text-2" id="text-org321dceb">
 <dl class="ec-bibliography">
 <dt id="bib-Magma">[BCP97]</dt>
 <dd>Wieb Bosma, John Cannon and Catherine Playoust. &ldquo;The Magma algebra system. I. The user language&rdquo;. In: <i>J. Symbolic Comput.</i> 24.3&ndash;4 (1997), pp. 235&ndash;265. Computational algebra and number theory (London, 1993). <a href="https://doi.org/10.1006/jsco.1996.0125">doi:10.1006/jsco.1996.0125</a>.</dd>

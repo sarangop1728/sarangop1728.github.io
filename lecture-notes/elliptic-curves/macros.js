@@ -365,7 +365,8 @@ window.MathJax = {
       "sfu": "\\mathsf{u}",
       "sfv": "\\mathsf{v}",
       "sfw": "\\mathsf{w}",
-      "linkedexternaldocument": ["\\usepackage{xr}\n  \\begingroup\n    \\def\\XRL@pdf{#2}\n    \\let\\XRL@orignewlabel\\newlabel\n    \\let\\newlabel\\XRL@newlabel\n    \\externaldocument{#1}\n  \\endgroup\n  \\@for\\XRL@x:=-1,0,1,2,3\\do{\n    \\global\\expandafter\\let\\csname r@tocindent\\XRL@x\\endcsname\\relax}",2]
+      "linkedexternaldocument": ["\\usepackage{xr}\n  \\begingroup\n    \\def\\XRL@pdf{#2}\n    \\let\\XRL@orignewlabel\\newlabel\n    \\let\\newlabel\\XRL@newlabel\n    \\externaldocument{#1}\n  \\endgroup\n  \\@for\\XRL@x:=-1,0,1,2,3\\do{\n    \\global\\expandafter\\let\\csname r@tocindent\\XRL@x\\endcsname\\relax}",2],
+      "Sha": "\\text{Ш}"
     }
   }
 };

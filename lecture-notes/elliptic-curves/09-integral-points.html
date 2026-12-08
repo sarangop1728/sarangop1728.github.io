@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-12-01 Tue 09:00 -->
+<!-- 2026-12-08 Tue 04:58 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Integral points</title>
@@ -49,7 +49,7 @@
 <li class="ec-toc-level-2"><a href="#s9.4.3"><span class="ec-toc-num">9.4.3</span><span class="ec-toc-text">The equation \(y^2 = f(x)\)</span></a></li>
 <li class="ec-toc-level-2"><a href="#s9.4.4"><span class="ec-toc-num">9.4.4</span><span class="ec-toc-text">Siegel's theorem for curves</span></a></li>
 </ol></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -63,7 +63,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 9</span>Integral points</h1>
-<div class="sources" id="org9ba8131">
+<div class="sources" id="org4a60917">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Chapter IX].  For Diophantine approximation see also
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Part D].
@@ -82,7 +82,7 @@ Situation <a href="08-mordell-weil.html#sit-mw-proj-heights">8.5.1</a>, for \(v 
 <li>We write \(\kbar = \Qbar\), and for each \(v \in \Places_k\) we fix a \(k\)-embedding
 \(\kbar \to \overline{k_v}\), as in Situation <a href="08-mordell-weil.html#sit-mw-standing">8.0.1</a>.  The absolute value
 \(\lvert\ \rvert_v\) extends uniquely to \(\overline{k_v}\) (for a non-archimedean \(v\),
-by Remark <a href="06-local-fields.html#rem-lf-finite-extensions">6.3.5</a>, and for an archimedean \(v\),
+by Remark <a href="06-local-fields.html#rem-lf-finite-extensions">6.3.6</a>, and for an archimedean \(v\),
 \(\overline{k_v} = \C\)).  Through the embedding, it defines \(\lvert \alpha \rvert_v\) for
 \(\alpha \in \kbar\).</li>
 <li>The height relative to \(k\) is \(H_k\), as in Definition <a href="08-mordell-weil.html#def-mw-proj-height">8.5.3</a>, and
@@ -97,7 +97,7 @@ Situation <a href="07-galois-cohomology.html#sit-gc-global">7.7.1</a>, without t
 </div>
 
 <div id="outline-container-sec-ip-diophantine-approximation" class="outline-2">
-<h2 id="sec-ip-diophantine-approximation"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-11-13">13 Nov 2026</time></span><span class="section-number" id="s9.1">9.1</span> Diophantine approximation</h2>
+<h2 id="sec-ip-diophantine-approximation"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s9.1">9.1</span> Diophantine approximation</h2>
 <div class="outline-text-2" id="text-sec-ip-diophantine-approximation">
 <p>
 Diophantine approximation asks how well an irrational number can be approximated by rational
@@ -123,7 +123,7 @@ lowest terms, with
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 Let \(N \geq 1\) be an integer.  For \(t \in \R\), let \(\{t\} \coloneqq t - \lfloor t \rfloor \in [0, 1)\)
-be its fractional part.  As \(\alpha\) is irrational, the \(N + 1\) numbers \(\{q\alpha\}\) with
+be its fractional part.  Since \(\alpha\) is irrational, the \(N + 1\) numbers \(\{q\alpha\}\) with
 \(0 \leq q \leq N\) are distinct.  The \(N\) intervals \([j/N, (j + 1)/N)\), for
 \(0 \leq j < N\), cover \([0, 1)\), so by the pigeonhole principle one of them contains
 \(\{q_1\alpha\}\) and \(\{q_2\alpha\}\) for some \(0 \leq q_1 < q_2 \leq N\).  Let
@@ -137,12 +137,12 @@ Writing \(p/q = p'/q'\) in lowest terms, \(q' \leq q\), so \(p'/q'\) satisfies
 </p>
 
 <p>
-So there is at least one solution.  Suppose there were only finitely many, \(p_1/q_1, \dots,
-p_r/q_r\).  As \(\alpha\) is irrational,
+So there is at least one solution.  Given finitely many solutions \(p_1/q_1, \dots,
+p_r/q_r\), we find another.  Since \(\alpha\) is irrational,
 \(\delta \coloneqq \min_i \lvert p_i/q_i - \alpha \rvert > 0\).  The construction with
 \(N > 1/\delta\) gives a rational number \(p/q\) satisfying \eqref{eq:ip-dirichlet} with
-\(\lvert p/q - \alpha \rvert < 1/(qN) \leq 1/N < \delta\), so it is none of the \(p_i/q_i\), a
-contradiction [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition IX.1.2].
+\(\lvert p/q - \alpha \rvert < 1/(qN) \leq 1/N < \delta\), so it is none of the \(p_i/q_i\)
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition IX.1.2].
 </p>
 </details>
 
@@ -150,7 +150,7 @@ contradiction [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Proposition
 Proposition <a href="#prop-ip-dirichlet">9.1.1</a> has a picture.  Around each rational number \(p/q\) in lowest
 terms, draw the disk in \(\C\) of radius \(1/q^2\).  An irrational real number lies in
 infinitely many of these disks.  A rational number lies in only finitely many.  Indeed, let
-\(a/b\) be in lowest terms.  For \(p/q \neq a/b\),
+\(a/b\) be in lowest terms.  For every rational number \(p/q \neq a/b\),
 \[
 \Bigl\lvert \frac{p}{q} - \frac{a}{b} \Bigr\rvert = \frac{\lvert pb - aq \rvert}{bq} \geq \frac{1}{bq},
 \]
@@ -161,11 +161,11 @@ the disks around \(n \pm 1/q\): they come within \(1/q - 1/q^2\) of \(n\), and n
 </p>
 
 <figure class="ec-figure" id="fig-ip-dirichlet">
-<img class="ec-tikz" src="figures/b27e515636764ea84fbd0e4549e217711feaab4f.svg" style="--ec-w: 43.77em" alt=""/>
+<img class="ec-tikz" src="figures/2226473058646f89e70ef073e3ccf936ff44cb14.svg" style="--ec-w: 43.77em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 9.1.1</span>. The disks of radius \(1/q^2\) around the rational numbers \(p/q\) in lowest terms with \(q \leq 20\), drawn translucent.  Without the bound on \(q\), every irrational real number lies in infinitely many of the disks (Proposition <a href="#prop-ip-dirichlet">9.1.1</a>), and every rational number in finitely many.  After a picture in [<a class="ec-cite" href="#bib-Stange23">Sta23</a>, at 11:02].</figcaption>
 </figure>
 
-<div class="ec-thm ec-remark" id="org6934d66">
+<div class="ec-thm ec-remark" id="orgfefa84d">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.1.2</span>.</span> Hurwitz showed that \(1/q^2\) in \eqref{eq:ip-dirichlet} can be replaced by
 \(1/(\sqrt 5\, q^2)\), and that \(\sqrt 5\) cannot be replaced by any larger constant
@@ -205,7 +205,8 @@ then \eqref{eq:ip-liouville} holds with \(c = 1\).  Otherwise, by the mean value
 = \Bigl\lvert f\Bigl(\frac{p}{q}\Bigr) - f(\alpha) \Bigr\rvert
 \leq c_1 \Bigl\lvert \frac{p}{q} - \alpha \Bigr\rvert.
 \]
-The number \(q^d f(p/q) = a_0p^d + a_1p^{d - 1}q + \dots + a_dq^d\) is an integer.  It is
+The number \(q^d f(p/q)\), which equals \(a_0p^d + a_1p^{d - 1}q + \dots + a_dq^d\), is an
+integer.  It is
 nonzero, since \(f\) is irreducible of degree \(d \geq 2\) and so has no rational root.  So
 \(\lvert f(p/q) \rvert \geq q^{-d}\), and \eqref{eq:ip-liouville} holds with \(c = 1/c_1\).
 So for a real \(\alpha\), \(c \coloneqq \min(1, 1/c_1)\) works
@@ -213,7 +214,7 @@ So for a real \(\alpha\), \(c \coloneqq \min(1, 1/c_1)\) works
 </p>
 </details>
 
-<div class="ec-thm ec-remark" id="orgc5e6968">
+<div class="ec-thm ec-remark" id="org68542bb">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.1.4</span>.</span> The constant \(c\) in Proposition <a href="#prop-ip-liouville">9.1.3</a> is explicit in terms of \(\alpha\).
 Liouville used his theorem to write down the first transcendental numbers.  Let
@@ -230,8 +231,8 @@ either.  So \(\alpha\) is transcendental
 </div>
 </div>
 
-<div id="outline-container-org2a2f989" class="outline-3">
-<h3 id="org2a2f989"><span class="section-number" id="s9.1.1">9.1.1</span> The approximation exponent</h3>
+<div id="outline-container-org30c3d2b" class="outline-3">
+<h3 id="org30c3d2b"><span class="section-number" id="s9.1.1">9.1.1</span> The approximation exponent</h3>
 <div class="outline-text-3" id="text-1-1">
 <p>
 Dirichlet's theorem approximates every real number to within \(1/q^2\), and Liouville's
@@ -277,7 +278,7 @@ approximation exponent \(\tau\) at \(v\), then it also has approximation exponen
 \(\iota, \iota'\) have the same image, the algebraic closure of \(k\) in
 \(\overline{k_v}\), so \(\iota' = \iota \circ \sigma\) for some \(\sigma \in \Gal_k\).
 Then \(\lvert \iota'(x - \alpha) \rvert = \lvert \iota(x - \sigma(\alpha)) \rvert\) for
-\(x \in k\), and \(\sigma(\alpha)\) has the same degree as \(\alpha\).  Since \(\alpha\)
+all \(x \in k\), and \(\sigma(\alpha)\) has the same degree as \(\alpha\).  Since \(\alpha\)
 ranges over all of \(\kbar\), the definition covers every extension of
 \(\lvert\ \rvert_v\) to \(k(\alpha)\).  This is how [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section IX.1]
 phrases it.</li>
@@ -311,7 +312,7 @@ part <a href="#it-ip-ae-rationals">3</a> of Remark <a href="#rem-ip-approximatio
 \]
 If \(d \geq 2\), let \(c\) be the constant of Proposition <a href="#prop-ip-liouville">9.1.3</a>.  Then
 \(c/q^d < C/q^{d + \varepsilon}\), that is, \(q^\varepsilon < C/c\).  If \(d = 1\), then
-\(\alpha = a/b\) in lowest terms, and for \(x \neq \alpha\),
+\(\alpha = a/b\) in lowest terms, and for all \(x \neq \alpha\),
 \(\lvert x - \alpha \rvert \geq 1/(bq)\) as in the discussion of
 Figure <a href="#fig-ip-dirichlet">9.1.1</a>, so \(q^\varepsilon < bC\).  In both cases \(q\) is bounded, apart
 from \(x = \alpha\) when \(d = 1\).  Then
@@ -333,7 +334,8 @@ so \(H_\Q(x) < (\lvert \alpha \rvert + 1)q\), and
 \lvert x - \alpha \rvert < \frac{1}{q^2} < \frac{(\lvert \alpha \rvert + 1)^2}{H_\Q(x)^2}
 \leq (\lvert \alpha \rvert + 1)^2 H_\Q(x)^{-\tau(d)}.
 \]
-So \eqref{eq:ip-approximation} with \(C = (\lvert \alpha \rvert + 1)^2\) has infinitely many
+The second inequality holds since \(H_\Q(x) < (\lvert \alpha \rvert + 1)q\), and the third
+since \(\tau(d) \leq 2\) and \(H_\Q(x) \geq 1\).  So \eqref{eq:ip-approximation} with \(C = (\lvert \alpha \rvert + 1)^2\) has infinitely many
 solutions.
 </p>
 </div>
@@ -351,10 +353,11 @@ unless \(x = \alpha\), since \(f\) is irreducible.  Let \(x \neq \alpha\), and l
 \[
 \lvert N \rvert_p \geq \frac{1}{\lvert N \rvert} \geq \frac{1}{A\, H_\Q(x)^d}.
 \]
-Now suppose that \(\lvert x - \alpha \rvert_p \leq 1\), so that
+Now suppose that \(\lvert x - \alpha \rvert_p \leq 1\), so
 \(\lvert x \rvert_p \leq B \coloneqq \max(1, \lvert \alpha \rvert_p)\).  Write
-\(f(X) - f(Y) = (X - Y)g(X, Y)\) with \(g \in \Z[X, Y]\) of degree \(d - 1\).  As
-\(\lvert\ \rvert_p\) is non-archimedean, \(\lvert g(x, \alpha) \rvert_p \leq B^{d - 1}\), and
+\(f(X) - f(Y) = (X - Y)g(X, Y)\) with \(g \in \Z[X, Y]\) of degree \(d - 1\).  Since
+\(\lvert\ \rvert_p\) is non-archimedean, \(\lvert g(x, \alpha) \rvert_p \leq B^{d - 1}\).  Since
+\(N = b^d f(x)\) with \(\lvert b \rvert_p \leq 1\), and since \(f(\alpha) = 0\),
 \[
 \lvert N \rvert_p \leq \lvert f(x) \rvert_p = \lvert f(x) - f(\alpha) \rvert_p
 \leq B^{d - 1} \lvert x - \alpha \rvert_p.
@@ -459,31 +462,31 @@ Theorems on Diophantine approximation give finiteness results for Diophantine eq
 \[
 \Bigl(\frac{x}{y} - \beta\Bigr)\Bigl(\frac{x}{y} - \zeta\beta\Bigr)\Bigl(\frac{x}{y} - \zeta^2\beta\Bigr) = \frac{a}{y^3}.
 \]
-For \(t \in \R\), \(\lvert t - \zeta\beta \rvert\) and \(\lvert t - \zeta^2\beta \rvert\) are at least
-\(\lvert \operatorname{Im}(\zeta\beta) \rvert = (\sqrt 3/2)\beta\).  So
+For every \(t \in \R\), \(\lvert t - \zeta\beta \rvert\) and \(\lvert t - \zeta^2\beta \rvert\) are at least
+\(\lvert \operatorname{Im}(\zeta\beta) \rvert = (\sqrt 3/2)\beta\).  So, with
+\(c_a \coloneqq 4\lvert a \rvert/(3\beta^2)\),
 \[
-\Bigl\lvert \frac{x}{y} - \beta \Bigr\rvert \leq \frac{c_a}{\lvert y \rvert^3}, \qquad
-c_a \coloneqq \frac{4\lvert a \rvert}{3\beta^2}.
+\Bigl\lvert \frac{x}{y} - \beta \Bigr\rvert \leq \frac{c_a}{\lvert y \rvert^3}.
 \]
 If \(\lvert x/y - \beta \rvert \geq 1\), then \(\lvert y \rvert^3 \leq c_a\), and each of these
 finitely many \(y\) has at most one \(x\).  Otherwise \(\lvert x \rvert < (\beta + 1)\lvert y \rvert\).
 Since \(x/y\) need not be in lowest terms, part <a href="#it-ip-ae-rationals">3</a> of
 Remark <a href="#rem-ip-approximation-exponent">9.1.6</a> gives only
 \(H_\Q(x/y) \leq \max(\lvert x \rvert, \lvert y \rvert) < (\beta + 1)\lvert y \rvert\), but this
-suffices:
+suffices.  Let \(C \coloneqq c_a(\beta + 1)^3 + 1\).  Then
 \[
 \Bigl\lvert \frac{x}{y} - \beta \Bigr\rvert \leq c_a(\beta + 1)^3 H_\Q(x/y)^{-3}
-< C\, H_\Q(x/y)^{-5/2}, \qquad C \coloneqq c_a(\beta + 1)^3 + 1.
+< C\, H_\Q(x/y)^{-5/2}.
 \]
-As \(\beta\) has degree \(3\) over \(\Q\), Theorem <a href="#thm-ip-roth">9.1.10</a> with \(\varepsilon = 1/2\)
+Since \(\beta\) has degree \(3\) over \(\Q\), Theorem <a href="#thm-ip-roth">9.1.10</a> with \(\varepsilon = 1/2\)
 leaves finitely many values for \(r \coloneqq x/y\).  Thue's exponent
 \(\tau(3) = 5/2 + \varepsilon\) would do as well.  Each value of \(r\) comes from at most one
-solution: \(y^3(r^3 - 2) = a\) with \(r^3 \neq 2\) determines \(y\), and then \(x = ry\).  This
+solution: the equation \(y^3(r^3 - 2) = a\), with \(r^3 \neq 2\), determines \(y\), and then \(x = ry\).  This
 is [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example IX.1.5], with the details filled in.
 </p>
 </div>
 
-<div class="ec-thm ec-remark" id="orgd167e82">
+<div class="ec-thm ec-remark" id="org4d46704">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.1.12</span>.</span> Theorem <a href="#thm-ip-roth">9.1.10</a> says that a set is finite, but its proof gives no procedure to find
 the elements of the set.  It is ineffective.  So Example <a href="#eg-ip-thue-cubic">9.1.11</a> gives no bound on
@@ -499,7 +502,7 @@ different method, lower bounds for linear forms in logarithms
 </div>
 
 <div id="outline-container-sec-ip-distance" class="outline-2">
-<h2 id="sec-ip-distance"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-11-13">13 Nov 2026</time></span><span class="section-number" id="s9.2">9.2</span> Distance functions and local heights</h2>
+<h2 id="sec-ip-distance"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s9.2">9.2</span> Distance functions and local heights</h2>
 <div class="outline-text-2" id="text-sec-ip-distance">
 <p>
 A Diophantine inequality \(\lvert x - \alpha \rvert_v < C\, H_k(x)^{-\tau(d)}\) has two parts.
@@ -532,8 +535,8 @@ In the text we say that \(P\) is \(v\)-adically close to \(Q\).</li>
 </div>
 </div>
 
-<div id="outline-container-org31df681" class="outline-3">
-<h3 id="org31df681"><span class="section-number" id="s9.2.1">9.2.1</span> The chordal distance</h3>
+<div id="outline-container-org3a8ef4d" class="outline-3">
+<h3 id="org3a8ef4d"><span class="section-number" id="s9.2.1">9.2.1</span> The chordal distance</h3>
 <div class="outline-text-3" id="text-2-1">
 <p>
 The honest metric comes from projective space.  For a point
@@ -573,7 +576,8 @@ by \(\lvert \lambda \rvert_v\), so \(\delta_v\) does not depend on the coordinat
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 The minors \(x_ix'_j - x_jx'_i\) all vanish if and only if the coordinate vectors are
-proportional, so \(\delta_v(P_1, P_2) = 0\) if and only if \(P_1 = P_2\).  Symmetry is clear.
+proportional, so \(\delta_v(P_1, P_2) = 0\) if and only if \(P_1 = P_2\).  The chordal distance is symmetric, since
+\(\lVert P_1 \wedge P_2 \rVert_v = \lVert P_2 \wedge P_1 \rVert_v\).
 </p>
 
 <p>
@@ -590,7 +594,7 @@ which is the ultrametric inequality.
 </p>
 
 <p>
-Let \(v\) be archimedean, so that \(\overline{k_v} = \C\).  Choose coordinates
+Let \(v\) be archimedean.  Then \(\overline{k_v} = \C\).  Choose coordinates
 \(p, q \in \C^{N+1}\) of \(P_1, P_2\) of norm \(1\), and let
 \(\langle p, q \rangle \coloneqq \sum_i p_i \bar q_i\).  Lagrange's identity
 \(\lVert p \rVert^2 \lVert q \rVert^2 - \lvert \langle p, q \rangle \rvert^2 = \sum_{i < j} \lvert p_iq_j - p_jq_i \rvert^2\)
@@ -652,8 +656,9 @@ pair \((P, Q)\) are \(a_j - x_j\), and \(x_ia_j - x_ja_i = a_j(x_i - a_i) - a_i(
 constant times it, which is \eqref{eq:ip-chart}.  Let \(U\) be the set of
 \(P = [1 : x_1 : \dots : x_N]\) with \(\lvert x_j - a_j \rvert_v < 1\) for all \(j\).  Its
 complement is the image of the closed set of coordinate vectors \(x\) of norm \(1\) with
-\(\lvert x_j - a_jx_0 \rvert_v \geq \lvert x_0 \rvert_v\) for some \(j\).  So it is compact, it
-does not contain \(Q\), and \(\delta_v(\cdot, Q)\) is bounded below on it by a positive
+\(\lvert x_j - a_jx_0 \rvert_v \geq \lvert x_0 \rvert_v\) for some \(j\).  So it is compact, as a
+continuous image of a compact set, and it does not contain \(Q\).  Since \(\delta_v(\cdot, Q)\)
+is continuous and positive on this compact set, it is bounded below on it by a positive
 constant.  Hence small \(\delta_v\)-balls around \(Q\) lie in \(U\), where \eqref{eq:ip-chart}
 compares them with the polydiscs of \(k_v^N\) around \((a_1, \dots, a_N)\).  After permuting
 the coordinates, this holds for every \(Q\).
@@ -671,7 +676,7 @@ Proposition <a href="03-curves.html#prop-crv-extend">3.2.1</a>, \(f\) is a morph
 For part <a href="#it-ip-top-uniformizer">3</a>, the uniformizer \(u\) is regular on an open neighborhood
 \(U\) of \(Q\), and \(u\colon U \to \Aff^1\) is étale at \(Q\), since \(\ord_Q(u) = 1\) and the
 residue field of \(Q\) is \(k_v\).  Shrinking \(U\), it is étale on \(U\), and by
-[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Proposition 3.5.73] it is a local homeomorphism \(U(k_v) \to k_v\).  As
+[<a class="ec-cite" href="#bib-Poonen2017">Poo17</a>, Proposition 3.5.73] it is a local homeomorphism \(U(k_v) \to k_v\).  Since
 \(k_v\) has no isolated points, neither does \(C(k_v)\).
 </p>
 
@@ -683,8 +688,8 @@ For part <a href="#it-ip-top-closed">4</a>, \(\PP^N(k_v)\) is compact, hence clo
 </div>
 </div>
 
-<div id="outline-container-org56b9399" class="outline-3">
-<h3 id="org56b9399"><span class="section-number" id="s9.2.2">9.2.2</span> The \(v\)-adic distance on a curve</h3>
+<div id="outline-container-orgae6931b" class="outline-3">
+<h3 id="orgae6931b"><span class="section-number" id="s9.2.2">9.2.2</span> The \(v\)-adic distance on a curve</h3>
 <div class="outline-text-3" id="text-2-2">
 <p>
 The chordal distance depends on an embedding into projective space.  Silverman's distance
@@ -728,7 +733,7 @@ and \(e'\) at \(Q\).  Then \(d_v(\cdot, Q) \asymp d'_v(\cdot, Q)\) on \(C(k_v)\)
 The function \(g \coloneqq t'^{\,e}_Q/t_Q^{e'}\) has neither a zero nor a pole at \(Q\).  So
 there is an open neighborhood \(U\) of \(Q\) on which \(\lvert g \rvert_v\) is bounded above
 and below by positive constants, and \(\lvert t_Q \rvert_v, \lvert t'_Q \rvert_v < 1\).  There
-\(d'_v(P, Q)/d_v(P, Q) = \lvert g(P) \rvert_v^{1/(ee')}\) for \(P \neq Q\).  On the compact set
+\(d'_v(P, Q)/d_v(P, Q) = \lvert g(P) \rvert_v^{1/(ee')}\) for all \(P \in U\) with \(P \neq Q\).  On the compact set
 \(C(k_v) \setminus U\), both functions are continuous with values in \((0, 1]\), so both are
 bounded below by a positive constant.
 </p>
@@ -804,7 +809,7 @@ The two examples below take \(Q\) at infinity.  The first one is the source of a
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 9.2.9</span>.</span> Let \(C = \PP^1\), with affine coordinate \(x\), and let \(Q \coloneqq \infty = [1 : 0]\).  The
 function \(t_\infty \coloneqq 1/x\) has a simple zero at \(\infty\) and no other zeros, so for
-\(P = [x : 1]\) with \(x \in k_v\),
+every \(x \in k_v\) and \(P = [x : 1]\),
 \[
 d_v(P, \infty) = \min\bigl(1, \lvert x \rvert_v^{-1}\bigr) = \frac{1}{\max(1, \lvert x \rvert_v)}.
 \]
@@ -869,9 +874,9 @@ translation-invariant ultrametric, defined by the group law.
 </p>
 
 <p>
-Let \(v\) be archimedean, and let the equation be \(y^2 = x^3 + Ax + B\).  By
+Let \(v\) be archimedean, and suppose that the equation is \(y^2 = x^3 + Ax + B\).  By
 Theorem <a href="01-riemann-surfaces.html#thm-rs-uniformization">1.7.1</a>, \(E(\C) \cong \C/\Lambda\) for a lattice \(\Lambda\).  Let
-\(P \in E(k_v)\) correspond to \(s + \Lambda\), so that \(x(P) = \wp_\Lambda(s)\).  The Laurent
+\(P \in E(k_v)\) correspond to \(s + \Lambda\).  Then \(x(P) = \wp_\Lambda(s)\).  The Laurent
 series \(\wp_\Lambda(s) = s^{-2} + 3G_4(\Lambda)s^2 + \cdots\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem VI.3.5]
 gives \(\lvert x(P) \rvert_v^{-1/2} = \lvert s \rvert (1 + O(\lvert s \rvert^4))\) near \(s = 0\).
 By the compactness argument of Lemma <a href="#lem-ip-distance-choice">9.2.6</a>,
@@ -882,7 +887,7 @@ flat metric of the torus \(\C/\Lambda\).
 </div>
 
 <p>
-The next result says that \(d_v\) measures the order of vanishing of every function at \(Q\).
+Proposition <a href="#prop-ip-distance-order">9.2.11</a> says that \(d_v\) measures the order of vanishing of every function at \(Q\).
 </p>
 
 <div class="ec-thm ec-proposition" id="prop-ip-distance-order">
@@ -911,7 +916,7 @@ Divide by \(\log d_v(P, Q)\), which tends to \(-\infty\) as \(P\) tends to \(Q\)
 </details>
 
 <p>
-The next result is about the effect of a morphism on distances.  It depends on the
+Proposition <a href="#prop-ip-distance-ramification">9.2.12</a> is about the effect of a morphism on distances.  It depends on the
 ramification, not on the degree.
 </p>
 
@@ -969,7 +974,8 @@ divisor \(D\) is \(-\log\) of the \(v\)-adic distance from \(P\) to \(D\).
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 9.2.13</span>.</span> Let \(C\) be a nice curve over \(k_v\), and let \(D = \sum_Q n_Q Q\) be a divisor on \(C\).  A
 <dfn class="ec-cdef" id="gls-local-height" data-gls="local-height">local height</dfn> for \(D\) at \(v\) is a continuous function
 \(\lambda\colon C(k_v) \setminus \operatorname{supp} D \to \R\) such that, for each
-\(Q \in C(k_v)\) with \(n_Q \neq 0\) and a uniformizer \(u_Q\) at \(Q\), the function
+\(Q \in C(k_v)\) with \(n_Q \neq 0\) and for some (equivalently every) uniformizer \(u_Q\) at
+\(Q\), the function
 \(\lambda + n_Q \log \lvert u_Q \rvert_v\) is bounded on a punctured neighborhood of \(Q\).
 </p>
 </div>
@@ -1063,7 +1069,7 @@ For \(C = \PP^1\) and \(f = x\), this is \eqref{eq:ip-height-p1}.  Each term is 
 at \(v\), by part <a href="#it-ip-lh-poles">4</a> of Proposition <a href="#prop-ip-local-height">9.2.14</a>.  The sum is
 finite, since almost all terms vanish.  For an arbitrary choice of local heights, the bounded
 errors at infinitely many places need not add up to a bounded error.  The general theory
-controls them uniformly in \(v\) [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Theorem B.8.1], but we only need
+controls them uniformly in \(v\) [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Theorem B.8.1], but we need only
 the exact identity of Proposition <a href="#prop-ip-height-sum">9.2.15</a>.
 </p>
 
@@ -1101,10 +1107,10 @@ then \(\lambda_v(P) = \log \max(1, \lvert x(P) \rvert_v^{1/2}) = -\log d_v(P, O)
 \(t_O = 1/x\) as in Example <a href="#eg-ip-distance-elliptic">9.2.10</a>
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem C.18.3(b)].  So in this case the choice of
 Example <a href="#eg-ip-distance-elliptic">9.2.10</a> is the canonical one.  At a place of split multiplicative
-reduction, let \(N \coloneqq -v(j(E))\), and identify
+reduction, let \(N \coloneqq -v(j(E))\), let \(B_2(T) \coloneqq T^2 - T + \tfrac16\), and identify
 \(E(k_v)/E_0(k_v)\) with \(\Z/N\Z\).  A \(k_v\)-point in the class of \(n\), with
-\(1 \leq n \leq N - 1\), has \(\lambda_v = \tfrac12 B_2(n/N) \log \lvert j(E) \rvert_v\), with
-\(B_2(T) \coloneqq T^2 - T + \tfrac16\) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem C.18.3(c)].  For \(N = 2\)
+\(1 \leq n \leq N - 1\), has \(\lambda_v = \tfrac12 B_2(n/N) \log \lvert j(E) \rvert_v\)
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem C.18.3(c)].  For \(N = 2\)
 and \(n = 1\), \(B_2(1/2) = -1/12\) and \(\lvert j(E) \rvert_v > 1\), so \(\lambda_v < 0\) there.
 Since \(d_v\) and \(\delta_v\) are at most \(1\), \(\lambda_v\) is then neither
 \(-\log d_v(\cdot, O)\), for any choice of \(t_O\), nor \(-\log \delta_v(\cdot, O)\).  Canonical
@@ -1114,8 +1120,8 @@ does not mean metric.
 </div>
 </div>
 
-<div id="outline-container-org6fca0b5" class="outline-3">
-<h3 id="org6fca0b5"><span class="section-number" id="s9.2.4">9.2.4</span> Roth's theorem in terms of distances</h3>
+<div id="outline-container-orgc69a7b7" class="outline-3">
+<h3 id="orgc69a7b7"><span class="section-number" id="s9.2.4">9.2.4</span> Roth's theorem in terms of distances</h3>
 <div class="outline-text-3" id="text-2-4">
 <p>
 Theorem <a href="#thm-ip-roth">9.1.10</a> says how fast elements of \(k\) can approach an algebraic number.  In
@@ -1173,13 +1179,15 @@ where the first factor is positive and tends to \(1/e\), and the second lies in
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.2.19</span>.</span> Corollary <a href="#cor-ip-roth-distance">9.2.18</a> says nothing new for \(Q \in C(k)\).  Then
 \(\alpha = f(Q) \in k\).  For \(w \in \Places_k\), let \(c_w \coloneqq 2\) if \(w\) is archimedean
-and \(c_w \coloneqq 1\) otherwise, so that \(\prod_w c_w^{n_w} = 2^{[k : \Q]}\).  For \(a \in k\)
-with \(a \neq \alpha\), the product formula (part <a href="08-mordell-weil.html#it-mw-product-formula">2</a> of
-Proposition <a href="08-mordell-weil.html#prop-mw-extension-product">8.5.2</a>) gives
+and \(c_w \coloneqq 1\) otherwise, so that \(\prod_w c_w^{n_w} = 2^{[k : \Q]}\).  Let \(a \in k\)
+with \(a \neq \alpha\).  For every \(w\),
+\(\lvert a - \alpha \rvert_w \leq c_w \max(1, \lvert a \rvert_w) \max(1, \lvert \alpha \rvert_w)\),
+and the right-hand side is at least \(1\).  So the product formula
+(part <a href="08-mordell-weil.html#it-mw-product-formula">2</a> of Proposition <a href="08-mordell-weil.html#prop-mw-extension-product">8.5.2</a>) gives
 \[ \begin{aligned}
 \lvert a - \alpha \rvert_v^{n_v} = \prod_{w \neq v} \lvert a - \alpha \rvert_w^{-n_w}
 &\geq \prod_{w} \bigl(c_w \max(1, \lvert a \rvert_w) \max(1, \lvert \alpha \rvert_w)\bigr)^{-n_w} \\
-&= \frac{1}{2^{[k : \Q]} H_k(\alpha) H_k(a)},
+&= \frac{1}{2^{[k : \Q]} H_k(\alpha) H_k(a)}.
 \end{aligned} \]
 So the proof gives a \(\liminf\) of at least \(-1/(e\,n_v) \geq -1\), which is better than
 \(-2\).  This is the argument for rational \(\alpha\) in the proof of
@@ -1204,7 +1212,7 @@ while the height of \(P'\) is about \(m^{-2}\) times that of \(P\)
 </div>
 
 <div id="outline-container-sec-ip-siegel" class="outline-2">
-<h2 id="sec-ip-siegel"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-11-13">13 Nov 2026</time></span><span class="section-number" id="s9.3">9.3</span> Siegel's theorem</h2>
+<h2 id="sec-ip-siegel"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s9.3">9.3</span> Siegel's theorem</h2>
 <div class="outline-text-2" id="text-sec-ip-siegel">
 <p>
 An elliptic curve over a number field can have infinitely many rational points.  Siegel's
@@ -1225,8 +1233,8 @@ curve \(C = E\).
 </div>
 </div>
 
-<div id="outline-container-org77f7a3d" class="outline-3">
-<h3 id="org77f7a3d"><span class="section-number" id="s9.3.1">9.3.1</span> Integral points</h3>
+<div id="outline-container-org3046952" class="outline-3">
+<h3 id="org3046952"><span class="section-number" id="s9.3.1">9.3.1</span> Integral points</h3>
 <div class="outline-text-3" id="text-3-1">
 <p>
 An integer is a rational number with no denominator.  For a rational point of a curve,
@@ -1270,12 +1278,12 @@ coefficients in \(\calO_S[f_1, \dots, f_r]\), then \(S' = S\) works.
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-Let \(g^N + a_1 g^{N - 1} + \dots + a_N = 0\) with \(a_j \in k[f_1, \dots, f_r]\).  Each \(a_j\)
+Let \(a_1, \dots, a_N \in k[f_1, \dots, f_r]\) satisfy \(g^N + a_1 g^{N - 1} + \dots + a_N = 0\).  Each \(a_j\)
 is a polynomial in the \(f_i\) with finitely many coefficients in \(k\).  A non-zero element
 of \(k\) has absolute value \(1\) at all but finitely many places, so there is a finite
 \(S' \supseteq S\) with all these coefficients in \(\calO_{S'}\).  Let \(P\) be
 \(S\)-integral for \((f_1, \dots, f_r)\).  The \(a_j\) are regular at \(P\).  If \(g\) had a
-pole of order \(n \geq 1\) at \(P\), then \(\ord_P(g^N) = -Nn\) would be smaller than
+pole of order \(n \geq 1\) at \(P\), then \(\ord_P(g^N)\), which is \(-Nn\), would be smaller than
 \(\ord_P(a_jg^{N - j}) \geq -(N - j)n\) for every \(j \geq 1\), which is impossible.  So
 \(g(P) \in k\) is a root of the monic polynomial
 \(T^N + a_1(P)T^{N - 1} + \dots + a_N(P)\), whose coefficients lie in \(\calO_{S'}\).  The ring
@@ -1288,8 +1296,7 @@ pole of order \(n \geq 1\) at \(P\), then \(\ord_P(g^N) = -Nn\) would be smaller
 In particular, if each of two families of functions is integral over the \(k\)-algebra
 generated by the other, the two families have the same \(S\)-integral points after
 enlarging \(S\).  So the statement "for every \(S\), there are finitely many
-\(S\)-integral points" depends only on that \(k\)-algebra.  The
-examples show what the definition means.
+\(S\)-integral points" depends only on that \(k\)-algebra.
 </p>
 
 <div class="ec-thm ec-example" id="eg-ip-integral-points">
@@ -1303,7 +1310,7 @@ reduce to \(\infty = [1 : 0]\) in \(\PP^1(\kappa(v))\).  There are infinitely ma
 the \(t \in \calO_S\) with \(1/t \in \calO_S\), that is, the \(S\)-units, and
 \(U = \PP^1 \setminus \{0, \infty\} = \Gm\).  Here \([t : 1]\) reduces to neither
 \(0\) nor \(\infty\) at any \(v \notin S\).  The group \(\calO_S^\times\) is finitely
-generated of rank \(\# S - 1\) (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>,
+generated of rank \(\# S - 1\) (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.5</a>,
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Theorem C.3.3]).  So there are infinitely many \(S\)-integral
 points if \(\# S \geq 2\), and finitely many if \(\# S = 1\), that is, if \(k\) is \(\Q\) or
 an imaginary quadratic field and \(S\) consists of its archimedean place.</li>
@@ -1334,25 +1341,24 @@ although \(E(k)\) can be infinite.</li>
 In each case an \(S\)-integral point is a rational point of \(U\) that does not meet the
 \(\kbar\)-points at infinity modulo any \(v \notin S\).  From the point of view of
 Section <a href="#sec-ip-distance">9.2</a>, it stays \(v\)-adically far from them at every \(v \notin S\), so
-it can only approach them at the finitely many places of \(S\).  That is where Diophantine
+it can approach them only at the finitely many places of \(S\).  That is where Diophantine
 approximation enters.
 </p>
 </div>
 </div>
 </div>
 
-<div id="outline-container-orgfa56200" class="outline-3">
-<h3 id="orgfa56200"><span class="section-number" id="s9.3.2">9.3.2</span> The theorem</h3>
+<div id="outline-container-org092cfab" class="outline-3">
+<h3 id="org092cfab"><span class="section-number" id="s9.3.2">9.3.2</span> The theorem</h3>
 <div class="outline-text-3" id="text-3-2">
 <div class="ec-thm ec-theorem" id="thm-ip-siegel">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Theorem 9.3.5</span> <span class="ec-thm-title">(Siegel)</span>.</span> Let \(v \in \Places_k\), let \(Q \in E(\kbar)\), and let \(f \in k(E)\) be non-constant and
-even, that is, \(f \circ [-1] = f\).  Then
+even, that is, \(f \circ [-1] = f\).  Take the \(\liminf\) below to be \(0\) if
+\(Q \notin E(k_v)\), or if \(Q\) is not a limit of rational points.  Then
 \[
-\liminf_{P \in E(k),\ P \to_v Q} \frac{\log d_v(P, Q)}{\log H_k(f(P))} = 0,
+\liminf_{P \in E(k),\ P \to_v Q} \frac{\log d_v(P, Q)}{\log H_k(f(P))} = 0.
 \]
-where the \(\liminf\) is taken to be \(0\) if \(Q \notin E(k_v)\), or if \(Q\) is not a
-limit of rational points.
 </p>
 </div>
 
@@ -1396,16 +1402,16 @@ the set \(\{P \in E(k) \setminus \{O\} : x(P) \in \calO_S\}\) is finite.
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-We follow [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Corollary IX.3.2.1].  Suppose there are infinitely many such
+We follow [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Corollary IX.3.2.1].  Suppose that there are infinitely many such
 rational points, and let \(P_1, P_2, \dots\) be distinct ones.  We use the distance
 \(d_v(\cdot, O)\) defined by \(t_O \coloneqq 1/x\) at every place, as in
 Example <a href="#eg-ip-distance-elliptic">9.2.10</a>.  As in the proof of Proposition <a href="#prop-ip-height-sum">9.2.15</a>,
-\(-2\log d_v(P, O) = \log\max(1, \lvert x(P) \rvert_v)\) for \(P \neq O\), and
+\(-2\log d_v(P, O) = \log\max(1, \lvert x(P) \rvert_v)\) for all \(P \in E(k_v) \setminus \{O\}\), and
 \[
 \log H_k(x(P_i)) = \sum_{v \in S} n_v \log\max\bigl(1, \lvert x(P_i) \rvert_v\bigr),
 \]
 since \(\lvert x(P_i) \rvert_v \leq 1\) for \(v \notin S\).  For each \(i\), the largest of
-the \(\# S\) terms is at least the average.  As \(S\) is finite, there are \(v \in S\) and a
+the \(\# S\) terms is at least the average.  Since \(S\) is finite, there are \(v \in S\) and a
 subsequence, again written \(P_1, P_2, \dots\), with
 \(n_v \log\max(1, \lvert x(P_i) \rvert_v) \geq \log H_k(x(P_i))/\# S\) for all \(i\).  That is,
 </p>
@@ -1422,7 +1428,7 @@ function \(d_v(\cdot, O)\) is continuous on the compact set \(E(k_v)\) and vanis
 </details>
 
 <p>
-By part <a href="#it-ip-ip-elliptic">4</a> of Example <a href="#eg-ip-integral-points">9.3.4</a>, the corollary says that
+By part <a href="#it-ip-ip-elliptic">4</a> of Example <a href="#eg-ip-integral-points">9.3.4</a>, Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a> says that
 \(E \setminus \{O\}\) has finitely many \(S\)-integral points for \((x, y)\), when the
 Weierstrass coefficients lie in \(\calO_S\).  Every other function works too, on every
 curve of genus one.
@@ -1451,9 +1457,9 @@ Weierstrass equation \(y^2 = x^3 + Ax + B\) over \(k'\), with \(Q\) as origin an
 </p>
 
 <p>
-As \(k(C)\) has degree \(2\) over \(k(x)\), with basis \(1, y\), we can write
+Since \(k(C)\) has degree \(2\) over \(k(x)\), with basis \(1, y\), we can write
 \(f = (\varphi + \psi y)/\eta\) with \(\varphi, \psi, \eta \in k[x]\) and \(\eta \neq 0\).  We
-have \(\ord_Q(x) = -2\) and \(\ord_Q(y) = -3\), so \(\ord_Q(\varphi(x)) = -2\deg\varphi\) is even
+have \(\ord_Q(x) = -2\) and \(\ord_Q(y) = -3\), so \(\ord_Q(\varphi(x))\), which is \(-2\deg\varphi\), is even
 and \(\ord_Q(\psi(x)y) = -2\deg\psi - 3\) is odd (for \(\psi \neq 0\)).  The two orders differ,
 so \(\ord_Q(\varphi + \psi y) = -\max(2\deg\varphi, 2\deg\psi + 3)\), and \(f\) has a pole at
 \(Q\) exactly when
@@ -1466,7 +1472,8 @@ f^2\eta^2 - 2f\eta\varphi + \varphi^2 - \psi^2(x^3 + Ax + B) = 0
 \]
 is a polynomial equation for \(x\) with coefficients in \(k[f]\).  The degrees in \(x\) of
 the four terms are \(2\deg\eta\), \(\deg\eta + \deg\varphi\), \(2\deg\varphi\) and
-\(2\deg\psi + 3\).  The first two are smaller than \(M\), and the last two are distinct, one
+\(2\deg\psi + 3\).  The first two are smaller than \(M\), since \(2\deg\eta < M\) and \(2\deg\varphi \leq M\), and
+the last two are distinct, one
 even and one odd.  So the term of degree \(M\) in \(x\) has a non-zero constant coefficient,
 and \(x\) is integral over \(k[f]\).  By Lemma <a href="#lem-ip-integral-change">9.3.3</a>, after enlarging
 \(S\), every \(P \in C(k)\) with \(f(P) \in \calO_S\) has \(x(P) \in \calO_S\).  These
@@ -1480,7 +1487,7 @@ Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a>.
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.3.9</span>.</span> Theorem <a href="#thm-ip-siegel">9.3.5</a> says more than Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a>.  Let \(E\) be
 given by \(y^2 = x^3 + Ax + B\) over \(\Q\), with \(E(\Q)\) infinite, and let \(\infty\) be the
 archimedean place.  For \(P \in E(\Q)\) with \(x(P) \neq 0\), write \(x(P) = a/b\) in lowest
-terms, so that \(\log H_\Q(x(P)) = \log\max(\lvert a \rvert, \lvert b \rvert)\).  By
+terms, so \(\log H_\Q(x(P)) = \log\max(\lvert a \rvert, \lvert b \rvert)\).  By
 Theorem <a href="#thm-ip-siegel">9.3.5</a> at \(Q = O\), with \(t_O = 1/x\),
 \(\log\max(1, \lvert a/b \rvert)/\log H_\Q(x(P))\) tends to \(0\).  The zeros of \(x\) that lie in
 \(E(\R)\) are the \(Q_j\), with orders \(e_j\).  By the formula after
@@ -1493,8 +1500,8 @@ Theorem <a href="#thm-ip-siegel">9.3.5</a> at each \(Q_j\) shows that
 \lim \frac{\log \lvert a \rvert}{\log \lvert b \rvert} = 1
 \]
 over the rational points of \(E(\Q)\), ordered by height.  The numerator and the
-denominator of \(x(P)\) have about the same number of digits.  Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a> only
-says that the denominator is \(1\) for finitely many rational points
+denominator of \(x(P)\) have about the same number of digits.  Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a> says
+only that the denominator is \(1\) for finitely many rational points
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example IX.3.3].
 </p>
 </div>
@@ -1525,7 +1532,7 @@ as \(P = [m]P' + R\), with \(R\) in a finite set.  Then \(P'\) is about as close
 \(\kbar\)-point \(Q'\) as \(P\) is to \(Q\), but its height is about \(m^{-2}\) times that of
 \(P\).  Roth's theorem bounds how close \(P'\) can be to \(Q'\) in terms of the height of
 \(P'\), and this bound improves by the factor \(m^2\) when read in terms of the height of
-\(P\).  The heights enter through the following lemma.
+\(P\).  The heights enter through Lemma <a href="#lem-ip-siegel-heights">9.3.11</a>.
 </p>
 
 <div class="ec-thm ec-lemma" id="lem-ip-siegel-heights">
@@ -1592,7 +1599,7 @@ m^2 h_f(P'_i) \leq 2h_f(P_i) + c \quad \text{for all } i. \tag{9.3.2}
 <p>
 <i>Distances.</i>  Let \(\varphi\colon E \to E\) be the morphism \(P' \mapsto [m]P' + R\), defined over
 \(k\).  The set \(E(k_v)\) is compact (part <a href="#it-ip-top-curve">2</a> of Lemma <a href="#lem-ip-topology">9.2.4</a>), so
-after passing to a subsequence, \(P'_i\) tends \(v\)-adically to some \(Q' \in E(k_v)\).  As \(\varphi\)
+after passing to a subsequence, \(P'_i\) tends \(v\)-adically to some \(Q' \in E(k_v)\).  Since \(\varphi\)
 is continuous, \(\varphi(Q') = \lim \varphi(P'_i) = Q\).  Since
 \(\operatorname{char} k = 0\), \([m]\) is separable (Corollary <a href="04-ec-algebraic.html#cor-ec-mult-omega">4.4.3</a>).  So the
 fiber of \(\varphi\) over \(Q\) has \(m^2\) elements over every algebraically closed field
@@ -1629,7 +1636,7 @@ Proposition <a href="#prop-ip-distance-ramification">9.2.12</a>,
 \end{aligned} \]
 The second and fourth factors are positive and tend to \(1\), by
 \eqref{eq:ip-siegel-distances} and since \(h_f(P'_i) \to \infty\).  The third is at most \(0\), and its \(\liminf\) is at least
-\(-2\), by \eqref{eq:ip-siegel-roth}.  So \(L \geq -4/m^2\).  As \(m\) is arbitrary,
+\(-2\), by \eqref{eq:ip-siegel-roth}.  So \(L \geq -4/m^2\).  Since \(m \geq 2\) is arbitrary,
 \(L \geq 0\).
 </p>
 </details>
@@ -1649,11 +1656,11 @@ more complicated [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Re
 </div>
 
 <div id="outline-container-sec-ip-s-unit" class="outline-2">
-<h2 id="sec-ip-s-unit"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-01">1 Dec 2026</time></span><span class="section-number" id="s9.4">9.4</span> The \(S\)-unit equation</h2>
+<h2 id="sec-ip-s-unit"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s9.4">9.4</span> The \(S\)-unit equation</h2>
 <div class="outline-text-2" id="text-sec-ip-s-unit">
 <p>
 This section is [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section IX.4].  Its subject is the equation
-\(u + w = 1\) in \(S\)-units, Siegel's second route to integral points.  Geometrically, it is
+\(u + w = 1\) in \(S\)-units, Siegel's second route to integral points.  Geometrically, it concerns
 the simplest curve with finitely many integral points: by part <a href="#it-ip-ip-three">3</a> of
 Example <a href="#eg-ip-integral-points">9.3.4</a>, its solutions are the \(S\)-integral points of
 \(\PP^1 \setminus \{0, 1, \infty\}\).  Another picture explains why it should have finitely
@@ -1695,15 +1702,16 @@ of \(m^2\), which is still enough.
 <p>
 We follow [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Theorem IX.4.1], whose proof is a sketch, and fill in the
 details.  Let \(m\) be an integer with \(m > 2[k : \Q]\, \# S\).  By
-Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>, \(\calO_S^\times\) is a finitely generated abelian group, so
+Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.5</a>, \(\calO_S^\times\) is a finitely generated abelian group, so
 \(\calO_S^\times/\calO_S^{\times m}\) is finite.  Let \(c_1, \dots, c_r \in \calO_S^\times\)
 represent its classes.  Every solution \((u, w)\) can be written as
-\(u = c_iX^m\) and \(w = c_jY^m\), with \(X, Y \in \calO_S^\times\), and then
+\(u = c_iX^m\) and \(w = c_jY^m\), with \(X, Y \in \calO_S^\times\), and then, with \(\alpha \coloneqq ac_i\) and
+\(\beta \coloneqq bc_j\),
 \[
-\alpha X^m + \beta Y^m = 1, \qquad \alpha \coloneqq ac_i, \quad \beta \coloneqq bc_j.
+\alpha X^m + \beta Y^m = 1.
 \]
 There are finitely many pairs \((i, j)\), and the pair \((X, Y)\) determines \((u, w)\).  So
-it suffices to show that for \(\alpha, \beta \in k^\times\), the set \(\Sigma\) of
+it suffices to show that for all \(\alpha, \beta \in k^\times\), the set \(\Sigma\) of
 \((X, Y) \in \calO_S \times \calO_S\) with \(\alpha X^m + \beta Y^m = 1\) is finite.
 </p>
 
@@ -1712,7 +1720,7 @@ Suppose that \(\Sigma\) is infinite.  A value of \(Y\) leaves at most \(m\) valu
 so \(\Sigma\) contains pairs with infinitely many distinct values of \(Y\).  By
 Theorem <a href="08-mordell-weil.html#thm-mw-northcott">8.5.13</a>, we can choose \((X_i, Y_i) \in \Sigma\) with
 \(H_k(Y_i) \to \infty\) and, discarding the finitely many pairs with \(X_i = 0\) or
-\(Y_i = 0\), with \(X_iY_i \neq 0\).  As \(Y_i \in \calO_S\),
+\(Y_i = 0\), with \(X_iY_i \neq 0\).  Since \(Y_i \in \calO_S\),
 \(\log H_k(Y_i) = \sum_{v \in S} n_v \log\max(1, \lvert Y_i \rvert_v)\).  As in the proof of
 Corollary <a href="#cor-ip-siegel-weierstrass">9.3.7</a>, after passing to a subsequence there is a single
 \(v \in S\) with
@@ -1737,7 +1745,7 @@ Let \(r_i \coloneqq X_i/Y_i \in k^\times\).  Then
 Through the embedding \(\kbar \to \overline{k_v}\), let
 \(\delta \coloneqq \min_{\zeta \neq \zeta'} \lvert \zeta\gamma - \zeta'\gamma \rvert_v > 0\).  For
 each \(i\), choose \(\zeta_i\) that minimizes \(\lvert r_i - \zeta\gamma \rvert_v\).  For
-\(\zeta \neq \zeta_i\), the triangle inequality gives
+every \(\zeta \neq \zeta_i\), the triangle inequality gives
 \(\delta \leq \lvert r_i - \zeta\gamma \rvert_v + \lvert r_i - \zeta_i\gamma \rvert_v
 \leq 2 \lvert r_i - \zeta\gamma \rvert_v\).  Let
 \(C_1 \coloneqq (2/\delta)^{m - 1}/\lvert \alpha \rvert_v\).  Then
@@ -1762,7 +1770,8 @@ Let \(C_2 \coloneqq \exp\bigl([k : \Q](h(\alpha) + h(\beta) + \log 2)/m\bigr)\).
 
 <p>
 <i>Approximation.</i>  Let \(\tau \coloneqq m/(n_v \# S)\).  Since \(n_v \leq [k : \Q]\) and
-\(m > 2[k : \Q]\, \# S\), we have \(\tau > 2\).  By \eqref{eq:ip-s-unit-large},
+\(m > 2[k : \Q]\, \# S\), we have \(\tau > 2\).  By \eqref{eq:ip-s-unit-large}, and since
+\(H_k(r_i) \leq C_2 H_k(Y_i)\),
 \[
 \lvert r_i - \gamma' \rvert_v \leq C_1 \lvert Y_i \rvert_v^{-m} \leq C_1 H_k(Y_i)^{-\tau}
 \leq C_1 C_2^{\tau} H_k(r_i)^{-\tau}.
@@ -1774,12 +1783,12 @@ many values.  But \(Y_i^m(\alpha r_i^m + \beta) = 1\), so \(r_i\) determines \(Y
 </details>
 </div>
 
-<div id="outline-container-orgf54136d" class="outline-3">
-<h3 id="orgf54136d"><span class="section-number" id="s9.4.1">9.4.1</span> Covers of the line minus three \(k\)-points</h3>
+<div id="outline-container-orgd17a190" class="outline-3">
+<h3 id="orgd17a190"><span class="section-number" id="s9.4.1">9.4.1</span> Covers of the line minus three \(k\)-points</h3>
 <div class="outline-text-3" id="text-4-1">
 <p>
 The proof lifts each solution of \(u + w = 1\) to a rational point of one of finitely many
-curves.  Here is what happens geometrically.
+curves.
 </p>
 
 <div class="ec-thm ec-remark" id="rem-ip-fermat-cover">
@@ -1793,8 +1802,8 @@ Corollaries <a href="03-curves.html#cor-crv-smooth-plane-nice">3.7.5</a> and <a 
 \pi\colon F \to \PP^1, \qquad [X : Y : Z] \mapsto [\alpha X^m : Z^m],
 \]
 satisfies \(t \circ \pi = \alpha X^m/Z^m\) and \(1 - t \circ \pi = \beta Y^m/Z^m\), for the affine
-coordinate \(t\) of \(\PP^1\).  Over a \(\kbar\)-point
-\(t \notin \{0, 1, \infty\}\) the fiber has \(m^2\) elements, since \(X/Z\) and \(Y/Z\) are
+coordinate \(t\) of \(\PP^1\).  Over every \(\kbar\)-point
+\(t \notin \{0, 1, \infty\}\), the fiber has \(m^2\) elements, since \(X/Z\) and \(Y/Z\) are
 determined up to independent \(m\)-th roots of unity.  So \(\pi\) has degree \(m^2\).  Over
 each of \(0\), \(1\) and \(\infty\) there are \(m\) \(\kbar\)-points, where \(X\), \(Y\) and
 \(Z\) vanish respectively, each with ramification index \(m\).  Hurwitz's formula
@@ -1808,7 +1817,7 @@ it is a Galois cover with group \(\mu_m(\kbar)^2\), acting by
 </p>
 
 <p>
-As \((\alpha, \beta)\) varies, the curves \(F\) are twists of one another (Definition <a href="10-selmer-sha.html#def-ss-twist">10.1.5</a>).  A \(k\)-point
+As \((\alpha, \beta)\) varies, the curves \(F\) are twists of one another (Definition <a href="10-selmer-sha.html#def-ss-twist">10.2.5</a>).  A \(k\)-point
 \(t \in U(k)\) lifts to a rational point of \(F\) exactly when \(t/\alpha\) and
 \((1 - t)/\beta\) are \(m\)-th powers in \(k\).  That is, when the classes of
 \((\alpha, \beta)\) and \((t, 1 - t)\) in \((k^\times/k^{\times m})^2\) agree, a group that
@@ -1820,7 +1829,7 @@ contains the places above \(m\), by Proposition <a href="07-galois-cohomology.ht
 of the proof, the analogue of the weak Mordell&#x2013;Weil theorem.  For a finite unramified morphism
 \(X \to Y\) of projective varieties, the Chevalley&#x2013;Weil theorem says that the fields
 generated by the fibers over the rational points of \(Y\) are unramified outside a fixed
-finite set of places, so that by Hermite's theorem they lie in a fixed finite extension of
+finite set of places.  So, by Hermite's theorem, they lie in a fixed finite extension of
 \(k\) [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Remark C.1.6.1 and Exercise C.7].  The proof in
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Exercise C.7] goes through the integral points of affine pieces.
 For the affine curve \(U\) the statement holds for the \(S\)-integral points only.  For a
@@ -1835,7 +1844,7 @@ function \(r = X/Y\) takes the value \(\zeta\gamma\).  Since
 \(\prod_\zeta (X/Y - \zeta\gamma) = Z^m/(\alpha Y^m)\), the function \(X/Y - \zeta\gamma\)
 vanishes to order \(m\) there, the ramification index of \(\pi\).  So, unlike in
 Section <a href="#sec-ip-siegel-proof">9.3.3</a>, the lift divides log-distances by \(m\) as well as
-heights, and their ratio does not change.  On \(\PP^1\) it is about \(-1/(n_v \# S)\), as
+heights, and their ratio does not change.  On \(\PP^1\) it is about \(-1/(n_v \# S)\), while
 \(u_i\) tends to the rational point \(\infty\), and at a rational point only the product
 formula applies.  It allows ratios down to \(-1/n_v\) (Remark <a href="#rem-ip-roth-rational">9.2.19</a>).  On
 \(F\), the target \([\zeta\gamma : 1 : 0]\) is a \(\kbar\)-point that is not rational in
@@ -1900,7 +1909,7 @@ for \(m > 2n_v \# S\).
 </tbody>
 </table>
 <p>
-The finite quotients are Theorems <a href="08-mordell-weil.html#thm-mw-weak">8.2.1</a> and <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>, and the
+The finite quotients are Theorems <a href="08-mordell-weil.html#thm-mw-weak">8.2.1</a> and <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.5</a>, and the
 approximation steps are Corollary <a href="#cor-ip-roth-distance">9.2.18</a> and Theorem <a href="#thm-ip-roth">9.1.10</a>.  In
 both cases a solution is pulled back along a cover, unramified over the curve, to a solution
 of smaller height that approximates a \(\kbar\)-point, and Roth's theorem bounds the
@@ -1919,7 +1928,7 @@ For \(m = 3\), the curve \(F\) has genus one, and Siegel's theorem gives a secon
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Remark 9.4.4</span>.</span> Theorem <a href="#thm-ip-s-unit">9.4.1</a> follows from Corollary <a href="#cor-ip-siegel-genus-one">9.3.8</a>.  The first step
 of the proof above, the reduction to \(\alpha X^m + \beta Y^m = 1\), works for every
-\(m \geq 1\).  Take \(m = 3\).  It remains to show that for \(\alpha, \beta \in k^\times\) the
+\(m \geq 1\).  Take \(m = 3\).  It remains to show that for all \(\alpha, \beta \in k^\times\), the
 equation \(\alpha X^3 + \beta Y^3 = 1\) has finitely many solutions in \(\calO_S\).  By
 Remark <a href="#rem-ip-fermat-cover">9.4.2</a>, the cubic \(F\colon \alpha X^3 + \beta Y^3 = Z^3\) is a nice
 curve of genus one.  A solution \((X, Y)\) is the rational point \([X : Y : 1]\) of \(F\), at
@@ -1943,8 +1952,8 @@ they can be listed [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Sectio
 </div>
 </div>
 
-<div id="outline-container-org614f148" class="outline-3">
-<h3 id="org614f148"><span class="section-number" id="s9.4.2">9.4.2</span> The projective line minus three or more \(\kbar\)-points</h3>
+<div id="outline-container-org042fd88" class="outline-3">
+<h3 id="org042fd88"><span class="section-number" id="s9.4.2">9.4.2</span> The projective line minus three or more \(\kbar\)-points</h3>
 <div class="outline-text-3" id="text-4-2">
 <p>
 A Möbius transformation moves any three \(\kbar\)-points of \(\PP^1\) to \(0\), \(1\) and
@@ -1980,7 +1989,7 @@ may assume that the following hold.
 </ol>
 <p>
 For the first two, a non-zero element of \(k\) has absolute value \(1\) at all but finitely
-many places.  For the third, \(\Cl(\calO_S)\) is finite (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.4</a>), and
+many places.  For the third, \(\Cl(\calO_S)\) is finite (Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.5</a>), and
 we add to \(S\) the places dividing a set of ideals that represent its classes
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, proof of Proposition VIII.1.6].
 </p>
@@ -2011,11 +2020,11 @@ the theorem.
 </details>
 
 <p>
-As a function of \(t\),
+As a function of \(t\), \(u\) is the cross-ratio
 \[
-u = \frac{(\beta_2 - \beta_3)(t - \beta_1)}{(\beta_2 - \beta_1)(t - \beta_3)}
+u = \frac{(\beta_2 - \beta_3)(t - \beta_1)}{(\beta_2 - \beta_1)(t - \beta_3)},
 \]
-is the cross-ratio: the unique Möbius transformation sending \(\beta_1, \beta_2, \beta_3\) to
+the unique Möbius transformation sending \(\beta_1, \beta_2, \beta_3\) to
 \(0, 1, \infty\).  It identifies \(\PP^1 \setminus \{\beta_1, \beta_2, \beta_3\}\) with
 \(\PP^1 \setminus \{0, 1, \infty\}\).  Siegel's identity is the statement \(u + (1 - u) = 1\)
 for this coordinate, and the conditions on \(S\) say that \(\beta_1, \beta_2, \beta_3\) reduce to
@@ -2028,8 +2037,8 @@ the curves \(\Aff^1\) and \(\Gm\) of Example <a href="#eg-ip-integral-points">9.
 </div>
 </div>
 
-<div id="outline-container-org29ef9b3" class="outline-3">
-<h3 id="org29ef9b3"><span class="section-number" id="s9.4.3">9.4.3</span> The equation \(y^2 = f(x)\)</h3>
+<div id="outline-container-org7cdc374" class="outline-3">
+<h3 id="org7cdc374"><span class="section-number" id="s9.4.3">9.4.3</span> The equation \(y^2 = f(x)\)</h3>
 <div class="outline-text-3" id="text-4-3">
 <p>
 Siegel deduced the finiteness of integral points on curves \(y^2 = f(x)\), elliptic curves
@@ -2053,9 +2062,11 @@ larger finite set of places.  So we may assume that
 \(f = c(T - \alpha_1)\cdots(T - \alpha_d)\) splits over \(k\), and that the following hold.
 </p>
 <ol class="org-ol">
-<li><a id="it-ip-hyp-split"></a> \(c \in \calO_S^\times\), and \(\alpha_1, \dots, \alpha_d \in \calO_S\).</li>
-<li><a id="it-ip-hyp-distinct"></a> \(\alpha_i - \alpha_j \in \calO_S^\times\) for all \(i \neq j\).</li>
-<li><a id="it-ip-hyp-pid"></a> \(\calO_S\) is a principal ideal domain.</li>
+<li><a id="it-ip-hyp-split"></a> The coefficient \(c\) lies in \(\calO_S^\times\), and
+\(\alpha_1, \dots, \alpha_d \in \calO_S\).</li>
+<li><a id="it-ip-hyp-distinct"></a> The differences \(\alpha_i - \alpha_j\) lie in \(\calO_S^\times\) for
+all \(i \neq j\).</li>
+<li><a id="it-ip-hyp-pid"></a> The ring \(\calO_S\) is a principal ideal domain.</li>
 </ol>
 <p>
 These are arranged as in the proof of Theorem <a href="#thm-ip-genus-zero">9.4.6</a>.
@@ -2071,12 +2082,12 @@ the unit \(\alpha_j - \alpha_i\), and it does not divide \(c\).  So its exponent
 </p>
 
 <p>
-The group \(\calO_S^\times/\calO_S^{\times 2}\) is finite.  Let \(L\) be the finite extension
+The group \(\calO_S^\times/\calO_S^{\times 2}\) is finite, by Theorem <a href="07-galois-cohomology.html#thm-gc-s-units">7.7.5</a>.  Let \(L\) be the finite extension
 of \(k\) generated by square roots of a set of representatives, so that every \(S\)-unit is a
 square in \(L\), and let \(S_L\) be the set of places of \(L\) above \(S\).  Choose
 \(\beta_i \in L\) with \(\beta_i^2 = b_i\), and let \(w_i \coloneqq \beta_iz_i\).  Then
 \(w_i \in \calO_{S_L}\), since \(\lvert \beta_i \rvert_{v'} = 1\) and
-\(\lvert z_i \rvert_{v'} \leq 1\) for places \(v' \notin S_L\) of \(L\), and
+\(\lvert z_i \rvert_{v'} \leq 1\) for all places \(v' \notin S_L\) of \(L\), and
 </p>
 \begin{equation}
 \label{eq:ip-hyp-squares}
@@ -2084,20 +2095,24 @@ w_i^2 = x - \alpha_i, \qquad (w_i - w_j)(w_i + w_j) = \alpha_j - \alpha_i. \tag{
 \end{equation}
 <p>
 The product of the two \(S_L\)-integers \(w_i \pm w_j\) is an \(S_L\)-unit, so both are
-\(S_L\)-units.  Now Siegel's identities
+\(S_L\)-units.  Since \(d \geq 3\), there are three roots \(\alpha_1, \alpha_2, \alpha_3\), and
+Siegel's identities
 \[ \begin{gathered}
 \frac{w_1 + w_2}{w_1 - w_3} - \frac{w_2 + w_3}{w_1 - w_3} = 1,\\
 \frac{w_1 - w_2}{w_1 - w_3} + \frac{w_2 - w_3}{w_1 - w_3} = 1
 \end{gathered} \]
-are two solutions of the \(S_L\)-unit equation of \(L\).  By
+hold.  So the pairs of \(S_L\)-units
+\(\bigl((w_1 + w_2)/(w_1 - w_3), (w_2 + w_3)/(w_1 - w_3)\bigr)\) and
+\(\bigl((w_1 - w_2)/(w_1 - w_3), (w_2 - w_3)/(w_1 - w_3)\bigr)\) are solutions of the
+\(S_L\)-unit equations \(u - w = 1\) and \(u + w = 1\) of \(L\).  By
 Theorem <a href="#thm-ip-s-unit">9.4.1</a> for \(L\) and \(S_L\), the quotients
 \(u_\pm \coloneqq (w_1 \pm w_2)/(w_1 - w_3)\) lie in a finite set that depends only on \(L\)
-and \(S_L\), not on \((x, y)\).  By \eqref{eq:ip-hyp-squares},
-\(u_+u_- = (\alpha_2 - \alpha_1)/\theta^2\) with \(\theta \coloneqq w_1 - w_3\).  So \(\theta\)
+and \(S_L\), not on \((x, y)\).  Let \(\theta \coloneqq w_1 - w_3\).  By
+\eqref{eq:ip-hyp-squares}, \(u_+u_- = (\alpha_2 - \alpha_1)/\theta^2\).  So \(\theta\)
 takes finitely many values.  By \eqref{eq:ip-hyp-squares} again,
-\(\theta(w_1 + w_3) = \alpha_3 - \alpha_1\), so
+\(\theta(w_1 + w_3) = \alpha_3 - \alpha_1\), so \(w_1\) and \(x\), given by
 \[
-w_1 = \frac12\Bigl(\theta + \frac{\alpha_3 - \alpha_1}{\theta}\Bigr), \qquad x = \alpha_1 + w_1^2
+w_1 = \frac12\Bigl(\theta + \frac{\alpha_3 - \alpha_1}{\theta}\Bigr), \qquad x = \alpha_1 + w_1^2,
 \]
 take finitely many values, and each \(x\) gives at most two values of \(y\).
 </p>
@@ -2132,22 +2147,22 @@ part <a href="#it-ip-ip-elliptic">4</a> of Example <a href="#eg-ip-integral-poin
 [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Corollary IX.4.3.1].  This proof does not use Theorem <a href="#thm-ip-siegel">9.3.5</a>, since
 Theorem <a href="#thm-ip-s-unit">9.4.1</a> was proved directly from Roth's theorem.  With linear forms in
 logarithms in place of Roth's theorem, it becomes effective
-[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section IX.5].  For \(d = 2\) the statement is false: \(y^2 = 2x^2 + 1\) has the infinitely many
-integer solutions given by \(y + x\sqrt 2 = (3 + 2\sqrt 2)^n\), \(n \geq 0\).  The proof fails
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Section IX.5].  For \(d = 2\) the statement is false: the equation \(y^2 = 2x^2 + 1\) has the infinitely many
+integer solutions given by \(y + x\sqrt 2 = (3 + 2\sqrt 2)^n\) for all integers \(n \geq 0\).  The proof fails
 because two roots give no Siegel identity, and the curve is a conic minus two
-\(\kbar\)-points at infinity, a twist of \(\Gm\) (Example <a href="10-selmer-sha.html#eg-ss-twisted-gm">10.1.14</a>).
+\(\kbar\)-points at infinity, a twist of \(\Gm\) (Example <a href="10-selmer-sha.html#eg-ss-twisted-gm">10.2.14</a>).
 </p>
 </div>
 </div>
 </div>
 
-<div id="outline-container-orgeede375" class="outline-3">
-<h3 id="orgeede375"><span class="section-number" id="s9.4.4">9.4.4</span> Siegel's theorem for curves</h3>
+<div id="outline-container-orge4afc6b" class="outline-3">
+<h3 id="orge4afc6b"><span class="section-number" id="s9.4.4">9.4.4</span> Siegel's theorem for curves</h3>
 <div class="outline-text-3" id="text-4-4">
 <p>
 The examples of this chapter fit one pattern.  Let \(C\) be a nice curve of genus \(g\) over
 \(k\), and let \(U \subseteq C\) be the complement of \(s \geq 0\) \(\kbar\)-points, the
-\(\kbar\)-points at infinity.  For an embedding \(k \to \C\), \(U(\C)\) is a compact Riemann
+\(\kbar\)-points at infinity.  For every embedding \(k \to \C\), \(U(\C)\) is a compact Riemann
 surface of genus \(g\) with \(s\) punctures, of Euler characteristic \(2 - 2g - s\).
 </p>
 
@@ -2265,17 +2280,17 @@ which says that \(C(k)\) itself is finite [<a class="ec-cite" href="#bib-Silverm
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Remark D.9.2.2].  The negativity of a coarse topological invariant,
 the Euler characteristic of \(U(\C)\), forces a deep arithmetic finiteness property
 [<a class="ec-cite" href="#bib-Hindry-Silverman00">HS00</a>, Remark D.9.2.2].  Conversely, when \(2 - 2g - s \geq 0\) and
-\(s \geq 1\), the curve \(U\) is \(\Aff^1\) or a twist of \(\Gm\) over \(\kbar\), and its
-\(S\)-integral points are infinite once \(k\) and \(S\) are large enough, as for the curve
+\(s \geq 1\), the curve \(U\) is \(\Aff^1\) or a twist of \(\Gm\) over \(\kbar\), and it
+has infinitely many \(S\)-integral points once \(k\) and \(S\) are large enough, as for the curve
 \(y^2 = 2x^2 + 1\) of Remark <a href="#rem-ip-hyperelliptic-degree">9.4.9</a>.
 </p>
 </div>
 </div>
 </div>
 
-<div id="outline-container-org52bb164" class="outline-2 ec-references">
-<h2 id="org52bb164">References</h2>
-<div class="outline-text-2" id="text-org52bb164">
+<div id="outline-container-orgab2f1d3" class="outline-2 ec-references">
+<h2 id="orgab2f1d3">References</h2>
+<div class="outline-text-2" id="text-orgab2f1d3">
 <dl class="ec-bibliography">
 <dt id="bib-Hindry-Silverman00">[HS00]</dt>
 <dd>Marc Hindry and Joseph H. Silverman. <i>Diophantine geometry</i>. Vol. 201. Graduate Texts in Mathematics. Springer-Verlag, New York, 2000. An introduction. <a href="https://doi.org/10.1007/978-1-4612-1210-2">doi:10.1007/978-1-4612-1210-2</a>.</dd>

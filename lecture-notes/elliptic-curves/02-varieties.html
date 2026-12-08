@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-12-01 Tue 08:59 -->
+<!-- 2026-12-08 Tue 04:57 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Algebraic varieties</title>
@@ -37,7 +37,7 @@
 <li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -51,7 +51,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 2</span>Algebraic varieties</h1>
-<div class="sources" id="org5386462">
+<div class="sources" id="org44ae81c">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Chapter 1] and [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Chapter
 I]. Unlike these sources, we do not assume that the ground field is perfect.
@@ -70,7 +70,7 @@ in the context of varieties.
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Situation 2.0.1</span>.</span> The field \(k\) is arbitrary, and as in the preface \(\ksep \subseteq \kbar\) are a
 separable and an algebraic closure, and \(\Gal_k \coloneqq \Gal(\ksep/k)\).  We do not
-assume \(k\) perfect: the difference between a property of \(X\) and the same property
+assume that \(k\) is perfect: the difference between a property of \(X\) and the same property
 of \(X_{\kbar}\) is one of the subjects of the chapter.
 </p>
 </div>
@@ -115,24 +115,21 @@ Whatever the precise definition of these words is, the bottom line is that a
 \(k\)-variety is a topological space \(X\) that can be glued from open affine
 subvarieties in such a way that the end result is separated. Likewise, a
 morphism of \(k\)-schemes \(f\colon X \to Y\) between \(k\)-varieties is one
-that can be glued from morphisms of the form \(\Spec(\phi)\colon \Spec B \to
-\Spec A\), where \(\phi\colon A \to B\) is a \(k\)-algebra homomorphism.
+that can be glued from morphisms \(\Spec(\phi)\colon \Spec B \to \Spec A\)
+induced by \(k\)-algebra homomorphisms \(\phi\colon A \to B\).
 </p>
 
 <p>
-If you don't know what \(\Spec\) means yet (go read this chapter in
+If you do not know what \(\Spec\) means yet (go read this chapter in
 Vakil [<a class="ec-cite" href="#bib-Vakil23">Vak23</a>] as soon as possible!), it will be enough for the time being to understand
 \(k\)-varieties \(X\) through their sets of \(R\)-points, denoted \(X(R)\), as
 we range over all \(k\)-algebras \(R\). For an affine \(k\)-variety \(X = \Spec
-A\) there is a bijection, natural in \(R\),
+A\) with \(A = k[x_1, \dots, x_n]/(f_1, \dots, f_m)\) there is a bijection, natural in \(R\),
 </p>
 \begin{equation*}
 X(R) \cong \Hom_k(A, R) \cong \left\{ \mathbf{r} \in R^n : f_1(\mathbf{r}) = \dots = f_m(\mathbf{r}) = 0\right\}.
 \end{equation*}
 
-<p>
-In general,
-</p>
 <div class="ec-thm ec-definition" id="def-var-r-points">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 2.1.3</span>.</span> For a \(k\)-algebra \(R\), the set of \(R\)-points of a \(k\)-variety \(X\) is
@@ -146,9 +143,10 @@ The elements of \(X(k)\) are the <dfn class="ec-cdef" id="gls-rational-point" da
 </p>
 </div>
 <p>
-Observe that this assignment is functorial: given a \(k\)-algebra homomorphism
-\(\psi\colon R \to S\), we obtain a function \(X(R) \to X(S)\). Indeed, if
-\(\mathbf{r} \in X(R)\), since the defining equations \(f_1, \dots, f_m\) have
+This assignment is functorial.  A \(k\)-algebra homomorphism \(\psi\colon R \to S\) gives a
+function \(X(R) \to X(S)\), by composition with the morphism
+\(\Spec\psi\colon \Spec S \to \Spec R\).  For an affine \(X\) as above, it is explicit.  Let
+\(\mathbf{r} \in X(R)\).  Since the defining equations \(f_1, \dots, f_m\) have
 coefficients in \(k\), we see that \(f(\psi(\mathbf{r})) = \psi(f(\mathbf{r}))
 = \psi(0) = 0 \) for each \(f \in I\), so \(\psi(\mathbf{r}) \in X(S)\).
 </p>
@@ -178,7 +176,7 @@ to \(r^2 \in R = Y(R)\). Indeed, the \(R\)-point \(r\) is the \(k\)-algebra
 homomorphism \(k[x] \to R\), \(x \mapsto r\), and composing it with \(\varphi\)
 gives the commutative diagram of \(k\)-algebras
 </p>
-<div class="ec-diagram"><img class="ec-tikz" src="figures/0ce2db6de9e7e37cb35f1d7055ae109a1b996bf0.svg" style="--ec-w: 12.48em" alt=""/></div>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/20880329eab0118f5377c61e388ed4d4cd325212.svg" style="--ec-w: 12.48em" alt=""/></div>
 <p>
 whose composite is the \(R\)-point \(r^2\) of \(Y\).
 </p>
@@ -186,11 +184,12 @@ whose composite is the \(R\)-point \(r^2\) of \(Y\).
 
 <div class="ec-thm ec-example" id="eg-var-gm">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 2.1.6</span>.</span> The <dfn class="ec-cdef" id="gls-multiplicative-group" data-gls="multiplicative-group">multiplicative group</dfn> is \(\Gm \coloneqq \Spec k[x, x^{-1}]\). Since
+<span class="ec-thm-head"><span class="ec-thm-name">Example 2.1.6</span>.</span> The <dfn class="ec-cdef" id="gls-multiplicative-group" data-gls="multiplicative-group">multiplicative group</dfn> is \(\Gm \coloneqq \Spec k[x, x^{-1}]\). Since the
+homomorphism
 \[
-k[x, x^{-1}] \cong k[x, y]/(xy - 1),
+k[x, y]/(xy - 1) \to k[x, x^{-1}], \qquad x \mapsto x, \quad y \mapsto x^{-1},
 \]
-\(\Gm\) can be embedded in the affine plane as \(\Gm \cong V(xy - 1) \subseteq
+is an isomorphism, the group \(\Gm\) can be embedded in the affine plane as \(\Gm \cong V(xy - 1) \subseteq
 \AA^2_k\). It is also the open subvariety \(\{x \neq 0\}\) of \(\AA^1_k\). A
 \(k\)-algebra homomorphism \(k[x, x^{-1}] \to R\) is determined by the image of
 \(x\), which can be any unit of \(R\), so
@@ -240,7 +239,7 @@ k[t]/(t^2 + t + d) & \text{if } \operatorname{char} k = 2.
 <p>
 In both cases the polynomial is separable, so \(L_d\) is either a separable quadratic
 extension field of \(k\) or isomorphic to \(k \times k\).  Its non-trivial automorphism sends
-\(t\) to \(-t\), respectively \(t + 1\), and the norm of \(x + yt\) is
+\(t\) to \(-t\), respectively \(t + 1\), and for all \(x, y \in k\) the norm of \(x + yt\) is
 </p>
 \begin{equation}
 \label{eq:var-quadratic-norm}
@@ -327,7 +326,8 @@ conjugate.  Over \(\R\), \(\Gm^{(-1)}\) is the circle group \(x^2 + y^2 = 1\), a
 <li><a id="it-var-twisted-gm-split"></a> If \(L_d \cong k \times k\), then \(\Gm^{(d)} \cong \Gm\).  In
 particular \(\Gm^{(1)} \cong \Gm\) if \(\operatorname{char} k \neq 2\), and
 \(\Gm^{(0)} \cong \Gm\) if \(\operatorname{char} k = 2\).</li>
-<li><a id="it-var-twisted-gm-twist"></a> \((\Gm^{(d)})_{L_d} \cong (\Gm)_{L_d}\).  The isomorphism class
+<li><a id="it-var-twisted-gm-twist"></a> Over \(L_d\), the group \(\Gm^{(d)}\) becomes isomorphic to
+\(\Gm\): \((\Gm^{(d)})_{L_d} \cong (\Gm)_{L_d}\).  The isomorphism class
 of \(\Gm^{(d)}\) depends only on the class of \(d\) in \(k^\times/k^{\times 2}\),
 respectively in \(k/\{c^2 + c : c \in k\}\).</li>
 <li><a id="it-var-twisted-gm-nonsplit"></a> If \(L_d\) is a field, then \(\Gm^{(d)} \not\cong \Gm\) over
@@ -342,7 +342,7 @@ is cyclic of order \(q + 1\).</li>
 <p>
 For part <a href="#it-var-twisted-gm-split">1</a>, \(L_d \cong k \times k\) means that
 \(t^2 - d\), respectively \(t^2 + t + d\), has a root \(\delta \in k\).  Let \(\delta'\) be
-the other one, \(-\delta\), respectively \(\delta + 1\), so that \(\delta' \neq \delta\).  Then
+the other one, \(-\delta\), respectively \(\delta + 1\), and \(\delta' \neq \delta\) since the polynomial is separable.  Then
 \(\Nm(x + yt) = (x + \delta y)(x + \delta' y)\), and \((x, y) \mapsto x + \delta y\), the
 restriction of the ring homomorphism \(L_d \to k\), \(t \mapsto \delta\), is a homomorphism
 \(\Gm^{(d)} \to \Gm\).  Its inverse is
@@ -356,7 +356,7 @@ since \(x + \delta' y = (x + \delta y)^{-1}\) on \(\Gm^{(d)}\).
 </p>
 
 <p>
-For part <a href="#it-var-twisted-gm-twist">2</a>, the image of \(t\) is a root in \(L_d\), and
+For part <a href="#it-var-twisted-gm-twist">2</a>, the image of \(t\) is a root in \(L_d\), so
 \(L_d \otimes_k L_d \cong L_d \times L_d\), so part <a href="#it-var-twisted-gm-split">1</a> applies over
 \(L_d\).  Replacing \(d\) by \(c^2d\) with \(c \in k^\times\), respectively by \(d + c^2 + c\)
 with \(c \in k\), gives an isomorphic group variety, through \((x, y) \mapsto (x, y/c)\),
@@ -366,21 +366,23 @@ respectively \((x, y) \mapsto (x + cy, y)\): both are the isomorphisms
 </p>
 
 <p>
-For part <a href="#it-var-twisted-gm-nonsplit">3</a>, the projective closure
-\(\overline{G} \coloneqq V_+(\Nm(X + YT) - Z^2) \subseteq \PP^2_k\) of \(\Gm^{(d)}\), where
-\(\Nm(X + YT)\) is the quadratic form \eqref{eq:var-quadratic-norm} in \(X\) and \(Y\), is a
+For part <a href="#it-var-twisted-gm-nonsplit">3</a>, let \(\Nm(X + YT)\) be the quadratic form
+\eqref{eq:var-quadratic-norm} in \(X\) and \(Y\).  The projective closure
+\(\overline{G} \coloneqq V_+(\Nm(X + YT) - Z^2) \subseteq \PP^2_k\) of \(\Gm^{(d)}\) is a
 smooth conic: its partial derivatives vanish together only at \((0, 0, 0)\).  The complement
 \(\overline{G} - \Gm^{(d)} = V_+(\Nm(X + YT), Z)\) is a single closed point with residue field
 \(L_d\), because \(\Nm(X + YT)\) is irreducible over \(k\).  The complement of \(\Gm\) in its
 projective closure \(\PP^1_k\) is two rational points, \(0\) and \(\infty\).  An isomorphism
 \(\Gm^{(d)} \to \Gm\) and its inverse extend to morphisms between the projective closures
-(Proposition <a href="03-curves.html#prop-crv-extend">3.2.1</a>), inverse to each other, which would match the complements.
+(Proposition <a href="03-curves.html#prop-crv-extend">3.2.1</a>), inverse to each other.  They would restrict to a
+bijection between the complements, which is impossible: one is a single closed point with
+residue field \(L_d\), and the other is two rational points.
 </p>
 
 <p>
 For part <a href="#it-var-twisted-gm-finite">4</a>, \(L_d = \F_{q^2}\), whose non-trivial automorphism is
 \(\alpha \mapsto \alpha^q\), so the norm is \(\alpha \mapsto \alpha^{q + 1}\).  Its kernel in
-the cyclic group \(\F_{q^2}^\times\) of order \(q^2 - 1\) is cyclic of order \(q + 1\).
+the cyclic group \(\F_{q^2}^\times\) of order \(q^2 - 1\) is cyclic of order \(q + 1\), since \(q + 1\) divides \(q^2 - 1\).
 </p>
 </details>
 
@@ -419,10 +421,10 @@ ideal \(I \subseteq k[X_0, \dots, X_n]\) defines the closed subvariety
 </p>
 
 <p>
-Let \(R\) be a \(k\)-algebra.  To describe a point of \(\PP^n(R)\), consider the tuples
-\((P, s_0, \dots, s_n)\), where \(P\) is an <dfn class="ec-cdef" id="gls-invertible-module" data-gls="invertible-module">invertible \(R\)-module</dfn>
-&#x2013; a finitely generated projective \(R\)-module of constant rank \(1\) &#x2013; and
-\(s_0, \dots, s_n\) are elements generating \(P\).  Call \((P, s_0, \dots, s_n)\) and
+Let \(R\) be a \(k\)-algebra.  To describe a point of \(\PP^n(R)\), consider an
+<dfn class="ec-cdef" id="gls-invertible-module" data-gls="invertible-module">invertible \(R\)-module</dfn> \(P\) &#x2013; a finitely generated projective
+\(R\)-module of constant rank \(1\) &#x2013; together with elements \(s_0, \dots, s_n\) generating
+\(P\).  Call two such tuples \((P, s_0, \dots, s_n)\) and
 \((P', s_0', \dots, s_n')\) equivalent if some isomorphism of \(R\)-modules
 \(\varphi\colon P \to P'\) satisfies \(\varphi(s_i) = s_i'\) for every \(i\).  A point
 of \(\PP^n(R)\) is then an equivalence class \([P, s_0, \dots, s_n]\)
@@ -430,8 +432,8 @@ of \(\PP^n(R)\) is then an equivalence class \([P, s_0, \dots, s_n]\)
 </p>
 
 <p>
-To evaluate a homogeneous polynomial at such a point, note that the tensor power
-\(P^{\otimes d} \coloneqq P \otimes_R \dots \otimes_R P\) is again invertible.  Write
+To evaluate a homogeneous polynomial at such a point, use the tensor power
+\(P^{\otimes d} \coloneqq P \otimes_R \dots \otimes_R P\), which is again invertible.  Write
 \(\bfX \coloneqq (X_0, \dots, X_n)\) and \(\bfs \coloneqq (s_0, \dots, s_n)\), and for a
 multi-index \(\bfa = (a_0, \dots, a_n)\) of non-negative integers write
 \(\lvert \bfa \rvert \coloneqq a_0 + \dots + a_n\).  A monomial
@@ -450,7 +452,8 @@ of degree \(d\) has a value
 F(\bfs) \coloneqq \sum_{\lvert \bfa \rvert = d} c_{\bfa} \bfs^{\bfa} \in P^{\otimes d},
 \end{equation*}
 <p>
-and \(\varphi^{\otimes d}\) carries \(F(\bfs)\) to \(F(\bfs')\), so whether this value
+and for an equivalent tuple \((P', \bfs')\), via \(\varphi\colon P \to P'\), the map
+\(\varphi^{\otimes d}\) carries \(F(\bfs)\) to \(F(\bfs')\), so whether this value
 vanishes depends only on the \(R\)-point.  The \(R\)-point lies in \(V_+(I)(R)\) if and only if
 \(F(\bfs) = 0\) for every homogeneous \(F \in I\).
 </p>
@@ -466,10 +469,10 @@ principal ideal domain, then choosing a basis of \(P\) gives
 and
 </p>
 \begin{equation*}
-V_+(I)(R) = \{(a_0 : \dots : a_n) \in \PP^n(R) : F(a) = 0 \text{ for all homogeneous } F \in I\}.
+V_+(I)(R) = \{(a_0 : \dots : a_n) \in \PP^n(R) : F(a_0, \dots, a_n) = 0 \text{ for all homogeneous } F \in I\}.
 \end{equation*}
 <p>
-When \(R\) is a field, the condition \(a_0R + \dots + a_nR = R\) says that \(a \neq 0\), so
+When \(R\) is a field, the condition \(a_0R + \dots + a_nR = R\) says that \((a_0, \dots, a_n) \neq 0\), so
 </p>
 \begin{equation*}
 \PP^n(R) = \bigl(R^{n+1} - \{0\}\bigr)/R^\times.
@@ -497,29 +500,30 @@ homogenizations of the elements of \(I\).  The <dfn class="ec-cdef" id="gls-homo
 the same degree given by
 </p>
 \begin{equation*}
-F(X_0, \dots, X_n) \coloneqq X_0^{\deg f}\, f(X_1/X_0, \dots, X_n/X_0),
+F(X_0, \dots, X_n) \coloneqq X_0^{\deg f}\, f(X_1/X_0, \dots, X_n/X_0).
 \end{equation*}
 <p>
-and \(\overline{X} = V_+(J)\), where \(J\) is the homogeneous ideal generated by the
-homogenizations of all elements of \(I\).  For a single non-zero \(f\) this says that the
+Let \(J\) be the homogeneous ideal generated by the homogenizations of all elements of
+\(I\).  Then \(\overline{X} = V_+(J)\).  For a single non-zero \(f\) this says that the
 projective closure of \(V(f)\) is \(V_+(F)\).  For several equations one must homogenize
 every element of the ideal, not only a set of generators.
 </p>
 
 <div class="ec-thm ec-example" id="eg-var-twisted-cubic">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 2.1.12</span>.</span> The <dfn class="ec-cdef" id="gls-twisted-cubic" data-gls="twisted-cubic">twisted cubic</dfn> is the affine curve \(C \coloneqq V(I) \subseteq \AA^3_k\), where
+<span class="ec-thm-head"><span class="ec-thm-name">Example 2.1.12</span>.</span> Let
 </p>
 \begin{equation*}
-I \coloneqq (x_2 - x_1^2,\ x_3 - x_1^3),
+I \coloneqq (x_2 - x_1^2,\ x_3 - x_1^3).
 \end{equation*}
 <p>
+The <dfn class="ec-cdef" id="gls-twisted-cubic" data-gls="twisted-cubic">twisted cubic</dfn> is the affine curve \(C \coloneqq V(I) \subseteq \AA^3_k\),
 the image of \(t \mapsto (t, t^2, t^3)\).  Homogenizing the two generators of \(I\) gives the
 quadric surface \(V_+(X_0X_2 - X_1^2)\) and the cubic surface \(V_+(X_0^2X_3 - X_1^3)\) in
 \(\PP^3_k\).  On the hyperplane \(X_0 = 0\) both equations reduce to \(X_1 = 0\), so their
 intersection contains the whole line \(\{X_0 = X_1 = 0\}\).  But \(\overline{C}\) meets
 \(X_0 = 0\) only in \((0 : 0 : 0 : 1)\), the limit of the points \((1 : t : t^2 : t^3)\) of
-\(C\) for large \(t\).  The projective closure is therefore strictly smaller.
+\(C\) for large \(t\), as the next paragraph shows.  The projective closure is therefore strictly smaller.
 </p>
 
 <p>
@@ -534,7 +538,8 @@ again of degree \(2\), and the quadric surface \(V_+(X_1X_3 - X_2^2)\) it define
 spurious line down to the rational point \((0 : 0 : 0 : 1)\): on \(\{X_0 = X_1 = 0\}\) the form \(X_1X_3 - X_2^2\)
 restricts to \(-X_2^2\), which forces \(X_2 = 0\).  So this quadric is needed to cut out
 \(\overline{C}\), although it is not in the ideal generated by the homogenizations of the
-two generators of \(I\).
+two generators of \(I\), since in degree \(2\) that ideal consists of the scalar multiples
+of \(X_0X_2 - X_1^2\).
 </p>
 </div>
 
@@ -543,11 +548,11 @@ two generators of \(I\).
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 2.1.13</span>.</span> Let \(X\) be a \(k\)-variety.
 </p>
 <ol class="org-ol">
-<li>\(X\) is <dfn class="ec-cdef" id="gls-irreducible-variety" data-gls="irreducible-variety">irreducible</dfn> if its underlying topological space is
+<li>The variety \(X\) is <dfn class="ec-cdef" id="gls-irreducible-variety" data-gls="irreducible-variety">irreducible</dfn> if its underlying topological space is
 non-empty and is not the union of two proper closed subsets.</li>
-<li>\(X\) is <dfn class="ec-cdef" id="gls-reduced-variety" data-gls="reduced-variety">reduced</dfn> if for every open \(U \subseteq X\), the ring
+<li>The variety \(X\) is <dfn class="ec-cdef" id="gls-reduced-variety" data-gls="reduced-variety">reduced</dfn> if for every open \(U \subseteq X\), the ring
 \(\calO_X(U)\) has no non-zero nilpotent elements.</li>
-<li>\(X\) is <dfn class="ec-cdef" id="gls-integral-variety" data-gls="integral-variety">integral</dfn> if for every non-empty open
+<li>The variety \(X\) is <dfn class="ec-cdef" id="gls-integral-variety" data-gls="integral-variety">integral</dfn> if for every non-empty open
 \(U \subseteq X\), the ring \(\calO_X(U)\) is an integral domain.</li>
 </ol>
 </div>
@@ -614,7 +619,7 @@ while \((\sqrt 3 : 0 : 1) \in C_2(\R)\).
 <div class="ec-thm ec-example" id="eg-var-points-17">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 2.1.16</span>.</span> The cubic \(E \coloneqq V_+(Y^2Z - X^3 - 17Z^3) \subseteq \PP^2_\Q\) is the projective
-closure of the affine curve \(y^2 = x^3 + 17\), where \(x = X/Z\) and \(y = Y/Z\).
+closure of the affine curve \(y^2 = x^3 + 17\).
 Setting \(Z = 0\) leaves \(X^3 = 0\), so \(E\) has a single point at infinity,
 \((0 : 1 : 0)\), and
 </p>
@@ -650,8 +655,8 @@ follows from Galois theory: \((\ksep)^{\Gal_k} = k\).
 <p>
 For a closed subvariety of \(\PP^n_k\) one can also argue in homogeneous
 coordinates: let \(P = (a_0 : \dots : a_n) \in X(\ksep)\) be fixed by
-\(\Gal_k\). Then \(\sigma(a_i) = \lambda_\sigma a_i\) for some \(\lambda_\sigma
-\in (\ksep)^\times\), and \(\sigma \mapsto \lambda_\sigma\) is a \(1\)-cocycle.
+\(\Gal_k\). Then for each \(\sigma \in \Gal_k\) there is \(\lambda_\sigma
+\in (\ksep)^\times\) with \(\sigma(a_i) = \lambda_\sigma a_i\) for all \(i\), and \(\sigma \mapsto \lambda_\sigma\) is a \(1\)-cocycle.
 By Hilbert's Theorem 90 there is \(\alpha \in (\ksep)^\times\) with
 \(\lambda_\sigma = \alpha/\sigma(\alpha)\), and then all \(\alpha a_i\) lie in
 \(k\).
@@ -660,7 +665,7 @@ By Hilbert's Theorem 90 there is \(\alpha \in (\ksep)^\times\) with
 
 <div class="ec-thm ec-warning" id="warn-var-kbar">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Warning 2.1.18</span>.</span> [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>] works with \(\kbar\) instead of \(\ksep\).  The fixed field of
+<span class="ec-thm-head"><span class="ec-thm-name">Warning 2.1.18</span>.</span> Silverman [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>] works with \(\kbar\) instead of \(\ksep\).  The fixed field of
 \(\Aut(\kbar/k)\) is the perfect closure \(k^{\perf}\), so
 \(X(\kbar)^{\Aut(\kbar/k)} = X(k^{\perf})\), which can be larger than \(X(k)\) when \(k\)
 is imperfect.  For example, if \(k = \F_p(t)\) and \(X = V(x^p - t) \subseteq
@@ -684,7 +689,7 @@ over \(\kbar\)) say that \(X\) is geometrically integral
 </div>
 
 <div id="outline-container-sec-var-base-extension" class="outline-2">
-<h2 id="sec-var-base-extension"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-09-21">21 Sep 2026</time></span><span class="section-number" id="s2.2">2.2</span> Base extension and geometric properties</h2>
+<h2 id="sec-var-base-extension"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s2.2">2.2</span> Base extension and geometric properties</h2>
 <div class="outline-text-2" id="text-sec-var-base-extension">
 <div class="ec-thm ec-definition" id="def-var-base-extension">
 <p>
@@ -723,8 +728,8 @@ functions on \(X\) [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Definitio
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 2.2.4</span>.</span> Let \(X\) be an integral \(k\)-variety.
 </p>
 <ol class="org-ol">
-<li><a id="it-var-geom-irreducible"></a> \(X\) is geometrically irreducible if and only if \(k\) is separably closed in \(k(X)\).</li>
-<li><a id="it-var-geom-reduced"></a> \(X\) is geometrically reduced if and only if the extension \(k(X)/k\) is separable,
+<li><a id="it-var-geom-irreducible"></a> The variety \(X\) is geometrically irreducible if and only if \(k\) is separably closed in \(k(X)\).</li>
+<li><a id="it-var-geom-reduced"></a> The variety \(X\) is geometrically reduced if and only if the extension \(k(X)/k\) is separable,
 i.e.&nbsp;separably generated.</li>
 <li><a id="it-var-geom-perfect"></a> If \(k\) is perfect, then \(X\) is geometrically reduced.</li>
 </ol>
@@ -761,7 +766,7 @@ contains the inseparable extension \(k(a^{1/p})\) of \(k\).
 </div>
 
 <div id="outline-container-sec-var-maps" class="outline-2">
-<h2 id="sec-var-maps"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s2.3">2.3</span> Morphisms and rational maps</h2>
+<h2 id="sec-var-maps"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s2.3">2.3</span> Morphisms and rational maps</h2>
 <div class="outline-text-2" id="text-sec-var-maps">
 <div class="ec-thm ec-definition" id="def-var-rational-map">
 <p>
@@ -843,8 +848,9 @@ is inverse to \(\varphi\), so \(C \cong \PP^1_k\) [<a class="ec-cite" href="#bib
 and the rational map \(\varphi \coloneqq (Y : X)\colon C \dashrightarrow \PP^1_k\) are
 inverse to each other where defined, so \(C\) is birational to \(\PP^1_k\).  But
 \(\varphi\) is not regular at \((0 : 0 : 1)\), and \(\psi\) sends both \((1 : 1)\) and
-\((1 : -1)\) to \((0 : 0 : 1)\), so \(C \not\cong \PP^1_k\).  The rational point \((0 : 0 : 1)\) is
-singular (Example <a href="#eg-var-singular-cubic">2.4.5</a>) [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example I.3.7].
+\((1 : -1)\) to \((0 : 0 : 1)\).  The rational point \((0 : 0 : 1)\) is singular
+(Example <a href="#eg-var-singular-cubic">2.4.5</a>) and \(\PP^1_k\) is smooth, so \(C \not\cong \PP^1_k\)
+[<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example I.3.7].
 </p>
 </div>
 
@@ -861,7 +867,7 @@ is infinite and \(C_2(\Q)\) is empty, so \(C \not\cong C_2\).  But \((X : Y : Z)
 </div>
 
 <div id="outline-container-sec-var-smooth" class="outline-2">
-<h2 id="sec-var-smooth"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s2.4">2.4</span> Dimension, regularity and smoothness</h2>
+<h2 id="sec-var-smooth"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s2.4">2.4</span> Dimension, regularity and smoothness</h2>
 <div class="outline-text-2" id="text-sec-var-smooth">
 <p>
 The dimension of a \(k\)-variety is its dimension as a topological space.  If \(X\) is
@@ -874,15 +880,15 @@ extension \(L \supseteq k\) [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, 
 <span class="ec-thm-head"><span class="ec-thm-name">Definition 2.4.1</span>.</span> Let \(X\) be a \(k\)-variety.
 </p>
 <ol class="org-ol">
-<li>\(X\) is <dfn class="ec-cdef" id="gls-regular-variety" data-gls="regular-variety">regular</dfn> at a point \(P\) if the local ring \(\calO_{X,P}\)
+<li>The variety \(X\) is <dfn class="ec-cdef" id="gls-regular-variety" data-gls="regular-variety">regular</dfn> at a point \(P\) if the local ring \(\calO_{X,P}\)
 is regular, i.e.&nbsp;\(\dim_{k(P)} \mathfrak{m}_P/\mathfrak{m}_P^2 = \dim \calO_{X,P}\).
 It is regular if it is regular at every point.</li>
-<li>Suppose \(X = V(f_1, \dots, f_m) \subseteq \AA^n_k\) has pure dimension \(d\).
+<li>Suppose that \(X = V(f_1, \dots, f_m) \subseteq \AA^n_k\) has pure dimension \(d\).
 Then \(X\) is <dfn class="ec-cdef" id="gls-smooth-variety" data-gls="smooth-variety">smooth</dfn> at \(P \in X(\kbar)\) if the Jacobian matrix
 \((\partial f_i/\partial x_j(P))\) has rank \(n - d\).  A projective variety is smooth
-at \(P\) if some (equivalently, every) affine patch containing \(P\) is.  \(X\) is
-smooth if it is smooth at every \(P \in X(\kbar)\) [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Definition 1.7.1].</li>
-<li>\(X\) is <dfn class="ec-cdef" id="gls-nice-variety" data-gls="nice-variety">nice</dfn> if it is smooth, projective and geometrically
+at \(P\) if some (equivalently, every) affine patch containing \(P\) is.  The variety
+\(X\) is smooth if it is smooth at every \(P \in X(\kbar)\) [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Definition 1.7.1].</li>
+<li>The variety \(X\) is <dfn class="ec-cdef" id="gls-nice-variety" data-gls="nice-variety">nice</dfn> if it is smooth, projective and geometrically
 integral [<a class="ec-cite" href="#bib-Poonen06">Poo06</a>, Definition 1.7.8].</li>
 </ol>
 </div>
@@ -898,12 +904,12 @@ Regularity is not.
 <span class="ec-thm-head"><span class="ec-thm-name">Proposition 2.4.2</span>.</span> Let \(X\) be a \(k\)-variety.
 </p>
 <ol class="org-ol">
-<li><a id="it-var-smooth-kbar"></a> \(X\) is smooth if and only if \(X_{\kbar}\) is regular.  In particular, a smooth
+<li><a id="it-var-smooth-kbar"></a> The variety \(X\) is smooth if and only if \(X_{\kbar}\) is regular.  In particular, a smooth
 variety is regular.</li>
 <li><a id="it-var-smooth-perfect"></a> If \(k\) is perfect, then \(X\) is smooth if and only if it is regular.</li>
-<li><a id="it-var-smooth-tangent"></a> Let \(X\) be integral, and \(P \in X(\kbar)\).  Then \(X\) is smooth at \(P\) if and only
-if \(\dim_{\kbar} \mathfrak{m}_P/\mathfrak{m}_P^2 = \dim X\), where \(\mathfrak{m}_P\) is
-the maximal ideal of \(\calO_{X_{\kbar}, P}\).</li>
+<li><a id="it-var-smooth-tangent"></a> Let \(X\) be integral, let \(P \in X(\kbar)\), and let \(\mathfrak{m}_P\) be the
+maximal ideal of \(\calO_{X_{\kbar}, P}\).  Then \(X\) is smooth at \(P\) if and only
+if \(\dim_{\kbar} \mathfrak{m}_P/\mathfrak{m}_P^2 = \dim X\).</li>
 </ol>
 </div>
 
@@ -931,8 +937,9 @@ of \(f\) and its partial derivatives [<a class="ec-cite" href="#bib-Poonen06">Po
 <div class="ec-thm ec-example" id="eg-var-smooth-cubic">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 2.4.4</span>.</span> Suppose \(\operatorname{char} k \neq 2\).  On \(y^2 = x^3 + x\), a singular point satisfies
-\(2y = 3x^2 + 1 = 0\) and \(x(x^2 + 1) = 0\), which is impossible.  So this curve is
-smooth [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example I.1.6].
+\(2y = 3x^2 + 1 = 0\) and \(x(x^2 + 1) = 0\).  If \(x = 0\), then \(3x^2 + 1 = 1\), and if
+\(x^2 = -1\), then \(3x^2 + 1 = -2\), which is non-zero since \(\operatorname{char} k \neq 2\).
+So there is no singular point, and this curve is smooth [<a class="ec-cite" href="#bib-Silverman09">Sil09</a>, Example I.1.6].
 </p>
 </div>
 
@@ -967,9 +974,9 @@ So \(\calO_{E,P}\) is a discrete valuation ring.
 </div>
 </div>
 
-<div id="outline-container-orga91f175" class="outline-2 ec-references">
-<h2 id="orga91f175">References</h2>
-<div class="outline-text-2" id="text-orga91f175">
+<div id="outline-container-org87d9d47" class="outline-2 ec-references">
+<h2 id="org87d9d47">References</h2>
+<div class="outline-text-2" id="text-org87d9d47">
 <dl class="ec-bibliography">
 <dt id="bib-Hartshorne77">[Har77]</dt>
 <dd>Robin Hartshorne. <i>Algebraic geometry</i>. Vol. No. 52. Graduate Texts in Mathematics. Springer-Verlag, New York-Heidelberg, 1977.</dd>

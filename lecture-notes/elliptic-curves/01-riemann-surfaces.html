@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- 2026-12-01 Tue 08:59 -->
+<!-- 2026-12-08 Tue 04:57 -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Elliptic curves as Riemann surfaces</title>
@@ -41,7 +41,7 @@
 <li class="ec-toc-chapter"><a href="07-galois-cohomology.html"><span class="ec-toc-num">7</span><span class="ec-toc-text">Galois cohomology<span class="ec-toc-status"><span class="ec-status-progress">0 of 9 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="08-mordell-weil.html"><span class="ec-toc-num">8</span><span class="ec-toc-text">The Mordell&ndash;Weil theorem<span class="ec-toc-status"><span class="ec-status-progress">0 of 5 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="09-integral-points.html"><span class="ec-toc-num">9</span><span class="ec-toc-text">Integral points<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
-<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 1 section finished</span></span></span></a></li>
+<li class="ec-toc-chapter"><a href="10-selmer-sha.html"><span class="ec-toc-num">10</span><span class="ec-toc-text">Twisting, Selmer, and Tate&ndash;Shafarevich<span class="ec-toc-status"><span class="ec-status-progress">0 of 4 sections finished</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="11-complex-multiplication.html"><span class="ec-toc-num">11</span><span class="ec-toc-text">Complex multiplication<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="12-tate-curve.html"><span class="ec-toc-num">12</span><span class="ec-toc-text">The Tate curve<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
 <li class="ec-toc-chapter"><a href="13-l-functions-bsd.html"><span class="ec-toc-num">13</span><span class="ec-toc-text">The \(L\)-function and BSD<span class="ec-toc-status"><span class="ec-status-progress">In preparation</span></span></span></a></li>
@@ -55,7 +55,7 @@
 </div>
 <div id="content" class="content">
 <h1 class="title"><span class="ec-chapter-label">Chapter 1</span>Elliptic curves as Riemann surfaces</h1>
-<div class="sources" id="org5c8e973">
+<div class="sources" id="org2d0093f">
 <p>
 This chapter follows [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>] (parts of chapters I, II and IV) and
 [<a class="ec-cite" href="#bib-Diamond-Shurman_05">DS05</a>] (parts of Chapter I).
@@ -94,13 +94,12 @@ near each of its points. We make this intuition more precise.
 <li>A <dfn class="ec-cdef" id="gls-chart" data-gls="chart">chart</dfn> in \(X\) is a homeomorphism \(\phi\colon U \to V\) between open subsets
 \(U \subseteq X\), \(V \subseteq \C\).</li>
 <li><p>
-For any two charts \(\phi_1\) and \(\phi_2\) we obtain two <dfn class="ec-cdef" id="gls-transition-map" data-gls="transition-map">transition maps</dfn>
+For any two charts \(\phi_1\colon U_1 \to V_1\) and \(\phi_2\colon U_2 \to V_2\) we obtain two <dfn class="ec-cdef" id="gls-transition-map" data-gls="transition-map">transition maps</dfn>
 </p>
-\begin{equation*}
-\phi_2 \circ \phi_1^{-1}\colon \phi_1(U_1 \cap U_2) \to \phi_2(U_1 \cap U_2),
-\qquad
+\begin{gather*}
+\phi_2 \circ \phi_1^{-1}\colon \phi_1(U_1 \cap U_2) \to \phi_2(U_1 \cap U_2), \\
 \phi_1 \circ \phi_2^{-1}\colon \phi_2(U_1 \cap U_2) \to \phi_1(U_1 \cap U_2).
-\end{equation*}</li>
+\end{gather*}</li>
 <li>Two charts \(\phi_1\) and \(\phi_2\) are <dfn class="ec-cdef" id="gls-compatible-charts" data-gls="compatible-charts">compatible</dfn> if either
 \(U_1 \cap U_2 = \emptyset\), or the transition maps are holomorphic.</li>
 <li>A <dfn class="ec-cdef" id="gls-complex-structure" data-gls="complex-structure">complex structure</dfn> on \(X\) is a family \(\{\phi_i\}_i\) of compatible charts
@@ -110,7 +109,7 @@ such that \(X = \bigcup_i U_i\).</li>
 
 
 <figure class="ec-figure" id="fig-rs-transition-maps">
-<img class="ec-tikz" src="figures/549d4bd88b71c0e9e8c73556db4f9bc22f7d304c.svg" style="--ec-w: 46.65em" alt=""/>
+<img class="ec-tikz" src="figures/476cc3d44981584e81db3bd94d486bc6e8467d84.svg" style="--ec-w: 46.65em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.1.1</span>. Two charts on overlapping open sets, and the transition maps between their images.</figcaption>
 </figure>
 
@@ -208,7 +207,7 @@ Figure <a href="#fig-rs-holomorphic-map">1.1.2</a> shows the maps in Definition 
 </p>
 
 <figure class="ec-figure" id="fig-rs-holomorphic-map">
-<img class="ec-tikz" src="figures/50be97ef13f3ace31f46444c52070cfb7d4f74a0.svg" style="--ec-w: 44.64em" alt=""/>
+<img class="ec-tikz" src="figures/587e1ed371f24afc4ad5dde86b4da67c30cd5e08.svg" style="--ec-w: 44.64em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.1.2</span>. A holomorphic map read in charts: \(\psi_2 \circ f \circ \phi_1^{-1}\) on \(\phi_1(U_1 \cap f^{-1}(U_2))\).</figcaption>
 </figure>
 
@@ -227,7 +226,7 @@ bijective holomorphic map with holomorphic inverse.
 
 <div class="ec-thm ec-example" id="eg-rs-half-plane-disk">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 1.1.8</span>.</span> Let \(\bbH \coloneqq \{z \in \C : \Im(z) > 0\}\) denote the <dfn class="ec-cdef" id="gls-upper-half-plane" data-gls="upper-half-plane">upper half plane</dfn>, and
+<span class="ec-thm-head"><span class="ec-thm-name">Example 1.1.8</span>.</span> Let \(\bbH \coloneqq \{z \in \C : \Im z > 0\}\) denote the <dfn class="ec-cdef" id="gls-upper-half-plane" data-gls="upper-half-plane">upper half plane</dfn>, and
 \(\mathbb{D} \coloneqq \{z \in \C : \lvert z \rvert < 1\}\) the <dfn class="ec-cdef" id="gls-open-unit-disk" data-gls="open-unit-disk">open unit disk</dfn>.  The
 map
 </p>
@@ -252,7 +251,7 @@ stereographic projections
 \end{equation*}
 <p>
 are homeomorphisms.  Since \(x_1^2 + x_2^2 = 1 - x_3^2\), we have
-\(\sigma_{\mathbf{n}}(x)\sigma_{\mathbf{s}}(x) = 1\) for \(x \neq \mathbf{n}, \mathbf{s}\).  So
+\(\sigma_{\mathbf{n}}(x)\sigma_{\mathbf{s}}(x) = 1\) for all \(x \in S^2 - \{\mathbf{n}, \mathbf{s}\}\).  So
 \(\sigma_{\mathbf{n}}(S^2 - \{\mathbf{n}, \mathbf{s}\}) = \C^\times\), and on it
 </p>
 \begin{equation*}
@@ -296,7 +295,7 @@ can be continuously deformed to a point within \(X\).
 </div>
 
 <p>
-So far, we have only seen examples of simply connected Riemann surfaces. One
+So far, we have seen only examples of simply connected Riemann surfaces. One
 cheap way of ruining the simply connected property is by puncturing. Indeed,
 \(\C^\times\) is a Riemann surface by Example <a href="#eg-rs-open-subset">1.1.3</a>, and
 \(\pi_{1}(\C^{\times},1) \cong \Z\). We now turn to more interesting examples
@@ -329,16 +328,15 @@ It follows that \(\Lambda\) is a discrete subset of \(\C\).
 
 <div class="ec-thm ec-example" id="eg-rs-lattice-gaussian">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 1.2.2</span>.</span> \(\Lambda_i \coloneqq \Z \oplus i\Z\) is a lattice, the underlying group of the ring
+<span class="ec-thm-head"><span class="ec-thm-name">Example 1.2.2</span>.</span> The group \(\Lambda_i \coloneqq \Z \oplus i\Z\) is a lattice, the underlying group of the ring
 \(\Z[i]\) of <dfn class="ec-cdef" id="gls-gaussian-integers" data-gls="gaussian-integers">Gaussian integers</dfn>.
 </p>
 </div>
 
 <div class="ec-thm ec-example" id="eg-rs-lattice-eisenstein">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 1.2.3</span>.</span> \(\Lambda_\omega \coloneqq \Z \oplus \omega\Z\) for
-\(\omega = -\frac{1}{2} + \frac{\sqrt{-3}}{2}\) a primitive cube root of \(1\) is a
-lattice, the underlying group of the ring \(\Z[\omega]\) of <dfn class="ec-cdef" id="gls-eisenstein-integers" data-gls="eisenstein-integers">Eisenstein integers</dfn>.
+<span class="ec-thm-head"><span class="ec-thm-name">Example 1.2.3</span>.</span> Let \(\omega \coloneqq -\frac{1}{2} + \frac{\sqrt{-3}}{2}\), a primitive cube root of \(1\).
+The group \(\Lambda_\omega \coloneqq \Z \oplus \omega\Z\) is a lattice, the underlying group of the ring \(\Z[\omega]\) of <dfn class="ec-cdef" id="gls-eisenstein-integers" data-gls="eisenstein-integers">Eisenstein integers</dfn>.
 </p>
 </div>
 
@@ -347,13 +345,14 @@ Figure <a href="#fig-rs-lattices">1.2.1</a> shows both lattices.
 </p>
 
 <figure class="ec-figure" id="fig-rs-lattices">
-<img class="ec-tikz" src="figures/215b5ada97e90baa507bcd199ca8265a1ee8feab.svg" style="--ec-w: 20.64em" alt=""/>
-<img class="ec-tikz" src="figures/0a8da36956019467f68ad0c188991fb9628dba3e.svg" style="--ec-w: 20.64em" alt=""/>
+<img class="ec-tikz" src="figures/29e7316517117d49156186d0ba72b8b5e279f420.svg" style="--ec-w: 20.64em" alt=""/>
+<img class="ec-tikz" src="figures/18dfb340f22690fcea627a7cc0e910cae190544d.svg" style="--ec-w: 20.64em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.2.1</span>. The lattices \(\Lambda_i\) (left) and \(\Lambda_\omega\) (right), with the \(\Z\)-bases \(\{1, i\}\) and \(\{1, \omega\}\) in blue and their fundamental parallelograms shaded.</figcaption>
 </figure>
 
 <p>
-Any lattice \(\Lambda \subseteq \C\) gives rise to a Riemann surface, namely the quotient
+Any lattice \(\Lambda \subseteq \C\) gives rise to a Riemann surface
+(Lemma <a href="#lem-rs-torus-compact">1.2.4</a>), namely the quotient
 group
 </p>
 \begin{equation*}
@@ -364,13 +363,13 @@ with the quotient topology.  We call \(\C/\Lambda\) a <dfn class="ec-cdef" id="g
 </p>
 
 <figure class="ec-figure" id="fig-rs-torus">
-<img class="ec-tikz" src="figures/5979d0b7cc40e57ead900aa7723275148caaced6.svg" style="--ec-w: 45.05em" alt=""/>
+<img class="ec-tikz" src="figures/e211c0f74e6724a448c87e09765133c110632542.svg" style="--ec-w: 45.05em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.2.2</span>. Gluing opposite sides of a fundamental parallelogram gives the torus \(\C/\Lambda\): the two pairs of sides become the two circles marked with the same ticks, and disks in the parallelogram map to disks on the torus.</figcaption>
 </figure>
 
 <div class="ec-thm ec-lemma" id="lem-rs-torus-compact">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Lemma 1.2.4</span>.</span> \(\C/\Lambda\) is a compact Riemann surface.
+<span class="ec-thm-head"><span class="ec-thm-name">Lemma 1.2.4</span>.</span> The complex torus \(\C/\Lambda\) is a compact Riemann surface.
 </p>
 </div>
 
@@ -384,9 +383,9 @@ Consider the quotient map
 \end{equation*}
 <p>
 It is continuous by the definition of the quotient topology, and open: for
-\(U \subseteq \C\) open, \(\pi^{-1}(\pi(U)) = \bigcup_{\lambda \in \Lambda} (U + \lambda)\)
-is open.  Since \(\pi\) is continuous and surjective, \(\C/\Lambda\) is connected, as
-\(\C\) is.  It is Hausdorff because \(\Lambda\) is discrete: if \(z - w \notin \Lambda\), choose
+every open \(U \subseteq \C\), \(\pi^{-1}(\pi(U)) = \bigcup_{\lambda \in \Lambda} (U + \lambda)\)
+is open.  Since \(\pi\) is continuous and surjective, \(\C/\Lambda\) is connected, since
+\(\C\) is.  It is Hausdorff because \(\Lambda\) is discrete: given \(z, w \in \C\) with \(z - w \notin \Lambda\), choose
 \(\varepsilon > 0\) with \(\lvert z - w - \lambda \rvert > 2\varepsilon\) for every
 \(\lambda \in \Lambda\).  Then the images under \(\pi\) of the \(\varepsilon\)-disks around
 \(z\) and \(w\) are disjoint open neighborhoods of \(\pi(z)\) and \(\pi(w)\).  Let
@@ -401,14 +400,14 @@ Its closure \(\overline{\calF_\Lambda}\) is compact, and
 </p>
 
 <p>
-For the complex structure, note that no two distinct points of the open parallelogram
+For the complex structure, no two distinct points of the open parallelogram
 \(\calF_\Lambda^\circ\) differ by an element of \(\Lambda\), so \(\pi\) restricts to a
 homeomorphism from \(\calF_\Lambda^\circ\) onto its image, and likewise on every translate
 \(z + \calF_\Lambda^\circ\).  Hence every chart \(\phi\colon U \to V\) with
 \(U \subseteq z + \calF_\Lambda^\circ\) descends to a chart
 \(\tilde\phi\colon \pi(U) \to V\) with \(\tilde\phi \circ \pi = \phi\) on \(U\).
 </p>
-<div class="ec-diagram"><img class="ec-tikz" src="figures/54327671f72f84a2261e79f4c72068644d016913.svg" style="--ec-w: 7.94em" alt=""/></div>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/b5a0c489af340d3b6fabd5dbd0b8f55b154d0af7.svg" style="--ec-w: 7.94em" alt=""/></div>
 <p>
 The translates \(\pi(z + \calF_\Lambda^\circ)\) cover \(\C/\Lambda\): translating is
 needed to reach the image of the boundary of the parallelogram.  Two such charts are
@@ -422,7 +421,7 @@ locally constant.  So the transition maps are locally
 </div>
 
 <div id="outline-container-sec-rs-isogenies" class="outline-2">
-<h2 id="sec-rs-isogenies"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s1.3">1.3</span> Isogenies</h2>
+<h2 id="sec-rs-isogenies"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.3">1.3</span> Isogenies</h2>
 <div class="outline-text-2" id="text-sec-rs-isogenies">
 <p>
 A complex torus is both a Riemann surface and an abelian group.  Holomorphic maps
@@ -432,7 +431,7 @@ linear.
 
 <div class="ec-thm ec-proposition" id="prop-rs-torus-maps">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Proposition 1.3.1</span>.</span> Suppose \(\varphi\colon \C/\Lambda_1 \to \C/\Lambda_2\) is holomorphic.  Then there exist
+<span class="ec-thm-head"><span class="ec-thm-name">Proposition 1.3.1</span>.</span> Suppose that \(\varphi\colon \C/\Lambda_1 \to \C/\Lambda_2\) is holomorphic.  Then there exist
 \(\alpha, \beta \in \C\) with \(\alpha\Lambda_1 \subseteq \Lambda_2\) such that
 </p>
 \begin{equation*}
@@ -450,8 +449,8 @@ for every \(z \in \C\).  The map \(\varphi\) is an isomorphism if and only if
 Let \(\pi_j\colon \C \to \C/\Lambda_j\) be the quotient maps.  Since \(\C\) is simply
 connected and \(\pi_2\) is a covering map, \(\varphi \circ \pi_1\) lifts to a continuous
 map \(\tilde\varphi\colon \C \to \C\) with \(\pi_2 \circ \tilde\varphi = \varphi \circ
-\pi_1\).  As \(\pi_2\) is a local isomorphism, \(\tilde\varphi\) is holomorphic.  For any
-\(\lambda \in \Lambda_1\) we have \(\tilde\varphi(z + \lambda) + \Lambda_2 =
+\pi_1\).  Since \(\pi_2\) is a local isomorphism, \(\tilde\varphi\) is holomorphic.  For all
+\(\lambda \in \Lambda_1\) and \(z \in \C\) we have \(\tilde\varphi(z + \lambda) + \Lambda_2 =
 \tilde\varphi(z) + \Lambda_2\).  In other words, the function
 </p>
 \begin{equation*}
@@ -464,7 +463,7 @@ takes values in \(\Lambda_2\), which is discrete.  Since \(f_\lambda\) is contin
 \(\tilde\varphi'\) is \(\Lambda_1\)-periodic.  It is therefore determined by its values on
 the compact set \(\overline{\calF_{\Lambda_1}}\) from the proof of
 Lemma <a href="#lem-rs-torus-compact">1.2.4</a>, hence bounded.  By Liouville's theorem,
-\(\tilde\varphi' = \alpha\) is constant, so \(\tilde\varphi(z) = \alpha z + \beta\).  Moreover
+\(\tilde\varphi'\) is a constant \(\alpha\), so \(\tilde\varphi(z) = \alpha z + \beta\).  Moreover
 \(\alpha\lambda = f_\lambda(z) \in \Lambda_2\) for every \(\lambda \in \Lambda_1\), that is,
 \(\alpha\Lambda_1 \subseteq \Lambda_2\).
 </p>
@@ -505,7 +504,7 @@ In Proposition <a href="#prop-rs-torus-maps">1.3.1</a>, \(\varphi\) is a homomor
 
 <div class="ec-thm ec-example" id="eg-rs-mult-by-m">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 1.3.4</span>.</span> Let \(\Lambda\) be any lattice, and let \(m \geq 1\).  Then \(m \Lambda \subseteq
+<span class="ec-thm-head"><span class="ec-thm-name">Example 1.3.4</span>.</span> Let \(\Lambda\) be any lattice, and let \(m\) be a positive integer.  Then \(m \Lambda \subseteq
 \Lambda\), and the <dfn class="ec-cdef" id="gls-multiplication-by-m-map" data-gls="multiplication-by-m-map">multiplication by \(m\) map</dfn>
 </p>
 \begin{equation*}
@@ -519,6 +518,9 @@ is an isogeny.  Its kernel is the <dfn class="ec-cdef" id="gls-m-torsion-subgrou
 \cong (\Z/m\Z)^2.
 \end{equation*}
 <p>
+For a \(\Z\)-basis \(\omega_1, \omega_2\) of \(\Lambda\), the map
+\((\Z/m\Z)^2 \to (\C/\Lambda)[m]\), \((a, b) \mapsto \frac{a\omega_1 + b\omega_2}{m} + \Lambda\),
+is an isomorphism.
 Figure <a href="#fig-rs-4-torsion">1.3.1</a> shows the \(4\)-torsion points in the fundamental parallelogram.
 This is the analogue, one dimension up, of the \(m\)-torsion subgroup of the circle
 </p>
@@ -535,7 +537,7 @@ the group of complex \(m\)-th roots of unity
 </div>
 
 <figure class="ec-figure" id="fig-rs-4-torsion">
-<img class="ec-tikz" src="figures/7aa46bb672525a81b29de37c1958aaaf04a278a8.svg" style="--ec-w: 37.44em" alt=""/>
+<img class="ec-tikz" src="figures/c07c4646ec8a22a0f49efdcc41554c57002902c0.svg" style="--ec-w: 37.44em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.3.1</span>. The \(4\)-torsion points of \(\C/\Lambda\) (gray) in the fundamental parallelogram, whose vertices are lattice points (black).</figcaption>
 </figure>
 
@@ -543,7 +545,7 @@ the group of complex \(m\)-th roots of unity
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Example 1.3.5</span>.</span> Let \(\Lambda = \Z\omega_1 \oplus \Z\omega_2\) be a lattice, and let \(N \geq 1\).  The
 lattice \(\Lambda' \coloneqq \Z\tfrac{\omega_1}{N} \oplus \Z\omega_2\) contains \(\Lambda\),
-and \(\Lambda'/\Lambda \cong \Z/N\Z\) is generated by \(\tfrac{\omega_1}{N} + \Lambda\).
+and \(\Lambda'/\Lambda\) is cyclic of order \(N\), generated by \(\tfrac{\omega_1}{N} + \Lambda\).
 By Corollary <a href="#cor-rs-torus-homs">1.3.2</a> with \(\alpha = 1\), the map
 </p>
 \begin{equation*}
@@ -552,10 +554,9 @@ By Corollary <a href="#cor-rs-torus-homs">1.3.2</a> with \(\alpha = 1\), the map
 <p>
 is an isogeny.  Its kernel \(\Lambda'/\Lambda\) is a cyclic subgroup of order \(N\) of
 \((\C/\Lambda)[N]\), so \(\varphi\) is a <dfn class="ec-cdef" id="gls-cyclic-isogeny" data-gls="cyclic-isogeny">cyclic isogeny</dfn>.  Figure
-<a href="#fig-rs-cyclic-isogeny">1.3.2</a> shows the case \(N = 4\).  Conversely, every cyclic subgroup
+<a href="#fig-rs-cyclic-isogeny">1.3.2</a> shows the case \(N = 4\).  Conversely, let \(\pi\colon \C \to \C/\Lambda\) be the quotient map.  Every cyclic subgroup
 \(C \subseteq \C/\Lambda\) of order \(N\) is the kernel of such an isogeny: take
-\(\Lambda' \coloneqq \pi^{-1}(C)\), where \(\pi\colon \C \to \C/\Lambda\) is the quotient
-map.
+\(\Lambda' \coloneqq \pi^{-1}(C)\).
 </p>
 
 <p>
@@ -568,14 +569,14 @@ multiplication by \(N\) (Example <a href="#eg-rs-mult-by-m">1.3.4</a>).
 </div>
 
 <figure class="ec-figure" id="fig-rs-cyclic-isogeny">
-<img class="ec-tikz" src="figures/8593b3e97f10dbb2d4f4a7255004d14ae378db97.svg" style="--ec-w: 37.44em" alt=""/>
+<img class="ec-tikz" src="figures/dfe88e8c8d1efc85d28a5705ebd6264ba3c2f0e3.svg" style="--ec-w: 37.44em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.3.2</span>. The kernel of the cyclic isogeny \(\C/\Lambda \to \C/\Lambda'\) for \(N = 4\) (gray) in the fundamental parallelogram of \(\Lambda\), whose vertices are lattice points (black).  A fundamental parallelogram of \(\Lambda'\) is shaded, and its translates by the kernel are dotted.</figcaption>
 </figure>
 
 <p>
 In Example <a href="#eg-rs-cyclic-isogeny">1.3.5</a> the isogeny \(\varphi\) has a partner \(\hat\varphi\) going
 the other way, and both composites are multiplication by the order of the kernel.  Every
-isogeny has such a partner.  For a lattice \(\Lambda\),
+isogeny has such a partner (Theorem <a href="#thm-rs-dual-isogeny">1.3.8</a>).  For a lattice \(\Lambda\),
 write \(\operatorname{area}(\Lambda)\) for the area of the fundamental parallelogram
 \(\calF_\Lambda\) from the proof of Lemma <a href="#lem-rs-torus-compact">1.2.4</a>.  It does not depend on the
 basis, since a change of basis has determinant \(\pm 1\).
@@ -584,7 +585,7 @@ basis, since a change of basis has determinant \(\pm 1\).
 <div class="ec-thm ec-lemma" id="lem-rs-isogeny-kernel">
 <p>
 <span class="ec-thm-head"><span class="ec-thm-name">Lemma 1.3.6</span>.</span> Let \(\varphi\colon \C/\Lambda_1 \to \C/\Lambda_2\), \(z + \Lambda_1 \mapsto \alpha z +
-\Lambda_2\), be an isogeny.  Then \(\ker\varphi = \alpha^{-1}\Lambda_2/\Lambda_1\) is finite,
+\Lambda_2\), be an isogeny.  Then \(\ker\varphi\) equals \(\alpha^{-1}\Lambda_2/\Lambda_1\), which is finite,
 and
 </p>
 \begin{equation*}
@@ -597,9 +598,9 @@ and
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
 We have \(z + \Lambda_1 \in \ker\varphi\) if and only if \(\alpha z \in \Lambda_2\), that is,
-\(z \in \alpha^{-1}\Lambda_2\).  Since \(\varphi \neq 0\), \(\alpha \neq 0\), and
+\(z \in \alpha^{-1}\Lambda_2\).  Since \(\varphi \neq 0\), we have \(\alpha \neq 0\), so
 multiplication by \(\alpha\) is a group isomorphism \(\alpha^{-1}\Lambda_2/\Lambda_1 \to
-\Lambda_2/\alpha\Lambda_1\).  Now \(\alpha\Lambda_1 \subseteq \Lambda_2\) are both lattices.
+\Lambda_2/\alpha\Lambda_1\).  Now \(\alpha\Lambda_1\) and \(\Lambda_2\) are lattices, with \(\alpha\Lambda_1 \subseteq \Lambda_2\).
 For lattices \(\Lambda' \subseteq \Lambda\), write a basis of \(\Lambda'\) in terms of a basis
 of \(\Lambda\) by a matrix \(M \in \mathrm{M}_2(\Z)\) with \(\det M \neq 0\).  By the Smith
 normal form, \([\Lambda : \Lambda'] = \lvert\det M\rvert\), and the \(\R\)-linear map of
@@ -638,13 +639,13 @@ map from \(\C\) to the discrete set \(\Lambda_2\) is constant.
 <li><a id="it-rs-dual-unique"></a> There is a unique isogeny \(\hat\varphi\colon \C/\Lambda_2 \to \C/\Lambda_1\), the
 <dfn class="ec-cdef" id="gls-dual-isogeny-of-complex-tori" data-gls="dual-isogeny-of-complex-tori">dual isogeny</dfn>, with \(\hat\varphi \circ \varphi =
    [d]\).  It is \(\hat\varphi(z + \Lambda_2) = \frac{d}{\alpha} z + \Lambda_1\).</li>
-<li><a id="it-rs-dual-other-side"></a> \(\varphi \circ \hat\varphi = [d]\) on \(\C/\Lambda_2\).</li>
-<li><a id="it-rs-dual-composition"></a> \(\widehat{\lambda \circ \varphi} = \hat\varphi \circ \hat\lambda\) for an isogeny
-\(\lambda\colon \C/\Lambda_2 \to \C/\Lambda_3\).</li>
-<li><a id="it-rs-dual-sum"></a> \(\widehat{\varphi + \psi} = \hat\varphi + \hat\psi\) for an isogeny
-\(\psi\colon \C/\Lambda_1 \to \C/\Lambda_2\) with \(\varphi + \psi \neq 0\).</li>
-<li><a id="it-rs-dual-mult"></a> \(\widehat{[m]} = [m]\) for all \(m \geq 1\).</li>
-<li><a id="it-rs-dual-degree"></a> \(\deg\hat\varphi = \deg\varphi\) and \(\hat{\hat\varphi} = \varphi\).</li>
+<li><a id="it-rs-dual-other-side"></a> The composite \(\varphi \circ \hat\varphi\) is \([d]\) on \(\C/\Lambda_2\).</li>
+<li><a id="it-rs-dual-composition"></a> For every isogeny \(\lambda\colon \C/\Lambda_2 \to \C/\Lambda_3\), we have
+\(\widehat{\lambda \circ \varphi} = \hat\varphi \circ \hat\lambda\).</li>
+<li><a id="it-rs-dual-sum"></a> For every isogeny \(\psi\colon \C/\Lambda_1 \to \C/\Lambda_2\) with
+\(\varphi + \psi \neq 0\), we have \(\widehat{\varphi + \psi} = \hat\varphi + \hat\psi\).</li>
+<li><a id="it-rs-dual-mult"></a> For all \(m \geq 1\), we have \(\widehat{[m]} = [m]\).</li>
+<li><a id="it-rs-dual-degree"></a> The dual satisfies \(\deg\hat\varphi = \deg\varphi\) and \(\hat{\hat\varphi} = \varphi\).</li>
 </ol>
 </div>
 
@@ -677,7 +678,7 @@ scalar of \(\hat\varphi \circ \hat\lambda\).  For part <a href="#it-rs-dual-sum"
 on \(\Lambda_1\) and \(\Lambda_2\), its dual has scalar \(c\,\overline{(\alpha + \beta)} =
 c\,\bar\alpha + c\,\bar\beta\).  For part <a href="#it-rs-dual-mult">5</a>, \([m]\) has scalar \(m\) and degree \(m^2\), so
 its dual has scalar \(m^2/m = m\).  For part <a href="#it-rs-dual-degree">6</a>, Lemma <a href="#lem-rs-isogeny-kernel">1.3.6</a> gives
-\(\deg\hat\varphi = \lvert d/\alpha\rvert^2 / c = d^2/d = d\), and so the dual of
+\(\deg\hat\varphi = \lvert d/\alpha\rvert^2 / c = d^2/d = d\), so the dual of
 \(\hat\varphi\) has scalar \(d/(d/\alpha) = \alpha\).
 </p>
 </details>
@@ -727,7 +728,7 @@ degree \(2\) and dual \(z \mapsto (1 - i)z\).
 </div>
 
 <div id="outline-container-sec-rs-meromorphic" class="outline-2">
-<h2 id="sec-rs-meromorphic"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s1.4">1.4</span> Meromorphic functions</h2>
+<h2 id="sec-rs-meromorphic"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.4">1.4</span> Meromorphic functions</h2>
 <div class="outline-text-2" id="text-sec-rs-meromorphic">
 <div class="ec-thm ec-definition" id="def-rs-meromorphic">
 <p>
@@ -759,17 +760,18 @@ this form.
 
 <div class="ec-thm ec-example" id="eg-rs-meromorphic-torus">
 <p>
-<span class="ec-thm-head"><span class="ec-thm-name">Example 1.4.3</span>.</span> Let \(\Lambda \subseteq \C\) be a lattice.  Then there is a bijective correspondence
-between
+<span class="ec-thm-head"><span class="ec-thm-name">Example 1.4.3</span>.</span> Let \(\Lambda \subseteq \C\) be a lattice, and \(\pi\colon \C \to \C/\Lambda\) the quotient
+map.  Then there is a bijective correspondence between
 </p>
 <ul class="org-ul">
 <li>meromorphic functions on \(\C/\Lambda\), and</li>
 <li>\(\Lambda\)-periodic meromorphic functions on \(\C\),</li>
 </ul>
 <p>
-given by \(f \mapsto \tilde f \coloneqq f \circ \pi\).
+given by \(f \mapsto \tilde f \coloneqq f \circ \pi\), since \(\pi\) is surjective and a
+local isomorphism.
 </p>
-<div class="ec-diagram"><img class="ec-tikz" src="figures/ad140a29b938b49ea56030dc7caae82b53403adc.svg" style="--ec-w: 9.58em" alt=""/></div>
+<div class="ec-diagram"><img class="ec-tikz" src="figures/e33ab04705c108cdc2d1b2dd8055d173d4cf1304.svg" style="--ec-w: 9.58em" alt=""/></div>
 </div>
 
 <p>
@@ -802,7 +804,7 @@ If \(f \neq 0\), then since \(X\) is connected the zeros of \(f\) form a discret
 </div>
 
 <div id="outline-container-sec-rs-invariant-differentials" class="outline-2">
-<h2 id="sec-rs-invariant-differentials"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s1.5">1.5</span> Invariant differentials</h2>
+<h2 id="sec-rs-invariant-differentials"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.5">1.5</span> Invariant differentials</h2>
 <div class="outline-text-2" id="text-sec-rs-invariant-differentials">
 <p>
 On an open subset of \(\C\) we can write down differentials \(f(z)\,dz\).  A Riemann
@@ -819,7 +821,7 @@ assigns to every chart \(\phi\colon U \to V\) of \(X\) a meromorphic function \(
 </p>
 \begin{equation*}
 f_{\phi_1}(z) = f_{\phi_2}\bigl(T(z)\bigr)\,T'(z)
-\qquad \text{for } z \in \phi_1(U_1 \cap U_2).
+\qquad \text{for all } z \in \phi_1(U_1 \cap U_2).
 \end{equation*}
 <p>
 If every \(f_\phi\) is holomorphic, then \(\omega\) is a <dfn class="ec-cdef" id="gls-holomorphic-differential" data-gls="holomorphic-differential">holomorphic differential</dfn>.
@@ -831,8 +833,8 @@ By the chain rule, it is enough to give functions \(f_\phi\) satisfying the
 transformation rule for the charts of a single complex structure on \(X\).  They extend
 uniquely to all charts.  Since \(T'\) does not vanish, whether \(f_\phi\) has a zero or a
 pole at \(\phi(p)\) depends only on \(p\), so a non-zero meromorphic differential has a
-discrete set of zeros and poles.  If \(\eta \neq 0\) is a meromorphic differential, then
-the quotients \(f_\phi/h_\phi\), where \(\eta = h_\phi(z)\,dz\), glue to a meromorphic
+discrete set of zeros and poles.  If \(\eta \neq 0\) is a meromorphic differential, write
+\(\eta = h_\phi(z)\,dz\).  Then the quotients \(f_\phi/h_\phi\) glue to a meromorphic
 function, because the factors \(T'\) cancel.  So every meromorphic differential is
 \(g\eta\) for a unique \(g \in \C(X)\).
 </p>
@@ -851,7 +853,7 @@ F^*\omega \coloneqq f_\psi\bigl(F_{\psi\phi}(z)\bigr)\,F_{\psi\phi}'(z)\,dz.
 Such charts \(\phi\) cover \(X\), and the chain rule shows that \(F^*\omega\) is a
 meromorphic differential on \(X\).  If \(\omega\) is holomorphic, the same formula makes
 sense for constant \(F\), and gives \(F^*\omega = 0\).  Pullback satisfies
-\((G \circ F)^* = F^* \circ G^*\) and \(F^*(g\omega) = (g \circ F)\,F^*\omega\) for
+\((G \circ F)^* = F^* \circ G^*\) and \(F^*(g\omega) = (g \circ F)\,F^*\omega\) for every
 \(g \in \C(Y)\).  For instance, if \(F\) is a map between open subsets of \(\C\), then
 \(F^*(dw) = F'(z)\,dz\), which is the familiar substitution \(w = F(z)\).
 </p>
@@ -890,8 +892,8 @@ Let \(\omega\) be invariant, and write \(\omega = g\eta\) with \(g \in \C(G)\). 
 g\eta = \omega = \tau_a^*\omega = (g \circ \tau_a)\,\tau_a^*\eta = (g \circ \tau_a)\,\eta,
 \end{equation*}
 <p>
-so \(g \circ \tau_a = g\) for every \(a \in G\).  Hence \(g\) is constant, and its value
-\(c \neq \infty\), since \(g\) is not identically \(\infty\).
+so \(g \circ \tau_a = g\) for every \(a \in G\).  Since the translations act transitively,
+\(g\) is constant, and its value \(c\) is not \(\infty\), since \(g\) is not identically \(\infty\).
 </p>
 </details>
 
@@ -904,7 +906,7 @@ differential
 \omega \coloneqq \frac{dz}{z}.
 \end{equation*}
 <p>
-For \(a \in \C^\times\), the translation \(\tau_a(z) = az\) gives
+For every \(a \in \C^\times\), the translation \(\tau_a(z) = az\) gives
 </p>
 \begin{equation*}
 \tau_a^*\omega = \frac{a\,dz}{az} = \frac{dz}{z} = \omega,
@@ -919,7 +921,7 @@ invariant.  The holomorphic differentials \(f(z)\,dz\), with \(f\) holomorphic o
 
 <ol class="org-ol">
 <li><p>
-<a id="it-rs-cstar-endomorphisms"></a> <b>Endomorphisms.</b>  For \(m \in \Z\), the map \([m]\colon z \mapsto z^m\) is a holomorphic
+<a id="it-rs-cstar-endomorphisms"></a> <b>Endomorphisms.</b>  For every \(m \in \Z\), the map \([m]\colon z \mapsto z^m\) is a holomorphic
 group homomorphism \(\C^\times \to \C^\times\), with kernel \(\mu_m(\C)\) when
 \(m \neq 0\) (Example <a href="#eg-rs-mult-by-m">1.3.4</a>).  It pulls \(\omega\) back to
 </p>
@@ -949,7 +951,7 @@ modulo \(2\pi i\Z\).</li>
 <li><a id="it-rs-cstar-poles"></a> <b>At \(0\) and \(\infty\).</b>  In the chart \(\phi_1\) of Example <a href="#eg-rs-riemann-sphere">1.1.4</a>,
 with coordinate \(u = 1/z\), the transformation rule gives \(\omega = -du/u\).  So
 \(\omega\) is a meromorphic differential on \(\PP^1(\C)\) with simple poles at \(0\) and
-\(\infty\).  Unlike \(dz\) on \(\C/\Lambda\) below, it does not extend to a holomorphic
+\(\infty\).  Unlike \(dz\) on \(\C/\Lambda\) (Example <a href="#eg-rs-invariant-differential-torus">1.5.5</a>), it does not extend to a holomorphic
 differential on this compactification.</li>
 </ol>
 </div>
@@ -976,9 +978,8 @@ dz \quad \text{on } \C/\Lambda, \qquad \text{with } \pi^*dz = dz.
 \end{equation*}
 <p>
 In these charts the translation \(\tau_a\) reads \(u \mapsto u + a\), up to adding an element
-of \(\Lambda\), so \(\tau_a^*dz = dz\).  Hence \(dz\) is invariant, it has no zeros or poles,
-and every invariant differential on \(\C/\Lambda\) is a multiple of \(dz\), by
-Lemma <a href="#lem-rs-invariant-differential-unique">1.5.3</a>.
+of \(\Lambda\), so \(\tau_a^*dz = dz\).  Hence \(dz\) is invariant.  By Lemma <a href="#lem-rs-invariant-differential-unique">1.5.3</a>, it has no
+zeros or poles, and every invariant differential on \(\C/\Lambda\) is a multiple of \(dz\).
 </p>
 
 <ol class="org-ol">
@@ -1021,7 +1022,7 @@ periods of \(dz\) form the lattice \(\Lambda\) itself, the kernel of \(\pi\), an
 </div>
 
 <p>
-For \(c \in \C^\times\), the periods of \(c\,dz\) form
+For every \(c \in \C^\times\), the periods of \(c\,dz\) form
 the lattice \(c\Lambda\), and the isomorphism \(\C/\Lambda \to \C/c\Lambda\),
 \(z + \Lambda \mapsto cz + c\Lambda\), of Proposition <a href="#prop-rs-torus-maps">1.3.1</a> pulls \(dz\) back to
 \(c\,dz\).  So a complex torus determines its lattice only up to scaling, but a complex
@@ -1034,7 +1035,7 @@ invariant differential of an elliptic curve in Chapter <a href="04-ec-algebraic.
 </div>
 
 <div id="outline-container-sec-rs-plane-curves" class="outline-2">
-<h2 id="sec-rs-plane-curves"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-10-13">13 Oct 2026</time></span><span class="section-number" id="s1.6">1.6</span> Projective plane curves as Riemann surfaces</h2>
+<h2 id="sec-rs-plane-curves"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.6">1.6</span> Projective plane curves as Riemann surfaces</h2>
 <div class="outline-text-2" id="text-sec-rs-plane-curves">
 <p>
 We follow [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>, Section I.3].  The <dfn class="ec-cdef" id="gls-projective-plane" data-gls="projective-plane">projective plane</dfn> is
@@ -1045,10 +1046,10 @@ We follow [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>, Section I.3].  Th
 <p>
 with the quotient topology, and we write its points as \((X : Y : Z)\).  It is
 compact, being the image of the unit sphere in \(\C^3\), and it is covered by the open
-sets \(U_X\), \(U_Y\) and \(U_Z\) where \(X\), \(Y\) or \(Z\) does not vanish, each
+sets \(U_X \coloneqq \{X \neq 0\}\), \(U_Y \coloneqq \{Y \neq 0\}\) and \(U_Z \coloneqq \{Z \neq 0\}\), each
 homeomorphic to \(\C^2\) by dividing by that coordinate.  If \(F \in \C[X, Y, Z]\) is
 homogeneous of degree \(d\),
-then \(F(\lambda z) = \lambda^d F(z)\), so the zero locus
+then \(F(\lambda z) = \lambda^d F(z)\) for all \(\lambda \in \C\) and \(z \in \C^3\), so the zero locus
 </p>
 \begin{equation*}
 C_F \coloneqq \{(X : Y : Z) \in \PP^2(\C) : F(X, Y, Z) = 0\}
@@ -1077,8 +1078,8 @@ is a local coordinate.
 <details class="ec-proof">
 <summary><span class="ec-proof-head">Proof.</span></summary>
 <p>
-See [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>, Proposition I.3.6].  The idea: \(C_F \cap U_Z\) is the affine
-curve \(f(x, y) \coloneqq F(x, y, 1) = 0\), where \(x = X/Z\) and \(y = Y/Z\).  At
+See [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>, Proposition I.3.6].  The idea: with \(x = X/Z\) and \(y = Y/Z\), the set
+\(C_F \cap U_Z\) is the affine curve \(f(x, y) \coloneqq F(x, y, 1) = 0\).  At
 a point \((x : y : 1)\) of \(C_F\) we have \(\partial f/\partial x = \partial F/\partial X\) and
 \(\partial f/\partial y = \partial F/\partial Y\), and Euler's formula
 </p>
@@ -1103,8 +1104,9 @@ irreducible: if \(F = GH\) with \(G\) and \(H\) nonconstant, then the curves \(C
 \(C_H\) meet at some point \(p\) of \(\PP^2(\C)\) by Bézout's theorem, and every partial
 derivative of \(F = GH\) vanishes at \(p\) by the product rule, so \(F\) is singular at
 \(p\).  After permuting the
-coordinates we may assume \(Z \nmid F\).  Then \(f\) is irreducible too, and \(C_F\)
-meets the line \(Z = 0\) in finitely many points.  Second, the zero locus of an
+coordinates we may assume \(Z \nmid F\).  Then \(f\) is irreducible too, since dehomogenizing
+preserves irreducibility of polynomials not divisible by \(Z\).  Also, \(C_F\) meets the
+line \(Z = 0\) in finitely many points.  Second, the zero locus of an
 irreducible \(f\) is connected [<a class="ec-cite" href="#bib-Miranda95">Mir95</a>, Theorem I.2.3].  Away from finitely many
 points, the projection \((x, y) \mapsto x\) makes it a finite covering of \(\C\) minus a
 finite set.  A connected component would pick out a subset of the roots \(y\) of
@@ -1145,7 +1147,7 @@ Proposition <a href="#prop-rs-smooth-plane-curve">1.6.2</a>.
 </div>
 
 <div id="outline-container-sec-rs-uniformization" class="outline-2">
-<h2 id="sec-rs-uniformization"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-09-21">21 Sep 2026</time></span><span class="section-number" id="s1.7">1.7</span> The uniformization theorem</h2>
+<h2 id="sec-rs-uniformization"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.7">1.7</span> The uniformization theorem</h2>
 <div class="outline-text-2" id="text-sec-rs-uniformization">
 <p>
 Given any lattice \(\Lambda \subseteq \C\), the associated
@@ -1164,15 +1166,12 @@ Its derivative is
 z \mapsto -2 \sum_{\omega \in \Lambda} \frac{1}{(z - \omega)^3}.
 \end{equation*}
 <p>
-For even \(k > 2\), we have the <dfn class="ec-cdef" id="gls-eisenstein-series" data-gls="eisenstein-series">Eisenstein series</dfn>
+For every even integer \(k > 2\), the <dfn class="ec-cdef" id="gls-eisenstein-series" data-gls="eisenstein-series">Eisenstein series</dfn> is
 </p>
 \begin{equation*}
 G_k(\Lambda) \coloneqq \sum_{\substack{\omega \in \Lambda \\ \omega \neq 0}}
 \frac{1}{\omega^k}.
 \end{equation*}
-<p>
-We have the following beautiful result.
-</p>
 
 <div class="ec-thm ec-theorem" id="thm-rs-uniformization">
 <p>
@@ -1212,7 +1211,7 @@ Substitute \(z = -\omega_j/2\) to conclude that \(c_j = 0\), and deduce that
 </div>
 
 <div id="outline-container-sec-rs-tori-iso-classes" class="outline-2">
-<h2 id="sec-rs-tori-iso-classes"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-09-21">21 Sep 2026</time></span><span class="section-number" id="s1.8">1.8</span> Isomorphism classes of complex tori</h2>
+<h2 id="sec-rs-tori-iso-classes"><span class="ec-status ec-status-draft"><span class="ec-status-label ec-status-draft">Draft</span><time datetime="2026-12-08">8 Dec 2026</time></span><span class="section-number" id="s1.8">1.8</span> Isomorphism classes of complex tori</h2>
 <div class="outline-text-2" id="text-sec-rs-tori-iso-classes">
 <p>
 Proposition <a href="#prop-rs-torus-maps">1.3.1</a> lets us classify complex tori up to isomorphism.  Start
@@ -1230,12 +1229,12 @@ z + \Lambda \mapsto \frac{z}{\omega_2} + \Lambda_\tau
 is an isomorphism of complex tori.  So every complex torus is isomorphic to one of the
 form \(\C/\Lambda_\tau\) with \(\tau \in \bbH\).  The number \(\tau\) depends on the
 choice of basis, and the group \(\SL_2(\Z)\) accounts for this ambiguity.  Recall that it
-acts on \(\bbH\) by
+acts on \(\bbH\): for every
+\(\gamma = \left(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\right) \in \SL_2(\Z)\)
+and every \(\tau \in \bbH\),
 </p>
 \begin{equation*}
-\gamma \cdot \tau \coloneqq \frac{a\tau + b}{c\tau + d},
-\qquad
-\gamma = \begin{pmatrix} a & b \\ c & d \end{pmatrix} \in \SL_2(\Z).
+\gamma \cdot \tau \coloneqq \frac{a\tau + b}{c\tau + d}.
 \end{equation*}
 
 <div class="ec-thm ec-proposition" id="prop-rs-tori-iso-classes">
@@ -1256,7 +1255,7 @@ only if \(\alpha\Lambda_\tau = \Lambda_{\tau'}\) for some \(\alpha \in \C^\times
 
 <p>
 Suppose \(\tau' = \gamma \cdot \tau\), and set \(\alpha \coloneqq 1/(c\tau + d)\), which is
-non-zero since \(\tau \notin \R\).  Since \(\gamma\) is invertible over \(\Z\),
+defined since \(c\tau + d \neq 0\), as \(\tau \notin \R\) and \((c, d) \neq (0, 0)\).  Since \(\gamma\) is invertible over \(\Z\),
 \(\{a\tau + b, c\tau + d\}\) is a \(\Z\)-basis of \(\Lambda_\tau\), so
 \(\alpha\Lambda_\tau = \Z\tau' \oplus \Z = \Lambda_{\tau'}\).
 </p>
@@ -1270,10 +1269,10 @@ Conversely, suppose \(\alpha\Lambda_\tau = \Lambda_{\tau'}\).  Then \(\{\alpha\t
 </p>
 \begin{equation*}
 \Im\left(\frac{a\tau' + b}{c\tau' + d}\right)
-= \frac{\det(\delta)\, \Im(\tau')}{\lvert c\tau' + d \rvert^2}
+= \frac{\det\delta\, \Im\tau'}{\lvert c\tau' + d \rvert^2}
 \end{equation*}
 <p>
-together with \(\tau, \tau' \in \bbH\) forces \(\det(\delta) = 1\).  Hence
+together with \(\tau, \tau' \in \bbH\) forces \(\det\delta = 1\).  Hence
 \(\tau = \delta \cdot \tau'\), that is, \(\tau' = \delta^{-1} \cdot \tau\) with
 \(\delta^{-1} \in \SL_2(\Z)\).  The last statement follows, since every complex torus is
 isomorphic to some \(\C/\Lambda_\tau\).
@@ -1288,15 +1287,15 @@ classes of complex tori.
 </p>
 
 <figure class="ec-figure" id="fig-rs-sl2z-domain">
-<img class="ec-tikz" src="figures/1da5c78415cbb7db7f6d8dd6ebbab380af1f9acd.svg" style="--ec-w: 14.82em" alt=""/>
+<img class="ec-tikz" src="figures/21ca886035978229b32f3f83ca735c9dcba1d37f.svg" style="--ec-w: 14.82em" alt=""/>
 <figcaption><span class="ec-thm-name">Figure 1.8.1</span>. A fundamental domain for the action of \(\SL_2(\Z)\) on \(\bbH\).</figcaption>
 </figure>
 </div>
 </div>
 
-<div id="outline-container-orga0beb98" class="outline-2 ec-references">
-<h2 id="orga0beb98">References</h2>
-<div class="outline-text-2" id="text-orga0beb98">
+<div id="outline-container-orgb1aacff" class="outline-2 ec-references">
+<h2 id="orgb1aacff">References</h2>
+<div class="outline-text-2" id="text-orgb1aacff">
 <dl class="ec-bibliography">
 <dt id="bib-Diamond-Shurman_05">[DS05]</dt>
 <dd>Fred Diamond and Jerry Shurman. <i>A first course in modular forms</i>. Vol. 228. Graduate Texts in Mathematics. Springer-Verlag, New York, 2005.</dd>

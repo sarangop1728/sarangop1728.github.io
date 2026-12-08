@@ -886,7 +886,7 @@ breaklinks=true}
 \AddToShipoutPictureFG*{%
   \put(\LenToUnit{1.1cm},\LenToUnit{.5\paperheight}){%
     \rotatebox{90}{\makebox[0pt][c]{\small\sffamily\color{black!50}%
-      DRAFT \textemdash{} last edited December 1, 2026}}}}
+      DRAFT \textemdash{} last edited December 3, 2026}}}}
 
 %% ---- shared machinery of the worksheets ----
 
@@ -1050,7 +1050,7 @@ point.
 \begin{enumerate}
   \item\label{selmer:it:nice-O} Check that $O \in \Cd(k)$.
 \begin{solution}
-$1^3 + (-1)^3 - d\cdot 0 = 0$.
+Indeed, $1^3 + (-1)^3 - d\cdot 0 = 0$.
 \end{solution}
   \item\label{selmer:it:nice-smooth} Compute the three partial derivatives of $F$ and deduce that $\Cd$ is
         smooth, using $\Char k \neq 3$ and $d \neq 0$. Where is each hypothesis
@@ -1073,7 +1073,7 @@ If $d = 0$ the ``curve'' $X^3 + Y^3 = 0$ is three concurrent lines.
         line}.\hint{Frobenius.}
 \begin{solution}
 In characteristic three the Frobenius $a \mapsto a^3$ is a ring
-homomorphism, so for $\delta \in \kbar$ with $\delta^3 = d$,
+homomorphism, so for every $\delta \in \kbar$ with $\delta^3 = d$,
 \[
   (X + Y - \delta Z)^3 = X^3 + Y^3 + (-\delta Z)^3 = X^3 + Y^3 - dZ^3 = F .
 \]
@@ -1081,7 +1081,7 @@ Thus $\Cdbar$ is the triple line $\brk{X+Y-\delta Z = 0}$: not
 reduced, hence certainly not smooth, and of arithmetic genus $1$ for entirely
 uninteresting reasons.
 \begin{solremark}
-Note that for $d \notin (k^\times)^3$ the polynomial $F$ is still irreducible
+For $d \notin (k^\times)^3$, the polynomial $F$ is still irreducible
 \emph{over $k$}, so the failure is invisible until one passes to $\kbar$.
 \end{solremark}
 \end{solution}
@@ -1144,14 +1144,14 @@ In a Weierstrass model it is the line at infinity $Z = 0$ that cuts $3O$. Here $
 something different: by \ref{selmer:it:flex-infinity} it meets $\Cd$ in three distinct points of
 $\Cd(\kbar)$. The flex tangent is instead $X + Y = 0$.
 \begin{solremark}
-It is worth noticing that $O$ being a flex is what makes the group law take the symmetric
+That $O$ is a flex is what makes the group law take the symmetric
 form in \ref{selmer:it:flex-grouplaw}. It is not automatic for a plane cubic with a marked
 rational point.
 \end{solremark}
 \end{solution}
   \item\label{selmer:it:flex-grouplaw} Let $\oplus$ denote the group law on $\Cd$ with identity $O$, defined
         by the chord--tangent construction.
-        Using \ref{selmer:it:flex-tangent}, show that for $P,Q,R \in \Cd(\kbar)$,
+        Using \ref{selmer:it:flex-tangent}, show that for all $P,Q,R \in \Cd(\kbar)$,
         \[
           P \oplus Q \oplus R = O
           \iff
@@ -1160,7 +1160,7 @@ rational point.
 \begin{solution}
 Write $\ell$ for a linear form cutting $P + Q + R$ and $\ell_O = X+Y$ for
 the flex tangent. Then $\div(\ell/\ell_O) = (P+Q+R) - 3O$ in $\Div \Cdbar$, so
-$P + Q + R \sim 3O$. Under the isomorphism
+$P + Q + R \sim 3O$. Under the isomorphism of \Cref{selmer:prop:pic},
 $\Cd(\kbar) \isomto \Pic^0 \Cdbar$, $P \mapsto [P-O]$, we get
 \[
   P \oplus Q \oplus R \longmapsto [P + Q + R - 3O] = 0,
@@ -1184,15 +1184,15 @@ is cut out by that line.
         that the right-hand side lies on $\Cd$, and that it is the third
         intersection point of $\Cd$ with the line through $O$ and $(X_0:Y_0:Z_0)$.
 \begin{solution}
-$F$ is symmetric in $X$ and $Y$, so $P' \coloneqq (Y_0:X_0:Z_0) \in \Cd(\kbar)$. Write
+The form $F$ is symmetric in $X$ and $Y$, so $P' \coloneqq (Y_0:X_0:Z_0) \in \Cd(\kbar)$. Write
 $P \coloneqq (X_0:Y_0:Z_0)$. For collinearity,
 \[
   \det \begin{pmatrix} 1 & -1 & 0 \\ X_0 & Y_0 & Z_0 \\ Y_0 & X_0 & Z_0 \end{pmatrix}
    = 1\cdot(Y_0Z_0 - X_0Z_0) - (-1)\cdot(X_0Z_0 - Y_0Z_0) + 0 = 0 .
 \]
 If $O$, $P$, $P'$ are distinct, the line through them therefore cuts out exactly
-$O + P + P'$. Otherwise $P' = P$ (note that $P' = O$ only when $P = O$): if
-$Z_0 \neq 0$ this means $X_0 = Y_0$, and if $Z_0 = 0$ it means $X_0 = \pm Y_0$, and of
+$O + P + P'$. Otherwise $P' = P$, since $P' = O$ only when $P = O$. If
+$Z_0 \neq 0$, this means $X_0 = Y_0$. If $Z_0 = 0$, it means $X_0 = \pm Y_0$, and of
 the three $\kbar$-points of \Cref{selmer:prob:flex}\ref{selmer:it:flex-infinity} only $O$ qualifies.
 For $P = O$ the flex tangent cuts out $3O$ by \Cref{selmer:prob:flex}\ref{selmer:it:flex-tangent}. For
 $X_0 = Y_0$ the two last rows coincide and the determinant says nothing, but the tangent
@@ -1207,7 +1207,7 @@ O \oplus P \oplus P' = O, \quad\text{i.e.}\quad
   \item\label{selmer:it:neg-2torsion} Deduce that the nontrivial $2$-torsion of $\Cd$ is cut out by the line
         $X = Y$, and that $\#\Cd[2](\kbar) = 4$ when $\Char k \neq 2$.
 \begin{solution}
-For $P = (X_0:Y_0:Z_0) \in \Cd(\kbar)$, $P = \ominus P$ means
+For every $P = (X_0:Y_0:Z_0) \in \Cd(\kbar)$, the condition $P = \ominus P$ means
 $(X_0:Y_0:Z_0) = (Y_0:X_0:Z_0)$ in $\PP^2(\kbar)$. If $Z_0 \neq 0$, normalize $Z_0 = 1$:
 then $X_0 = Y_0$ and $2X_0^3 = d$, which has three solutions in $\kbar$ since
 $\Char k \neq 2$. If $Z_0 = 0$ then $P$ is one of the three $\kbar$-points of
@@ -1248,12 +1248,12 @@ For vectors $P = (X_P,Y_P,Z_P)$, $Q$ and $R$ in $\kbar^3$, define
   \item\label{selmer:it:tri-symmetric} Check that \eqref{selmer:eq:tri} is symmetric in $P,Q,R$, linear in each
         argument separately, and satisfies $\trilin{P}{P}{P} = F(P)$.
 \begin{solution}
-All three properties are visible: each monomial contains exactly one
+Each monomial contains exactly one
 coordinate from each of $P,Q,R$, so the expression is linear in each argument;
 permuting $P,Q,R$ permutes the factors within each monomial; and setting
 $P=Q=R$ gives $X_P^3 + Y_P^3 - dZ_P^3 = F(P)$.
 \end{solution}
-  \item\label{selmer:it:tri-expansion} Prove the \emph{expansion identity}: for scalars $s,t$,
+  \item\label{selmer:it:tri-expansion} Prove the \emph{expansion identity}: for all scalars $s,t$,
         \begin{equation}
         \label{selmer:eq:exp}
           F(sP + tQ) = s^3\trilin{P}{P}{P} + 3s^2t\,\trilin{P}{P}{Q}
@@ -1270,7 +1270,7 @@ symmetry of \ref{selmer:it:tri-symmetric}, the value depends only on \emph{how m
 receive $tQ$: there are $\binom{3}{1} = 3$ terms with one $tQ$, each equal to
 $s^2t\,\trilin{P}{P}{Q}$, and $\binom{3}{2} = 3$ terms with two.
 \end{solution}
-  \item\label{selmer:it:tri-tangent} Prove that $3\trilin{P}{P}{Q} = \nabla F(P) \cdot Q$, and deduce that for
+  \item\label{selmer:it:tri-tangent} Prove that $3\trilin{P}{P}{Q} = \nabla F(P) \cdot Q$, and deduce that for every
         $P \in \Cd(\kbar)$,
         \[
           \trilin{P}{P}{Q} = 0 \iff Q \text{ lies on the tangent line to } \Cd
@@ -1281,14 +1281,15 @@ Both sides equal
 \[
 3(X_P^2X_Q + Y_P^2Y_Q - d Z_P^2Z_Q),
 \]
-as $\nabla F(P) = (3X_P^2,\, 3Y_P^2,\, -3dZ_P^2)$. The tangent line to $\Cd$ at a
+since $\nabla F(P) = (3X_P^2,\, 3Y_P^2,\, -3dZ_P^2)$. The tangent line to $\Cd$ at a
 smooth point $P$ is $\brk{\nabla F(P)\cdot(X,Y,Z) = 0}$, so
 $\trilin{P}{P}{Q} = 0$ says exactly that $Q$ lies on it.
 \end{solution}
   \item\label{selmer:it:tri-chord} Let $P_1 = (X_1:Y_1:Z_1)$ and $P_2 = (X_2:Y_2:Z_2)$ be distinct points of
-        $\Cd(\kbar)$, and parametrize the line through them as $sP_1 + tP_2$. Using \ref{selmer:it:tri-expansion}, show that the third intersection
-        point is at $(s:t) = (B:-A)$ where
-        $A = \trilin{P_1}{P_1}{P_2}$ and $B = \trilin{P_1}{P_2}{P_2}$, and hence that
+        $\Cd(\kbar)$, and parametrize the line through them as $sP_1 + tP_2$. Put
+        $A \coloneqq \trilin{P_1}{P_1}{P_2}$ and $B \coloneqq \trilin{P_1}{P_2}{P_2}$.
+        Using \ref{selmer:it:tri-expansion}, show that the third intersection
+        point is at $(s:t) = (B:-A)$, and hence that
         \begin{equation}
         \label{selmer:eq:chord}
           P_1 \oplus P_2 = (BY_1 - AY_2 : BX_1 - AX_2 : BZ_1 - AZ_2).
@@ -1313,7 +1314,7 @@ contradicting irreducibility (\Cref{selmer:prob:nice}\ref{selmer:it:nice-irreduc
           [2]P = \bigl(-Y_0(2X_0^3+Y_0^3) : X_0(X_0^3+2Y_0^3) : Z_0(X_0^3-Y_0^3)\bigr).
         \end{equation}
 \begin{solution}
-$\trilin{P}{P}{Q} = X_0^2Y_0^2 + Y_0^2(-X_0^2) - d Z_0^2 \cdot 0 = 0$, so $Q$ is on the
+We have $\trilin{P}{P}{Q} = X_0^2Y_0^2 + Y_0^2(-X_0^2) - d Z_0^2 \cdot 0 = 0$, so $Q$ is on the
 tangent by \ref{selmer:it:tri-tangent}. Now \eqref{selmer:eq:exp} loses two terms:
 \[
   F(sP + tQ) = 3st^2\,\trilin{P}{Q}{Q} + t^3 F(Q).
@@ -1409,8 +1410,9 @@ and $1265^3 - 1256^3 = 7\cdot 183^3$.
 \begin{solution}
 \ans{That $P$ has infinite order.}
 If $P$ were a torsion point, its multiples would run through a finite set, so their
-heights would be bounded. They visibly are not. So $P$ has infinite order, and
-$C_7(\Q)$ has positive rank.
+heights would be bounded. The heights computed in
+\ref{selmer:it:d7-double}--\ref{selmer:it:d7-quadruple} grow quickly, which suggests that they are
+unbounded, and so that $P$ has infinite order and $C_7(\Q)$ has positive rank.
 \begin{solremark}
 In fact the rank is one and $P$ generates modulo torsion. For the heights behind this
 argument, see \cite{Silverman09}*{\S VIII.9} or \cite{Hindry&Silverman00}*{Part B}.
@@ -1444,7 +1446,7 @@ This is classical. Characteristic three is taken up in
 \begin{enumerate}
   \item\label{selmer:it:flexes-hessian-count} Let $C = V(F)$ be as in \Cref{selmer:prop:hessian}.
         Show that $H(F)$ is a form of degree $3(m-2)$, so of degree $3$ when
-        $m = 3$. Assuming $C$ is a smooth plane cubic, explain why
+        $m = 3$. Assuming that $C$ is a smooth plane cubic, explain why
         $C \not\subseteq V(H(F))$, and conclude from B\'ezout's
         theorem that $C$ has exactly $9$ inflection
         points \emph{counted with multiplicity}.
@@ -1459,8 +1461,9 @@ Hence $C$ and $V(H(F))$ share no component and B\'ezout applies, giving
 $\deg\paren{C \cap V(H(F))} = 3 \cdot 3 = 9$.
 \end{solution}
   \item\label{selmer:it:flexes-3torsion} Now forget the Hessian. Let $C$ be a smooth plane cubic over
-        $\kbar$ and suppose $O \in C(\kbar)$ is a flex, so that $(C,O)$ is an
+        $\kbar$ and suppose that $O \in C(\kbar)$ is a flex, so that $(C,O)$ is an
         elliptic curve with the group law of \Cref{selmer:prob:flex}\ref{selmer:it:flex-grouplaw}. Show that
+        for every $P \in C(\kbar)$,
         \[
           P \text{ is a flex} \iff [3]P = O ,
         \]
@@ -1518,12 +1521,13 @@ $\operatorname{diag}(6X,\,6Y,\,-6dZ)$, so
 \[
   H(F) = -216\,d\,XYZ .
 \]
-Since $d \neq 0$ and $216 = 2^3 3^3$ is invertible for $\Char k \neq 2,3$, we
-get $V(H(F)) = \brk{XYZ = 0}$, and by \ref{selmer:it:flexes-3torsion}, \ref{selmer:it:flexes-nine} the nine flexes are
-$\Cd \cap \brk{XYZ = 0}$. (In characteristic $2$ the Hessian vanishes identically.
+Since $d \neq 0$ and $216 = 2^3 3^3$, which is invertible for $\Char k \neq 2,3$, we
+get $V(H(F)) = \brk{XYZ = 0}$. By \Cref{selmer:prop:hessian} the flexes are the points of
+$(\Cd \cap \brk{XYZ = 0})(\kbar)$, and by \ref{selmer:it:flexes-3torsion} and \ref{selmer:it:flexes-nine}
+they are the nine points of $\Cd[3](\kbar)$. (In characteristic $2$ the Hessian vanishes identically.
 There, \ref{selmer:it:flexes-doubling} below and the analogue of the tangent computation of
 \Cref{selmer:prob:flex}\ref{selmer:it:flex-tangent} at $Q_1, Q_2$ give the same nine flexes.)
-Explicitly, with $\delta \in \kbar$ a cube root of $d$:
+Explicitly, for a cube root $\delta \in \kbar$ of $d$, the nine flexes are
 \[
 \begin{array}{ll}
   Z = 0: & (1:-1:0),\quad (1:-\zeta:0),\quad (1:-\zeta^2:0), \\[2pt]
@@ -1541,7 +1545,7 @@ the coordinates become
 \[
 \bigl(-Y_0\cdot Y_0^3 : 0 : Z_0(0 - Y_0^3)\bigr) = (-Y_0^4 : 0 : -Y_0^3Z_0) = (Y_0:0:Z_0),
 \]
-which is $\ominus(0:Y_0:Z_0)$ by \Cref{selmer:prob:neg}\ref{selmer:it:neg-formula}. So $[2]P = \ominus P$, hence
+which is $\ominus(0:Y_0:Z_0)$ by \Cref{selmer:prob:neg}\ref{selmer:it:neg-formula}. So $[2]P = \ominus P$, and hence
 $[3]P = O$, confirming that the points of $\Cd(\kbar)$ on the line $X = 0$ are $3$-torsion. And by
 the symmetry $X \leftrightarrow Y$, likewise those on $Y = 0$.
 \end{solution}
@@ -1585,11 +1589,11 @@ and on $C$ the second factor equals $a_4^2 - a_2a_6 - a_2x^3$, which is minus th
 $3$-division polynomial $\psi_3 = b_2x^3 + b_8 = a_2x^3 + a_2a_6 - a_4^2$ of $C$ in
 characteristic three. So the second factor vanishes exactly at the points of order $3$
 \cite{Silverman09}*{Exercise~3.7}. The
-intersection $C \cap V(H(F))$ thus consists of the flexes only, but with multiplicities:
-the line $Z = 0$ is the flex tangent at $O$ and meets $C$ there with multiplicity $3$; if
-$a_2 \neq 0$ (the ordinary case) the conic meets $C$ in the two points of order $3$, which
-are swapped by $y \mapsto -y$, so with multiplicity $3$ each; if $a_2 = 0$ (the
-supersingular case) $H(F) = a_4^2Z^3$ with $a_4 \neq 0$, since $C$ is smooth, and all nine
+intersection $C \cap V(H(F))$ thus consists of the flexes only, but with multiplicities.
+The line $Z = 0$ is the flex tangent at $O$ and meets $C$ there with multiplicity $3$. If
+$a_2 \neq 0$ (the ordinary case), the conic meets $C$ in the two points of order $3$, which
+are swapped by $y \mapsto -y$, so with multiplicity $3$ each. If $a_2 = 0$ (the
+supersingular case), then $H(F) = a_4^2Z^3$ with $a_4 \neq 0$, since $C$ is smooth, and all nine
 lie at $O$. The Hessian criterion for
 cubics really does fail in characteristic $2$, where $H(F)$ vanishes identically
 (see \ref{selmer:it:flexes-selmer}).
@@ -1613,20 +1617,20 @@ The endomorphism ring of an elliptic curve has no zero divisors.
 
 \begin{problem}[Complex multiplication, $\star$]
 \label{selmer:prob:cm}
-Let $\alpha(X:Y:Z) = (X:Y:\zeta Z)$, a map defined over $k(\zeta)$.
+Let $\alpha\colon \PP^2 \to \PP^2$ be the map $(X:Y:Z) \mapsto (X:Y:\zeta Z)$, defined over $k(\zeta)$.
 \begin{enumerate}
   \item\label{selmer:it:cm-alpha} Show that $\alpha$ maps $\Cd$ to itself and fixes $O$.
 \begin{solution}
-$F(X,Y,\zeta Z) = X^3 + Y^3 - d\zeta^3Z^3 = F(X,Y,Z)$ since $\zeta^3 = 1$,
+Since $\zeta^3 = 1$, we have $F(X,Y,\zeta Z) = X^3 + Y^3 - d\zeta^3Z^3 = F(X,Y,Z)$,
 so $\alpha$ carries $\Cd$ into $\Cd$. And $\alpha(1:-1:0) = (1:-1:0)$.
 \end{solution}
   \item\label{selmer:it:cm-automorphism} Conclude that $\alpha$ is a
         group homomorphism, hence an automorphism of the elliptic curve
         $(\Cd, O)$ over $k(\zeta)$.
 \begin{solution}
-$\alpha$ is a morphism of curves sending $O$ to $O$. By
+The map $\alpha$ is a morphism of curves sending $O$ to $O$. By
 \cite{Silverman09}*{Theorem~III.4.8} any such morphism is a group homomorphism. It
-is invertible (with inverse given by $\zeta^2$), so it is an automorphism of
+is invertible (its inverse is $\alpha^2$, which multiplies $Z$ by $\zeta^2$), so it is an automorphism of
 $(\Cd,O)$.
 \end{solution}
   \item\label{selmer:it:cm-relation} Show that $\alpha^2 + \alpha + 1 = 0$ in
@@ -1634,7 +1638,7 @@ $(\Cd,O)$.
         over $k(\zeta)$.\hint{$\alpha^3 = 1$, and the endomorphism ring of
         an elliptic curve has no zero divisors.}
 \begin{solution}
-$\alpha^3 = \id$ because $\zeta^3 = 1$, so
+Since $\zeta^3 = 1$, we have $\alpha^3 = \id$, so
 $(\alpha - 1)(\alpha^2 + \alpha + 1) = \alpha^3 - 1 = 0$ in
 $\End(\Cd \times_k k(\zeta))$. The
 endomorphism ring of an elliptic curve is a ring without zero divisors (degrees
@@ -1649,12 +1653,12 @@ $\alpha^2 + \alpha + 1 = 0$.
 \ans{$j(\Cd) = 0$. For $k = \Q$, $\#\Aut(\Cd) = 2$ and $\#\Aut(\Cd \times_\Q \Q(\zeta)) = 6$.}
 By \ref{selmer:it:cm-relation} the subring of $\End(\Cd \times_k k(\zeta))$
 generated by $\alpha$ is a quotient of $\Z[T]/(T^2+T+1) = \Z[\zeta]$. It is
-torsion-free, because the endomorphism ring is \cite{Silverman09}*{\S III.4}, and
-every proper quotient of $\Z[\zeta]$ is finite. So
+torsion-free, because the endomorphism ring is \cite{Silverman09}*{\S III.4}. Since
+every proper quotient of $\Z[\zeta]$ is finite, it follows that
 $\Z[\zeta] \subseteq \End(\Cd \times_k k(\zeta)) \subseteq \End(\Cdbar)$. In
 particular the endomorphism ring is strictly larger than $\Z$, which is complex
-multiplication. A curve admitting an automorphism of order three has $j = 0$. And
-by \cite{Silverman09}*{Theorem~III.10.1}, in characteristic $\neq 2,3$ a curve with
+multiplication. By \cite{Silverman09}*{Theorem~III.10.1}, a curve admitting an
+automorphism of order three has $j = 0$, and in characteristic $\neq 2,3$ a curve with
 $j = 0$ has automorphism group of order $6$ over a field containing $\zeta$, and
 order $2$ otherwise. For $k = \Q$ we expect $\#\Aut(\Cd) = 2$ and
 $\#\Aut(\Cd \times_\Q \Q(\zeta)) = 6$.
@@ -1682,10 +1686,9 @@ Weierstrass equations and their coefficients $a_1, \dots, a_6$ are as in
 
 \begin{wsdefinition}[Riemann--Roch spaces]
 \label{selmer:def:rr}
-For $D \in \Div \Cd$,
+For $D \in \Div \Cd$, with divisors of functions taken in $\Div \Cd$,
 \[
-  \mcL(D) = \brk{f \in k(\Cd)^\times : \div(f) \geq -D} \cup \brk{0},
-  \qquad \div(f) \in \Div \Cd .
+  \mcL(D) = \brk{f \in k(\Cd)^\times : \div(f) \geq -D} \cup \brk{0}.
 \]
 This is a space of functions defined \emph{over $k$}.
 \end{wsdefinition}
@@ -1759,7 +1762,7 @@ avoids $v$.
   \item\label{selmer:it:rr-bases} Using \Cref{selmer:prop:rr}, explain why $\brk{1, w}$ is a basis of
         $\mcL(2O)$ and $\brk{1,w,v}$ is a basis of $\mcL(3O)$.
 \begin{solution}
-$\mcL(O)$ has dimension $1$ by \Cref{selmer:prop:rr} and contains the constants,
+The space $\mcL(O)$ has dimension $1$ by \Cref{selmer:prop:rr} and contains the constants,
 so $\mcL(O) = k$. Now $\dim \mcL(2O) = 2$ and $1, w \in \mcL(2O)$ are
 independent because $w \notin k$ (it has a pole). So $\brk{1,w}$ is a basis.
 Similarly $\dim \mcL(3O) = 3$ and $v \in \mcL(3O) \setminus \mcL(2O)$ since its
@@ -1868,8 +1871,8 @@ $a_3$ that one is tempted to discard.
         relation spans a one-dimensional space, so it is a simultaneous
         eigenvector.}
 \begin{solution}
-From the definitions, $\sigma(X:Y:Z) = (Y:X:Z)$ and
-$\alpha(X:Y:Z) = (X:Y:\zeta Z)$ give
+From the formulas $\sigma(X:Y:Z) = (Y:X:Z)$ and
+$\alpha(X:Y:Z) = (X:Y:\zeta Z)$ we get
 \[
   \sigma^*w = w, \quad \sigma^*v = -v, \qquad
   \alpha^*w = \zeta w, \quad \alpha^*v = v .
@@ -2106,7 +2109,7 @@ in each case the worksheet already tells you what the answer must be.
         compute its image under $\varphi_1$ by hand.
 \begin{solution}
 \ans{The rational point $(1:1:1)$, with $\varphi_1(1:1:1) = (12, 0)$.}
-$d = 2 = 2\cdot 1^3$, so by \Cref{selmer:prob:neg}\ref{selmer:it:neg-rational-2torsion} the rational $2$-torsion point is $(1:1:1)$, and
+Here $d = 2 = 2\cdot 1^3$, so by \Cref{selmer:prob:neg}\ref{selmer:it:neg-rational-2torsion} the rational $2$-torsion point is $(1:1:1)$, and
 indeed $1^3+1^3 = 2$. Then
 \[
   \varphi_1(1:1:1) = \paren{\frac{12\cdot 2\cdot 1}{1+1},\ \frac{36\cdot 2\cdot 0}{1+1}}
@@ -2121,7 +2124,7 @@ Equivalently \mg{dbl([1,1,1])} returns $(-3:3:0) = O$.
         that $[2]P = \ominus P$, and compute $\varphi_1(P)$ by hand.
 \begin{solution}
 \ans{$(2:0:1)$ and $(0:2:1)$, with $\varphi_1(2:0:1) = (48, 288)$.}
-$d = 8 = 2^3$, so $\delta = 2$ and the rational flexes are $(2:0:1)$ and
+Here $d = 8 = 2^3$, so $\delta = 2$ and the rational flexes are $(2:0:1)$ and
 $(0:2:1)$ besides $O$. Doubling: \mg{dbl([2,0,1])} gives
 \[
 \bigl(-0 : 2(8+0) : 1(8-0)\bigr) = (0:16:8) = (0:2:1),
@@ -2140,11 +2143,12 @@ and $48^3 - 432\cdot 64 = 110592 - 27648 = 82944 = 288^2$.
         cubic-twist criterion of \Cref{selmer:sec:name}.
 \begin{solution}
 \ans{$C_1 \isom C_8$ over $\Q$, but $C_1 \not\isom C_2$.}
-Over $\Q$ the curves $y_1^2 = x_1^3 + A_1$ and $y_2^2 = x_2^3 + A_2$ are
+By the classification of twists of $y^2 = x^3 + A$ \cite{Silverman09}*{\S X.5},
+over $\Q$ the curves $y_1^2 = x_1^3 + A_1$ and $y_2^2 = x_2^3 + A_2$ are
 isomorphic exactly when $A_1/A_2$ is a sixth power. For $C_1$ and $C_8$ we get
 $-432 / (-432\cdot 64) = 1/64 = (1/2)^6$, so
 \mg{IsIsomorphic(EllipticCurve(C1,O1), EllipticCurve(C8,O8))} returns
-\mg{true}. Consistently, $1/8 = (1/2)^3$ is a cube. For $C_1$ and $C_2$ we get
+\mg{true}. Consistently, $1/8$ is a cube, namely $(1/2)^3$. For $C_1$ and $C_2$ we get
 $1/4$, which is not a sixth power in $\Q^\times$ (that would need
 $2^{-1/3} \in \Q$), so the answer is \mg{false}. Consistently, $2$ is not a
 rational cube. This is the criterion of \Cref{selmer:sec:name}: $\Cd \isom C_{d'}$
@@ -2247,13 +2251,12 @@ basis, and $\rho_{E,\ell}$ for the \defi{$\ell$-adic representation} on $T_\ell(
 The Weil pairing $e_N$ is
 \begin{enumerate}
   \item\label{weil-end-aut:it:weil-bilinear} bilinear;
-  \item\label{weil-end-aut:it:weil-alt} alternating: $e_N(T, T) = 1$, so $e_N(S, T) = e_N(T, S)^{-1}$;
+  \item\label{weil-end-aut:it:weil-alt} alternating: $e_N(T, T) = 1$ for all $T \in E[N](\ksep)$, so $e_N(S, T) = e_N(T, S)^{-1}$;
   \item\label{weil-end-aut:it:weil-nondeg} non-degenerate: if $e_N(S, T) = 1$ for all $S \in E[N](\ksep)$, then $T = O$;
-  \item\label{weil-end-aut:it:weil-galois} Galois equivariant: $\sigma\bigl(e_N(S, T)\bigr) = e_N(\sigma(S), \sigma(T))$ for $\sigma \in \Gal_k$;
-  \item\label{weil-end-aut:it:weil-compat} compatible: $e_{NN'}(S, T) = e_N([N']S, T)$;
-  \item\label{weil-end-aut:it:weil-adjoint} adjoint for isogenies: $e_N(\varphi S, T) = e_N(S, \hat\varphi T)$.
+  \item\label{weil-end-aut:it:weil-galois} Galois equivariant: $\sigma\bigl(e_N(S, T)\bigr) = e_N(\sigma(S), \sigma(T))$ for all $\sigma \in \Gal_k$;
+  \item\label{weil-end-aut:it:weil-compat} compatible: $e_{NN'}(S, T) = e_N([N']S, T)$ for all $S \in E[NN'](\ksep)$ and $T \in E[N](\ksep)$;
+  \item\label{weil-end-aut:it:weil-adjoint} adjoint for isogenies: $e_N(\varphi S, T) = e_N(S, \hat\varphi T)$ for every isogeny $\varphi\colon E \to E'$, all $S \in E[N](\ksep)$ and all $T \in E'[N](\ksep)$.
 \end{enumerate}
-These properties are.
 \end{wsproposition}
 
 \begin{wsproposition}[{The determinant of $\varphi_\ell$ \cite{Silverman09}*{Proposition~III.8.6}}]
@@ -2273,7 +2276,7 @@ $\det\varphi_\ell = \deg\varphi$.
         of the choice of $\zeta$. This is the \defi{mod $N$ cyclotomic character}.
 \begin{solution}
 Since $\sigma$ fixes $1$ and is a ring homomorphism, it permutes the
-roots of $X^N - 1$, so $\sigma(\zeta) \in \mu_N(\ksep)$. As $\zeta$ is primitive,
+roots of $X^N - 1$, so $\sigma(\zeta) \in \mu_N(\ksep)$. Since $\zeta$ is primitive,
 $\mu_N(\ksep) = \brk{\zeta^j : 0 \leq j < N}$ and these are distinct, so
 $\sigma(\zeta) = \zeta^{j}$ for a unique $j \eqqcolon \chi_N(\sigma) \bmod N$. Applying
 $\sigma^{-1}$ shows $\zeta \mapsto \zeta^{\chi_N(\sigma)}$ is bijective on
@@ -2318,7 +2321,7 @@ $\det\bar\rho_{E,N}(\sigma) = \chi_N(\sigma)$.
   \item\label{weil-end-aut:it:weil-odd} Take $k = \Q$. Show that $\det\bar\rho_{E,N}$ is surjective for
         \emph{every} elliptic curve $E$ over $\Q$, that
         $\Q(\zeta_N) \subseteq \Q\bigl(E[N]\bigr)$, and that
-        $\det\bar\rho_{E,N}(c) = -1$ for $c$ a complex conjugation: the
+        $\det\bar\rho_{E,N}(c) = -1$ for every complex conjugation $c$: the
         representation is \defi{odd}.
 \begin{solution}
 Over $\Q$, restriction gives
@@ -2338,7 +2341,7 @@ be.
         $\det\bar\rho_{E,N}(\Frob) = q$, and check this against the identity
         $\det\varphi_\ell = \deg\varphi$.
 \begin{solution}
-$\Gal_{\F_q}$ is topologically generated by the $q$-power Frobenius,
+The group $\Gal_{\F_q}$ is topologically generated by the $q$-power Frobenius,
 which acts on $\mu_N(\Fbar_q)$ by $\zeta \mapsto \zeta^q$, so $\chi_N(\Frob) = q$ and
 \ref{weil-end-aut:it:weil-det} gives $\det\bar\rho_{E,N}(\Frob) = q$. The second computation is different:
 $\det \Frob_\ell = \deg \Frob = q$ because the pairing on $T_\ell(E)$ is alternating, so an
@@ -2368,8 +2371,8 @@ WeilPairing(Frob(S), Frob(T), N) eq zeta^q;    // true
 \end{magma}
         Two lines carry the mathematics. That \mg{Order(zeta)} is $3$ is
         \ref{weil-end-aut:it:weil-primitive}. That the last line is \mg{true} is
-        $\det\bar\rho_{E,3}(\Frob) = q$, which is \ref{weil-end-aut:it:weil-frob} on this curve. Note
-        that \mg{Frob} raises both coordinates to the $q$-th power: that is the $q$-power
+        $\det\bar\rho_{E,3}(\Frob) = q$, which is \ref{weil-end-aut:it:weil-frob} on this curve. Here
+        \mg{Frob} raises both coordinates to the $q$-th power: that is the $q$-power
         Frobenius, an endomorphism because $E$ is defined over $\F_q$. Now write the
         matrix of $\Frob$ in the basis
         $S, T$ and read its determinant off:
@@ -2438,7 +2441,8 @@ positive definite quadratic form in the four coordinates. Otherwise $B$ is \defi
 Orders are as in \cite{Voight21}*{Definition~10.2.1}. The \defi{reduced discriminant}
 $\discrd(\mathcal{O})$ of an order $\mathcal{O} \subseteq D$ is the positive integer with
 $\discrd(\mathcal{O})^2 = \lvert\det\bigl(\trd(\alpha_k\alpha_l)\bigr)_{k,l}\rvert$
-for a $\Z$-basis $\alpha_1, \dots, \alpha_4$ of $\mathcal{O}$.
+for any $\Z$-basis $\alpha_1, \dots, \alpha_4$ of $\mathcal{O}$ (the value does not depend on
+the basis).
 \end{wsdefinition}
 
 \begin{wsproposition}[{The characteristic polynomial of Frobenius \cite{Silverman09}*{\S V.2}}]
@@ -2479,11 +2483,11 @@ If $\mathcal{O} \subseteq \mathcal{O}'$ are orders of $D$, then
 $\discrd(\mathcal{O}) = [\mathcal{O}' : \mathcal{O}]\discrd(\mathcal{O}')$.
 \end{wsproposition}
 
-For the rest of this section
+For the rest of this section, let $E$ be the curve
 \[
-  E\colon y^2 = x^3 - x \quad\text{over } \F_3 ,
+  y^2 = x^3 - x \quad\text{over } \F_3 ,
 \]
-so that the generic $E$ of \cref{weil-end-aut:prop:charpoly} is this curve, with $q = 3$.
+so the generic $E$ of \cref{weil-end-aut:prop:charpoly} is this curve, with $q = 3$.
 
 \begin{problem}[$\End(E_{\F_9})$ is a maximal order in a quaternion algebra]
 \label{weil-end-aut:prob:end}
@@ -2547,7 +2551,7 @@ forall{P : P in Points(E9) | imap(imap(P)) eq -P};          // [i]^2 = [-1]
         above: additivity is not a coincidence to be confirmed point by point but a
         consequence of fixing $O$.
 \begin{solution}
-$x^2 + 1$ has no root in $\F_3$: the values of $x^2 + 1$ are $1, 2, 2$.
+The polynomial $x^2 + 1$ has no root in $\F_3$: the values of $x^2 + 1$ are $1, 2, 2$.
 So it is irreducible and $\F_9 = \F_3(i)$ with $i^2 = -1$. For the map, substitute:
 \[
   (iy)^2 = i^2y^2 = -(x^3 - x) = -x^3 + x = (-x)^3 - (-x).
@@ -2583,7 +2587,7 @@ forall{P : P in Points(E9) | Frob(imap(P)) eq -imap(Frob(P))};   // Frob[i] = -[
         second, do the computation by hand as well: it comes down to a single fact about
         $i^3$.
 \begin{solution}
-$\Frob(x, y) = (x^3, y^3)$, so
+Since $\Frob(x, y) = (x^3, y^3)$, we have
 \begin{align*}
   [i]\Frob(x, y) &= [i](x^3, y^3) = (-x^3, iy^3), \\
   \Frob[i](x, y) &= \Frob(-x, iy) = \bigl((-x)^3, (iy)^3\bigr) = (-x^3, i^3y^3) .
@@ -2595,7 +2599,7 @@ This shows that
 \]
 Since $[2][i]\Frob \neq 0$ (it has degree $12$), $-[i]\Frob \neq [i]\Frob$: the two
 endomorphisms $[i]$ and $\Frob$ do not commute,
-so $\End(E_{\F_9})$ is non-commutative. By the classification it is therefore an
+so $\End(E_{\F_9})$ is non-commutative. By the classification \cite{Silverman09}*{Theorem~III.9.3} it is therefore an
 order in a definite quaternion algebra: cases $\Z$ and an imaginary quadratic order are
 both commutative.
 \end{solution}
@@ -2647,7 +2651,7 @@ In the code, \mg{Trace(jj), Norm(jj)} returns $0$ and $3$: that is
 $\trd(\Frob) = 0 = a$ and $\nrd(\Frob) = 3 = \deg \Frob$, as the identification of $\nrd$
 with the degree requires.
 \begin{solremark}
-Note that the prime at which $D$ is not split, by \cref{weil-end-aut:prop:ram}, is the characteristic:
+The prime at which $D$ is not split, by \cref{weil-end-aut:prop:ram}, is the characteristic:
 in general, when the endomorphism algebra of an elliptic curve in characteristic $p$ is a
 quaternion algebra, it is the one over $\Q$ ramified exactly at $p$ and $\infty$
 \cite{Silverman09}*{Theorem~V.3.1}, \cite{Voight21}*{Theorem~42.1.9}.
@@ -2668,7 +2672,7 @@ Discriminant(O0);                        // 12
 O  := QuaternionOrder([D!1, ii, (1+jj)/2, (ii+ii*jj)/2]);
 Discriminant(O), IsMaximal(O);           // 3 true
 \end{magma}
-        \mg{QuaternionOrder} takes a $\Z$-basis and \mg{Discriminant} of an order is its
+        The function \mg{QuaternionOrder} takes a $\Z$-basis and \mg{Discriminant} of an order is its
         reduced discriminant, so the two lists above are the $\Z$-bases of
         $\mathcal{O}_0$ and $\mathcal{O}$. Do not reach for \mg{Index} to
         compare the two orders: \Magma\ has no index for quaternion orders, and answers
@@ -2710,7 +2714,7 @@ check the products of $i$ and $\frac{1+\Frob}{2}$, and
 To see that $\mathcal{O}$ is maximal, compute reduced discriminants, starting with the obvious
 suborder $\mathcal{O}_0 \coloneqq \Z + \Z i + \Z \Frob + \Z i\Frob$. Its reduced trace form
 $\bigl(\trd(\alpha_k\alpha_l)\bigr)$ in the basis $1, i, \Frob, i\Frob$ is diagonal, because
-distinct basis products have reduced trace $0$:
+distinct basis products have reduced trace $0$. Its diagonal entries are
 \[
   \trd(1) = 2, \quad \trd(i^2) = -2, \quad \trd(\Frob^2) = -6, \quad \trd\bigl((i\Frob)^2\bigr) = -6,
 \]
@@ -2739,7 +2743,7 @@ $\mathcal{O} = \End(E_{\F_9})$.
 $12/3 = 4$ is the index $[\mathcal{O} : \mathcal{O}_0]$ computed above from the change
 of basis, so the two routes agree.
 \begin{solremark}
-Note that \mg{IsMaximal} is not telling us anything the discriminant did not: by
+The output of \mg{IsMaximal} adds nothing to the discriminant: by
 \cref{weil-end-aut:thm:maximal} maximality \emph{is} the statement $\discrd = 3$.
 
 A closing word on scope: when the endomorphism ring of a curve over $\Fbar_p$ is
@@ -2754,7 +2758,7 @@ $\infty$ \cite{Voight21}*{Theorem~42.1.9}.
 
 \begin{wswarning}[$\F_9$ does not come with $i$]
 \label{weil-end-aut:warn:gf9}
-\mg{GF(9)} does \emph{not} come with $i$. \Magma's default generator of $\F_9$ is a root
+The field \mg{GF(9)} does \emph{not} come with $i$. \Magma's default generator of $\F_9$ is a root
 of the Conway polynomial $x^2 + 2x + 2$, so writing \mg{F9<i> := GF(9)} gives an $i$
 with $i^2 = i + 1$, not $i^2 = -1$, and every check in \cref{weil-end-aut:prob:end} would silently
 fail. Construct the square root of $-1$ explicitly, and confirm it: \mg{MinimalPolynomial}
@@ -2772,10 +2776,11 @@ $a_1, a_2, a_3, a_4, a_6$.
 
 \begin{wsdefinition}[Changes of variables]
 \label{weil-end-aut:def:cov}
-A \defi{change of variables} preserving a Weierstrass equation is a substitution
+A \defi{change of variables} preserving a Weierstrass equation is a substitution, with
+$u \in \kbar^\times$ and $r, s, t \in \kbar$,
 \begin{equation}
 \label{weil-end-aut:eq:cov}
-  x = u^2x' + r, \qquad y = u^3y' + u^2sx' + t, \qquad u \in \kbar^\times,\ r, s, t \in \kbar.
+  x = u^2x' + r, \qquad y = u^3y' + u^2sx' + t .
 \end{equation}
 For such $u, r, s, t$ we write
 \[
@@ -2841,7 +2846,7 @@ As in \cref{weil-end-aut:prob:end}, each part pairs a hand computation with a ch
 \Magma. Here the machine is best at naming the group, which is the trickiest
 thing to do by hand.
 \begin{enumerate}
-  \item\label{weil-end-aut:it:aut-j} Let $\Char k = 3$. Show that every short Weierstrass equation
+  \item\label{weil-end-aut:it:aut-j} Suppose that $\Char k = 3$. Show that every short Weierstrass equation
         $y^2 = x^3 + Ax + B$ has $j = 0$, and explain why a curve with $j \neq 0$ in
         characteristic $3$ needs an $a_2x^2$ term. So the case
         ``$j = 0 = 1728$, $\Char k = 3$'' of \cref{weil-end-aut:thm:aut} is exactly the
@@ -2875,7 +2880,7 @@ and non-singularity is just $A \neq 0$ --- $B$ is unconstrained, which is why it
 that comes back says that every short Weierstrass curve over $\F_3$ has $j = 0$, while
 $y^2 = x^3 + x^2 - 1$, which has an $a_2$ term, has $j = 1 \neq 0$.
 \end{solution}
-  \item\label{weil-end-aut:it:aut-three-count} Let $\Char k = 3$ and $E\colon y^2 = x^3 - x$. Using
+  \item\label{weil-end-aut:it:aut-three-count} Suppose that $\Char k = 3$, and let $E$ be the curve $y^2 = x^3 - x$. Using
         \eqref{weil-end-aut:eq:cov-coeffs}, show first that $s = t = 0$, and then that
         \eqref{weil-end-aut:eq:cov} is an automorphism of $E$ if and only if
         \[
@@ -2907,7 +2912,7 @@ The first is automatic---this is where $r$ becomes free, because $3r = 0$ in
 characteristic $3$. If $\Char k \neq 2, 3$, the same equation would read $3r = 0$ with
 $3$ invertible, forcing $r = 0$, and only $u$ would survive: that is exactly why
 $\Aut(E_{\kbar}) \cong \mu_n(\kbar)$ away from $2$ and $3$. Requiring $a_4' = A$ gives
-$A/u^4 = A$, so $u^4 = 1$ as $A \neq 0$. Requiring $a_6' = B$ gives
+$A/u^4 = A$, so $u^4 = 1$, since $A \neq 0$. Requiring $a_6' = B$ gives
 $r^3 + Ar + B = u^6B$, which for $A = -1$, $B = 0$ is $r^3 - r = 0$, i.e.~$r \in \F_3$.
 So there are $4$ choices of $u$ (namely $\mu_4(\Fbar_3) = \brk{\pm 1, \pm i} \subseteq \F_9^\times$,
 using $i$ from \cref{weil-end-aut:prob:end}\ref{weil-end-aut:it:end-i}) and $3$ of $r$: twelve in all, and since
@@ -2921,13 +2926,13 @@ the precise sense in which all twelve are already defined over $\F_9$.
 \end{solution}
   \item\label{weil-end-aut:it:aut-three-group} Write $\varphi_{u,r} \coloneqq \Psi_{u,r,0,0}$, so that
         $\varphi_{u,r}(x, y) = (u^2x + r, u^3y)$.
-        Compute $\varphi_{u',r'} \circ \varphi_{u,r}$ and deduce
+        Compute $\varphi_{u',r'} \circ \varphi_{u,r}$. Let $\Z/4\Z = \mu_4(\Fbar_3)$, the
+        group of the $u$, act on $\Z/3\Z = \F_3$, the group of translations $r$, by
+        $r \mapsto u^2r$, and deduce
         \[
-          \Aut(E_{\Fbar_3}) \cong \Z/3\Z \rtimes \Z/4\Z ,
+          \Aut(E_{\Fbar_3}) \cong \Z/3\Z \rtimes \Z/4\Z .
         \]
-        where $\Z/3\Z = \F_3$ is the group of translations $r$, where
-        $\Z/4\Z = \mu_4(\Fbar_3)$ is the group of the $u$, and where $u$ acts on $r$ by
-        $r \mapsto u^2r$. Since $u^4 = 1$ forces $u^2 = \pm 1$, that action is not
+        Since $u^4 = 1$ forces $u^2 = \pm 1$, that action is not
         faithful: it factors through the squaring map
         $\mu_4(\Fbar_3) \twoheadrightarrow \brk{\pm 1} = \Aut(\Z/3\Z)$, so $\pm 1$ act trivially
         and $\pm i$ act by $r \mapsto -r$. Show this group is non-abelian with a
@@ -2951,12 +2956,12 @@ Directly,
   \varphi_{u',r'}\bigl(\varphi_{u,r}(x,y)\bigr) = \varphi_{u',r'}(u^2x + r,\, u^3y)
   = \bigl(u'^2u^2x + u'^2r + r',\, u'^3u^3y\bigr) = \varphi_{u'u,\; u'^2r + r'}(x, y),
 \]
-so the composition law is $(u', r') \cdot (u, r) = (u'u,\, u'^2r + r')$. This is the
-semidirect product $\F_3 \rtimes \mu_4(\Fbar_3) \cong \Z/3\Z \rtimes \Z/4\Z$, where $\mu_4(\Fbar_3)$ acts on
-$r \in \F_3$ by multiplication by $u^2$. Since $u^4 = 1$ we have $u^2 = \pm 1$, so the
+so the composition law is $(u', r') \cdot (u, r) = (u'u,\, u'^2r + r')$. Let
+$\mu_4(\Fbar_3)$ act on $\F_3$ by $r \mapsto u^2r$. Then this is the
+semidirect product $\F_3 \rtimes \mu_4(\Fbar_3) \cong \Z/3\Z \rtimes \Z/4\Z$. Since $u^4 = 1$ we have $u^2 = \pm 1$, so the
 action is through the quotient $\mu_4(\Fbar_3) \to \brk{\pm 1} = \Aut(\Z/3\Z)$. For the
 involutions: $(u,r)^2 = (u^2,\, u^2r + r)$, which is the identity if and only if
-$u^2 = 1$ and $(u^2 + 1)r = 2r = 0$, hence $r = 0$ because $2$ is invertible. So the
+$u^2 = 1$ and $(u^2 + 1)r = 2r = 0$. Hence $r = 0$, because $2$ is invertible. So the
 elements of order dividing $2$ are $(\pm 1, 0)$, and the unique involution is
 $\varphi_{-1,0}(x,y) = (x, -y) = [-1]$. The group is not cyclic, being non-abelian
 ($\mu_4(\Fbar_3)$ acts non-trivially on $\F_3$). Its unique involution rules out $D_6$, which
@@ -2965,7 +2970,7 @@ $\mathrm{Dic}_3 = \Z/3\Z \rtimes \Z/4\Z$. \Magma's label \mg{<12, 1>} is that gr
 and its multiset of element orders shows a single element of order $2$, against seven
 in $D_6$ and three in $A_4$: the counting argument above, in one line.
 \end{solution}
-  \item\label{weil-end-aut:it:aut-two-count} Let $\Char k = 2$ and $E\colon y^2 + y = x^3$. Using
+  \item\label{weil-end-aut:it:aut-two-count} Suppose that $\Char k = 2$, and let $E$ be the curve $y^2 + y = x^3$. Using
         \eqref{weil-end-aut:eq:cov-coeffs}, show that $a_1' = a_1$ automatically, that $a_2' = 0$
         forces $r = s^2$, and then that \eqref{weil-end-aut:eq:cov} is an automorphism if and only if
         \[
@@ -3027,7 +3032,7 @@ automorphism group is visible over the prime field.
         \]
         so $\varphi_\omega$ normalizes $Q_8$, fixes its center
         $\langle \psi_{0,1} \rangle$, and cycles the three pairs $\pm i, \pm j, \pm k$
-        --- the order-$3$ automorphism of $Q_8$. Since
+        --- an automorphism of order $3$ of $Q_8$. Since
         $\langle \varphi_\omega \rangle \cap Q_8 = 1$, conclude that
         \[
           \Aut(E_{\Fbar_2}) \cong Q_8 \rtimes \Z/3\Z \cong \SL_2(\F_3) .
@@ -3039,7 +3044,7 @@ IdentifyGroup(G2), GroupName(G2);        // <24, 3>  SL(2,3)
 {* Order(g) : g in G2 *};                // {* 1, 2, 3^^8, 4^^6, 6^^8 *}
 \end{magma}
         Exactly one element of order $2$ again. Explain why that alone pins down $Q_8$
-        among the groups of order $8$, and why it does \emph{not} by itself pin down
+        among the non-abelian groups of order $8$, and why it does \emph{not} by itself pin down
         $\SL_2(\F_3)$ among the groups of order $24$ --- what extra fact did you use?
 \begin{solution}
 \ans{$\SL_2(\F_3)$. The extra fact is a normal $Q_8$ on which $\Z/3\Z$ acts faithfully.}
@@ -3066,12 +3071,13 @@ is $(x,y) \mapsto (\omega x, y)$ because $\omega^{-2} = \omega$, so
 \]
 using $\omega^3 = 1$ and $\omega^2s^2 = (\omega s)^2$. So conjugation by $\varphi_\omega$
 multiplies $s$ by $\omega$: it fixes $\psi_{0,0}$ and $\psi_{0,1}$, the center of $Q_8$,
-and cycles the three pairs $\pm i, \pm j, \pm k$, which is the order-$3$ automorphism of
-$Q_8$. As $\langle \varphi_\omega \rangle \cap Q_8 = 1$, we get
+and cycles the three pairs $\pm i, \pm j, \pm k$, which is an automorphism of order $3$ of
+$Q_8$. Since $\langle \varphi_\omega \rangle \cap Q_8 = 1$, we get
 $\Aut(E_{\Fbar_2}) = Q_8 \rtimes \Z/3\Z$, a group of order $24$ with a normal $Q_8$ on
 which $\Z/3\Z$ acts faithfully. That is $\SL_2(\F_3)$, the binary tetrahedral group.
 \Magma's label \mg{<24, 3>} is $\SL_2(\F_3)$, as computed by hand. As to the question
-in the part: among groups of order $8$ a unique involution characterizes $Q_8$, but
+in the part: among non-abelian groups of order $8$ a unique involution characterizes $Q_8$
+($\Z/8\Z$ also has only one), but
 among groups of order $24$ it does not --- the dicyclic group of order $24$ also has
 one --- and what settled $\SL_2(\F_3)$ was the normal $Q_8$ with $\Z/3\Z$ acting
 faithfully on it.
@@ -3092,7 +3098,8 @@ $\Z + \Z i + \Z j + \Z\frac{1 + i + j + ij}{2}$ in $(-1,-1 \mid \Q)$
 \cite{Voight21}*{\S 11.1}, whose unit group is the binary tetrahedral group of order
 $24$ of \cref{weil-end-aut:prob:aut}\ref{weil-end-aut:it:aut-two-group}. This explains the shape of \cref{weil-end-aut:thm:aut}: when
 $\End(E_{\kbar})$ is commutative it is $\Z$ or an imaginary quadratic order, whose unit
-groups are the cyclic groups of orders $2$, $4$ and $6$, giving its first three lines, while a non-commutative $\End(E_{\kbar})$ is a quaternion order, and
+groups are the cyclic groups of orders $2$, $4$ and $6$, giving its first three lines. A
+non-commutative $\End(E_{\kbar})$ is a quaternion order, and
 its unit group need not be, and here is not, cyclic.
 
 Both counts can be recovered from the orders alone, with no elliptic curve anywhere in
@@ -3152,11 +3159,11 @@ $[2]\colon E \to E$ is multiplication by $2$, then
 \begin{enumerate}
   \item\label{diffs-dual-tate:it:omega-gm} Rewrite $\omega_{\Gm}$ in the coordinate $s \coloneqq 1/t$ near $\infty$, and
         compute $\div(\omega_{\Gm})$ on $\PP^1_k$. Compute $[m]^*\omega_{\Gm}$ for
-        $[m](t) = t^m$, $m \in \Z$.
+        each $m \in \Z$, with $[m](t) = t^m$.
 \begin{solution}
 \ans{$\omega_{\Gm} = -\dd s/s$, $\div(\omega_{\Gm}) = -(0) - (\infty)$ and
 $[m]^*\omega_{\Gm} = m\,\omega_{\Gm}$.}
-$t = 1/s$ gives $\dd t = -\dd s/s^2$, so $\omega_{\Gm} = -\dd s/s$. Hence
+Substituting $t = 1/s$ gives $\dd t = -\dd s/s^2$, so $\omega_{\Gm} = -\dd s/s$. Hence
 $\omega_{\Gm}$ has simple poles at $0$ and $\infty$, with residues $1$ and $-1$, and no
 other zeros or poles: $\div(\omega_{\Gm}) = -(0) - (\infty)$. Also
 $[m]^*\omega_{\Gm} = \dd(t^m)/t^m = m\,\omega_{\Gm}$.
@@ -3183,7 +3190,7 @@ has order $-3$, because $2 \neq 0$ in $k$. So $\ord_O \omega_E = -3 - (-3) = 0$.
         $[-1]^*\omega_{\Gm}$.
 \begin{solution}
 \ans{$[-1]^*\omega_E = -\omega_E$, and $[-1]^*\omega_{\Gm} = -\omega_{\Gm}$.}
-$[-1]^*\omega_E = \dd x/(-2y) = -\omega_E$. On $\Gm$, $[-1](t) = 1/t$ and
+Pulling back, $[-1]^*\omega_E = \dd x/(-2y) = -\omega_E$. On $\Gm$, $[-1](t) = 1/t$ and
 $[-1]^*\omega_{\Gm} = -\omega_{\Gm}$ as well.
 \end{solution}
   \item\label{diffs-dual-tate:it:omega-dup} We derive \eqref{diffs-dual-tate:eq:dup} by hand. Here $x, y \in k(E)$ are
@@ -3233,12 +3240,12 @@ $P = (x, y)$''.
         \end{enumerate}
   \item\label{diffs-dual-tate:it:omega-magma} Solve this part in \Magma, working in the function field
         $\Q(E) = \Q(x)[y]/(y^2 - x^3 + x)$. Compute $[2]^*x$ and $[2]^*y$ from the
-        function $\lambda$ of~\ref{diffs-dual-tate:it:omega-dup}, check \eqref{diffs-dual-tate:eq:dup}, and show that
+        function $\lambda$ of~\ref{diffs-dual-tate:it:omega-dup}, check \eqref{diffs-dual-tate:eq:dup}, and show that, for each $e \in \brk{0, 1, -1}$,
         \[
           [2]^*x - e = \frac{g_e(x)^2}{4(x^3 - x)}, \qquad
-          g_0 = x^2 + 1,\quad g_1 = x^2 - 2x - 1,\quad g_{-1} = x^2 + 2x - 1,
+          g_0 = x^2 + 1,\quad g_1 = x^2 - 2x - 1,\quad g_{-1} = x^2 + 2x - 1.
         \]
-        for $e \in \brk{0, 1, -1}$. Show that
+        Show that
         $[2]^*y = \pm (x^2 + 1)(x^4 - 6x^2 + 1)/(8y^3)$ and
         $[2]^*\omega_E = \pm 2\omega_E$. Which sign is the correct one?
 \begin{solution}
@@ -3310,7 +3317,7 @@ differential of $E_i$. Consider the maps
 \]
 The maps $\varphi$ and $\psi$ are special cases of
 \cite{Silverman09}*{Example~III.4.5}, which treats $y^2 = x^3 + ax^2 + bx$ in general,
-so they are isogenies. Also $\iota$ is an isomorphism. That example computes the kernels
+so they are isogenies. Also $\iota$ is an isomorphism, with inverse $(x_1, y_1) \mapsto (4x_1, 8y_1)$. That example computes the kernels
 and the dual, but not the constants $c_\alpha$ of \cref{diffs-dual-tate:def:c}: that is
 part~\ref{diffs-dual-tate:it:dual-c-phi} of \cref{diffs-dual-tate:prob:dual}.
 
@@ -3341,7 +3348,8 @@ $\varphi$ vanish. Next,
   y_1 = \frac{x_1^2\,\varphi^*y_2}{x_1^2 + 1}, \qquad x_1^2 - (\varphi^*x_2)x_1 - 1 = 0,
 \]
 so $k(E_1) = \varphi^*k(E_2)(x_1)$ has degree at most
-$2$ over $\varphi^*k(E_2)$. Since $\#\ker\varphi = \deg_s\varphi \leq \deg\varphi$, we get
+$2$ over $\varphi^*k(E_2)$. Since $\#\ker\varphi = \deg_s\varphi$ \cite{Silverman09}*{Theorem~III.4.10(a)} and
+$\deg_s\varphi \leq \deg\varphi$, we get
 $\deg\varphi = 2$.
 \end{solution}
   \item\label{diffs-dual-tate:it:dual-c-phi} Compute $c_\varphi$.
@@ -3361,7 +3369,7 @@ would give $c_\varphi = -1$.
         $c_\psi$ and $c_\iota$.
 \begin{solution}
 \ans{$c_\psi = 1$ and $c_\iota = 2$.}
-$\varphi$ and $\psi$ are the same construction for $y^2 = x^3 + bx$,
+The maps $\varphi$ and $\psi$ are the same construction for $y^2 = x^3 + bx$,
 with $b = -1$ and $b = 4$ respectively, and target $y^2 = x^3 - 4bx$. The computation
 of \ref{diffs-dual-tate:it:dual-phi} applies verbatim, and that of \ref{diffs-dual-tate:it:dual-c-phi} gives $c_\psi = 1$. Also
 $(y_3/8)^2 = (x_3^3 - 16x_3)/64 = (x_3/4)^3 - x_3/4$, so $\iota$ lands on $E_1$, and
@@ -3383,9 +3391,13 @@ We have $\psi^*x_3 = y_2^2/x_2^2 = x_2 + 4/x_2$ and $\iota^*x_1 = x_3/4$, so
   = \frac{1}{4}\paren{\frac{x_1^2 - 1}{x_1} + \frac{4x_1}{x_1^2 - 1}}
   = \frac{(x_1^2 + 1)^2}{4(x_1^3 - x_1)},
 \]
-which is $[2]^*x_1$ by \eqref{diffs-dual-tate:eq:dup}. Two isogenies with the same pullback of $x_1$
-agree up to sign. Now $c_{\iota\circ\psi\circ\varphi} = 2 \cdot 1 \cdot 1 = 2 = c_{[2]}$ by \cref{diffs-dual-tate:prob:omega}\ref{diffs-dual-tate:it:omega-magma},
-while $c_{[-2]} = -2 \neq 2$. So $\iota\circ\psi\circ\varphi = [2]$, and by uniqueness of
+which is $[2]^*x_1$ by \eqref{diffs-dual-tate:eq:dup}. Two isogenies $\alpha, \beta\colon E_1 \to E_1$ with
+$\alpha^*x_1 = \beta^*x_1$ agree up to sign: for every $P \in E_1(\kbar)$, we have
+$\alpha(P) = \pm\beta(P)$, so one of $\alpha - \beta$ and $\alpha + \beta$ has infinite
+kernel, hence is zero. Since pullbacks compose,
+$c_{\iota\circ\psi\circ\varphi} = c_\varphi c_\psi c_\iota$, and this is
+$1 \cdot 1 \cdot 2 = 2$ by \ref{diffs-dual-tate:it:dual-c-phi} and \ref{diffs-dual-tate:it:dual-psi-iota}. By
+\cref{diffs-dual-tate:prob:omega}\ref{diffs-dual-tate:it:omega-magma}, $c_{[2]} = 2$, while $c_{[-2]} = -2 \neq 2$. So $\iota\circ\psi\circ\varphi = [2]$, and by uniqueness of
 the dual, $\hat\varphi = \iota\circ\psi$, with $c_{\hat\varphi} = 2$ and
 $c_\varphi c_{\hat\varphi} = 2 = \deg\varphi$. Finally
 $\ker\hat\varphi = \ker\psi = \brk{O_2, (0, 0)} = \varphi(E_1[2](\kbar))$ by \ref{diffs-dual-tate:it:dual-phi}.
@@ -3394,7 +3406,7 @@ $\ker\hat\varphi = \ker\psi = \brk{O_2, (0, 0)} = \varphi(E_1[2](\kbar))$ by \re
         does it have a dual?
 \begin{solution}
 \ans{Yes, $[2]$ and $[-2]$. Their only candidate duals, $[\pm 1]$, have degree $1$.}
-The endomorphisms of $\Gm$ are the maps $[m](t) = t^m$, $m \in \Z$, and
+The endomorphisms of $\Gm$ are the maps $[m]$, for $m \in \Z$, given by $[m](t) = t^m$, and
 $\deg[m] = \lvert m\rvert$, so the isogenies $\Gm \to \Gm$ of degree $2$ are $[2]$ and
 $[-2]$, both with kernel $\mu_2(\kbar) = \brk{\pm 1}$. In the sense of the defining
 identity $\hat\alpha \circ \alpha = [\deg\alpha]$, each has a unique dual: $[n]\circ[\pm 2] = [2]$
@@ -3486,7 +3498,7 @@ By \ref{diffs-dual-tate:it:tate-e4}, $x([2]P_2) = 0$ and $x([2]Q_2) = 1$, and a 
 $E(\Qbar)$ with $x$-coordinate $0$ or $1$ has $y$-coordinate $0$.
 If $[a]P_2 + [b]Q_2 = O$, doubling gives $[a](0,0) + [b](1,0) = O$, so $a = 2a'$ and
 $b = 2b'$ are even. Then $[a'](0,0) + [b'](1,0) = O$ makes $a', b'$ even too. So
-$(\Z/4\Z)^2 \to E[4](\Qbar)$, $(a, b) \mapsto [a]P_2 + [b]Q_2$, is injective, hence bijective.
+$(\Z/4\Z)^2 \to E[4](\Qbar)$, $(a, b) \mapsto [a]P_2 + [b]Q_2$, is injective, hence bijective, since both sides have $16$ elements by \ref{diffs-dual-tate:it:tate-e4}.
 Every point of $E[4](\Qbar)$ thus lies in $E(\Q(i, \sqrt2))$, and $\Q(i, \sqrt2) = \Q(\zeta_8)$, since
 $\zeta_8 = (1 + i)/\sqrt2$. This is exactly $\Q(\mu_8(\Qbar))$. Writing $\Q(E[4](\Qbar))$
 for the field generated by the coordinates of the points of $E[4](\Qbar)$, \cref{diffs-dual-tate:prop:weil}
@@ -3521,8 +3533,8 @@ and by \ref{diffs-dual-tate:it:tate-gm}, $\sigma$ acts on $\mu_4(\Qbar)$ by the 
 no accident: by \cref{diffs-dual-tate:prop:weil}, $e_4(P_2, Q_2)$ is a primitive fourth root of unity and
 $\sigma\bigl(e_4(P_2, Q_2)\bigr) = e_4(P_2, Q_2)^{\det} = e_4(P_2, Q_2)^3$.
 \end{solution}
-  \item\label{diffs-dual-tate:it:tate-module} Let $(P_n)_n$ and $(Q_n)_n$ be compatible sequences, $[2]P_{n+1} = P_n$ and
-        $[2]Q_{n+1} = Q_n$, starting with $P_1 = (0,0)$, $Q_1 = (1,0)$ and $P_2$, $Q_2$ as
+  \item\label{diffs-dual-tate:it:tate-module} Let $(P_n)_n$ and $(Q_n)_n$ be sequences with $[2]P_{n+1} = P_n$ and
+        $[2]Q_{n+1} = Q_n$ for all $n \geq 1$, starting with $P_1 = (0,0)$, $Q_1 = (1,0)$ and $P_2$, $Q_2$ as
         above. Explain why they form a $\Z_2$-basis of $T_2(E)$, and compare with
         \ref{diffs-dual-tate:it:tate-gm}.
 \begin{solution}
@@ -3530,7 +3542,7 @@ The map $(\Z/2^n\Z)^2 \to E[2^n](\Qbar)$, $(a, b) \mapsto [a]P_n + [b]Q_n$, is a
 for every $n$. It is injective by the argument of \ref{diffs-dual-tate:it:tate-basis}, by induction on
 $n$: if $[a]P_n + [b]Q_n = O$, doubling gives $[a]P_{n-1} + [b]Q_{n-1} = O$, so
 $a = 2^{n-1}a'$ and $b = 2^{n-1}b'$ by induction. Then $[a']P_1 + [b']Q_1 = O$ makes
-$a', b'$ even. It is surjective because $\#E[2^n](\Qbar) = 4^n$, as
+$a', b'$ even. It is surjective because $\#E[2^n](\Qbar) = 4^n$, since
 $E[2^n](\Qbar) \cong (\Z/2^n\Z)^2$ \cite{Silverman09}*{Corollary~III.6.4}. For $n = 2$
 this is the count of \ref{diffs-dual-tate:it:tate-e4}. These isomorphisms are compatible
 with reduction on the left and $[2]$ on the right. Passing to the limit,
@@ -3657,7 +3669,7 @@ If you have no local installation, every block below runs in the free
   \item The integers
         \[
           a \coloneqq q + 1 - \#E(\F_q), \qquad a_n \coloneqq q^n + 1 - \#E(\F_{q^n})
-          \quad (n \geq 1), \qquad a_0 \coloneqq 2,
+          \quad \text{for every } n \geq 1, \qquad a_0 \coloneqq 2,
         \]
         so that $a_1 = a$.
   \item For a prime $\ell \neq p$, the Tate module
@@ -3704,7 +3716,7 @@ $\F_q$-embedding $\F_q(P) \hookrightarrow \Fbar_q$, and there are $\deg P$ of th
 
 \begin{problem}[The Euler product]
 \label{zeta:prob:euler}
-For $d \geq 1$, let $N_d$
+For every $d \geq 1$, let $N_d$
 be the number of closed points of $C$ of degree $d$.
 \begin{enumerate}
   \item\label{zeta:it:euler-orbit} Show that a point of $C(\Fbar_q)$ lies in $C(\F_{q^n})$ if
@@ -3717,9 +3729,9 @@ $\sigma^n(Q) = [x_0^{q^n} : \cdots : x_N^{q^n}]$, again with $i$-th coordinate $
 $\sigma^n(Q) = Q$ if and only if every $x_j$ lies in $\F_{q^n}$, the fixed field of
 $\sigma^n$, that is, $Q \in C(\F_{q^n})$. The coordinates of $Q$ lie in some finite field
 $\F_{q^m}$, so the action of $\Gal_{\F_q}$ on the orbit of $Q$ factors through
-$\Gal(\F_{q^m}/\F_q)$, which is generated by the image of $\sigma$. Hence the orbit is
-$\brk{Q, \sigma(Q), \dots, \sigma^{e-1}(Q)}$, where $\sigma^e$ generates the stabilizer of $Q$
-in $\langle\sigma\rangle$, and it has $e$ elements. So $e = d$. Thus $\sigma^n(Q) = Q$ if and
+$\Gal(\F_{q^m}/\F_q)$, which is generated by the image of $\sigma$. Let $\sigma^e$ generate
+the stabilizer of $Q$ in $\langle\sigma\rangle$. The orbit is therefore
+$\brk{Q, \sigma(Q), \dots, \sigma^{e-1}(Q)}$, and it has $e$ elements. So $e = d$. Thus $\sigma^n(Q) = Q$ if and
 only if $d \mid n$, and since $\langle\sigma\rangle$ is abelian, every element of the orbit
 has the same stabilizer.
 \end{solution}
@@ -3756,9 +3768,8 @@ and using $-\log(1 - x) = \sum_{k \geq 1} x^k/k$,
 with $n = dk$, so that $1/k = d/n$. Exponentiating gives the claim, and the product has
 coefficients in $\Z$ and constant term $1$.
 \end{solution}
-  \item\label{zeta:it:euler-mobius} Invert \ref{zeta:it:euler-count}: show that
-        $N_d = \frac1d \sum_{e \mid d} \mu(d/e)\,\#C(\F_{q^e})$, where $\mu$ is the Möbius
-        function. So the numbers of rational points over the extensions of $\F_q$ and the
+  \item\label{zeta:it:euler-mobius} Invert \ref{zeta:it:euler-count}: with $\mu$ the Möbius function, show that
+        $N_d = \frac1d \sum_{e \mid d} \mu(d/e)\,\#C(\F_{q^e})$. So the numbers of rational points over the extensions of $\F_q$ and the
         numbers of closed points of each degree determine each other.
 \begin{solution}
 Put $f(n) = \#C(\F_{q^n})$ and $g(d) = dN_d$. Then
@@ -3774,7 +3785,7 @@ $g(d) = \sum_{e \mid d}\mu(d/e)f(e)$.
         of degree $2$ over $\F_2$, and which are they?
 \begin{solution}
 \ans{One: $t^2 + t + 1$.}
-$\#\PP^1(\F_{q^n}) = q^n + 1$, so
+Since $\#\PP^1(\F_{q^n}) = q^n + 1$, we have
 \[
 \log Z(\PP^1/\F_q; T) = \sum_n (1 + q^n)T^n/n = -\log(1 - T) - \log(1 - qT).
 \]
@@ -3847,17 +3858,17 @@ rule,
   h' = \frac{f'g - fg'}{g^2} = h\Bigl(\frac{f'}{f} - \frac{g'}{g}\Bigr) = 0 .
 \]
 Writing $h = \sum_n h_nT^n$, this says $nh_n = 0$ for every $n \geq 1$. Since $K$ has
-characteristic $0$, $n$ is invertible in $K$, so $h_n = 0$ for $n \geq 1$, and
+characteristic $0$, $n$ is invertible in $K$, so $h_n = 0$ for all $n \geq 1$, and
 $h = h_0 = 1$. This is the only use of characteristic $0$, and it is essential: in
-characteristic $p$, $f = 1 + T^p$ and $g = 1$ have $f' = pT^{p-1} = 0 = g'$, so both
+characteristic $p$, the series $f \coloneqq 1 + T^p$ and $g \coloneqq 1$ have $f' = pT^{p-1} = 0 = g'$, so both
 logarithmic derivatives vanish, but $f \neq g$.
 \end{solution}
   \item\label{zeta:it:tracedet-logder} Show that both sides of \eqref{zeta:eq:tracedet} lie in
         $1 + TK[[T]]$, compute their logarithmic derivatives, and conclude with
-        \ref{zeta:it:tracedet-lemma}.\hint{for $M(T)$ an invertible matrix over
+        \ref{zeta:it:tracedet-lemma}.\hint{for every invertible matrix $M(T)$ over
         $K[[T]]$, $\frac{d}{dT}\det M(T) = \det M(T)\,\tr\bigl(M(T)^{-1}M'(T)\bigr)$.}
 \begin{solution}
-For $F \in TK[[T]]$, $\exp F$ has constant term $1$, and the
+For every $F \in TK[[T]]$, the series $\exp F$ has constant term $1$, and the
 chain rule gives $(\exp F)' = F'\exp F$. So the left side lies in $1 + TK[[T]]$, with
 logarithmic derivative $\sum_{n \geq 1}\tr(A^n)T^{n-1}$. The right side has constant term
 $1/\det(1) = 1$. The matrix $M(T) = 1 - AT$ is invertible over $K[[T]]$, with inverse
@@ -3874,8 +3885,9 @@ The two agree, so the two sides are equal by \ref{zeta:it:tracedet-lemma}.
         $1 \times 1$ matrix $A = (\lambda)$, and prove that case with
         \ref{zeta:it:tracedet-lemma}, applied over $\bar K$.
 \begin{solution}
-Over $\bar K$, $A = BUB^{-1}$ with $U$ upper triangular, with
-diagonal entries the eigenvalues $\lambda_1, \dots, \lambda_m$ of $A$. Then $A^n = BU^nB^{-1}$,
+Over $\bar K$, there are an invertible $B$ and an upper triangular $U$, with
+diagonal entries the eigenvalues $\lambda_1, \dots, \lambda_m$ of $A$, such that
+$A = BUB^{-1}$. Then $A^n = BU^nB^{-1}$,
 and $U^n$ is upper triangular with diagonal entries $\lambda_i^n$, so
 $\tr(A^n) = \sum_i\lambda_i^n$. Likewise $1 - AT = B(1 - UT)B^{-1}$, so
 $\det(1 - AT) = \prod_i(1 - \lambda_iT)$. Since $\exp(F + G) = \exp F\exp G$, both sides
@@ -3909,13 +3921,13 @@ The endomorphism $1 - \Frob$ is separable.
 
 \begin{wstheorem}[{Kernels of separable isogenies \cite{Silverman09}*{Theorem~III.4.10(c)}}]
 \label{zeta:thm:ker}
-A nonzero separable isogeny $\psi$ satisfies
-$\#\ker\psi = \deg\psi$, where $\ker \psi$ is taken in $E(\Fbar_q)$.
+Let $\psi$ be a nonzero separable isogeny, with kernel $\ker\psi$ taken in $E(\Fbar_q)$.
+Then $\#\ker\psi = \deg\psi$.
 \end{wstheorem}
 
 \begin{wsproposition}[{Determinant and trace on $T_\ell(E)$ \cite{Silverman09}*{Proposition~III.8.6}}]
 \label{zeta:prop:trace}
-For $\psi \in \End(E)$,
+For every $\psi \in \End(E)$,
 $\det \psi_\ell = \deg\psi$ and $\tr\psi_\ell = 1 + \deg\psi - \deg(1 - \psi)$.
 \end{wsproposition}
 
@@ -3933,7 +3945,7 @@ homomorphism $\End(E) \to \End\bigl(T_\ell(E)\bigr)$.
         $\Frob$-orbits of size $d$ in $E(\Fbar_q)$, and that
         $E(\F_{q^n}) = \ker(1 - \Frob^n)$.
 \begin{solution}
-For $Q = (x_0, y_0)$ with $x_0, y_0 \in \Fbar_q$,
+For every $Q = (x_0, y_0)$ with $x_0, y_0 \in \Fbar_q$,
 $\Frob(Q) = (x_0^q, y_0^q) = \sigma(Q)$, and both fix $O$. So the
 $\Gal_{\F_q}$-orbits are the $\Frob$-orbits (\cref{zeta:prob:euler}\ref{zeta:it:euler-orbit}: the
 orbit of $Q$ is $\brk{Q, \sigma(Q), \sigma^2(Q), \dots}$), and \cref{zeta:prop:closed}
@@ -3950,7 +3962,7 @@ $\Frob^n(Q) = \sigma^n(Q) = Q$, that is, $Q \in \ker(1 - \Frob^n)$.
         Where does the argument use that $1 - \Frob^n$ is separable?
 \begin{solution}
 \ans{In $\#\ker(1 - \Frob^n) = \deg(1 - \Frob^n)$.}
-$\Frob^n(x, y) = (x^{q^n}, y^{q^n})$, and $E$ is defined over $\F_{q^n}$. So
+The map $\Frob^n$ is $(x, y) \mapsto (x^{q^n}, y^{q^n})$, and $E$ is defined over $\F_{q^n}$. So
 \cref{zeta:cor:sep}, applied to $E$ over $\F_{q^n}$, says that $1 - \Frob^n$ is separable. It
 is nonzero, since its kernel $E(\F_{q^n})$ is finite while $E(\Fbar_q)$ is infinite. By
 \cref{zeta:thm:ker} and \ref{zeta:it:zeta-frob},
@@ -3996,7 +4008,7 @@ using \cref{zeta:prob:tracedet} over $K = \Q_\ell$ for the last factor. By
         $Z\bigl(E/\F_q; 1/(qT)\bigr) = Z(E/\F_q; T)$ of \cref{zeta:rem:weil}.
 \begin{solution}
 Substituting $T \mapsto 1/(qT)$ and multiplying numerator and
-denominator by $qT^2$:
+denominator by $qT^2$ gives
 \[
   \frac{1 - a/(qT) + 1/(qT^2)}{\bigl(1 - 1/(qT)\bigr)\bigl(1 - 1/T\bigr)}
   = \frac{qT^2 - aT + 1}{(qT - 1)(T - 1)} = Z(E/\F_q; T),
@@ -4011,7 +4023,7 @@ which is \cref{zeta:rem:weil}\ref{zeta:it:weil-fe} with $g = 1$.
 Let $\alpha, \beta \in \C$ be the roots of $T^2 - aT + q$, so that
 $1 - aT + qT^2 = (1 - \alpha T)(1 - \beta T)$.
 \begin{enumerate}
-  \item\label{zeta:it:rh-rh} For $r, s \in \Z$ with $s \neq 0$, show that
+  \item\label{zeta:it:rh-rh} For all $r, s \in \Z$ with $s \neq 0$, show that
         $\det(r/s - \Frob_\ell) = \deg(r - s\Frob)/s^2 \geq 0$. Deduce that
         $T^2 - aT + q$ is nonnegative on $\R$, and hence that $\beta = \bar\alpha$ and
         $\lvert\alpha\rvert = \lvert\beta\rvert = \sqrt q$. This is the Riemann
@@ -4047,7 +4059,7 @@ Taking logarithmic derivatives in \cref{zeta:prob:zeta}\ref{zeta:it:zeta-rationa
 \[
 Z = \frac{(1-\alpha T)(1-\beta T)}{(1-T)(1-qT)},
 \]
-gives $\#E(\F_{q^n}) = 1 + q^n - \alpha^n - \beta^n$, that is, $a_n = \alpha^n + \beta^n$ for
+gives $\#E(\F_{q^n}) = 1 + q^n - \alpha^n - \beta^n$, that is, $a_n = \alpha^n + \beta^n$ for every
 $n \geq 1$. And $a_0 = 2 = \alpha^0 + \beta^0$. Then
 $\lvert a_n\rvert \leq \lvert\alpha\rvert^n + \lvert\beta\rvert^n = 2q^{n/2}$ by
 \ref{zeta:it:rh-rh}, and $n = 1$ is Hasse's bound.
@@ -4081,7 +4093,7 @@ $\lvert\alpha\rvert\lvert\beta\rvert = q$, both are equalities.
   \item\label{zeta:it:rec-one} Show that the single number $\#E(\F_q)$ determines
         $\#E(\F_{q^n})$ for every $n \geq 1$.
 \begin{solution}
-$\#E(\F_q)$ determines $a$, hence
+The number $\#E(\F_q)$ determines $a$, hence
 $Z(E/\F_q; T)$ by \cref{zeta:prob:zeta}\ref{zeta:it:zeta-rational}, hence every $\#E(\F_{q^n})$.
 Explicitly, it determines $\alpha$ and $\beta$, and $a_n = \alpha^n + \beta^n$ by
 \cref{zeta:prob:rh}\ref{zeta:it:rh-hasse}.
@@ -4092,7 +4104,7 @@ Explicitly, it determines $\alpha$ and $\beta$, and $a_n = \alpha^n + \beta^n$ b
         \]
         (Recall the convention $a_0 = 2$.)
 \begin{solution}
-By \cref{zeta:prob:rh}\ref{zeta:it:rh-hasse}, $a_n = \alpha^n + \beta^n$ for
+By \cref{zeta:prob:rh}\ref{zeta:it:rh-hasse}, $a_n = \alpha^n + \beta^n$ for every
 $n \geq 0$. Since $\alpha$ is a root of $T^2 - aT + q$,
 $\alpha^{n+2} = a\alpha^{n+1} - q\alpha^n$, and likewise for $\beta$. Adding,
 $a_{n+2} = a\,a_{n+1} - q\,a_n$, with $a = a_1$.
@@ -4113,8 +4125,8 @@ b[2..7] eq a;                     // true
         Check Hasse's bound for $a_6$ over $\F_{101^6}$.
 \begin{solution}
 \ans{$a_2 = -193$. Hasse's bound holds for $a_6$.}
-$a_2 = a_1^2 - 2q = 9 - 202 = -193$, as \Magma\ says, and the recurrence reproduces all
-six traces. For $a_6$:
+The recurrence gives $a_2 = a_1^2 - 2q = 9 - 202 = -193$, as \Magma\ says, and it
+reproduces all six traces. For $a_6$:
 \[
 2\sqrt{101^6} = 2\cdot 101^3 = 2\,060\,602 \geq 1\,282\,678.
 \]
@@ -4157,7 +4169,7 @@ So $\#E(\F_4) = 4 + 1 + 3 = 8$ and
 $\#E(\F_8) = 8 + 1 - 5 = 4$. To check the first: for $x = 0$, $y^2 = 1$ gives
 $y = 1$ only. For $x \neq 0$ put $y = xz$. Dividing by $x^2$, the equation becomes
 $z^2 + z = x + x^{-2}$. For $x = 1$ the right side is $0$. For $x = \omega$ it is
-$\omega + \omega^{-2} = \omega + \omega = 0$ (as $\omega^3 = 1$). For $x = \omega^2$ it is
+$\omega + \omega^{-2} = \omega + \omega = 0$ (since $\omega^3 = 1$). For $x = \omega^2$ it is
 $\omega^2 + \omega^{-4} = \omega^2 + \omega^2 = 0$. So in each case
 $z \in \brk{0, 1}$, giving two rational points each, and
 $\#E(\F_4) = 1 + 1 + 3\cdot 2 = 8$.
@@ -4168,11 +4180,11 @@ $\#E(\F_4) = 1 + 1 + 3\cdot 2 = 8$.
         $\#E(\F_8)$ close to the edge of the Hasse interval?
 \begin{solution}
 \ans{$N_1 = 4$, $N_2 = 2$, $N_3 = 0$. So $\#E(\F_8) = 4$ is the least Hasse allows.}
-$N_1 = \#E(\F_2) = 4$, $N_2 = \frac12(8 - 4) = 2$ and
+By \cref{zeta:prob:euler}\ref{zeta:it:euler-mobius}, $N_1 = \#E(\F_2) = 4$, $N_2 = \frac12(8 - 4) = 2$ and
 $N_3 = \frac13(4 - 4) = 0$. By \cref{zeta:prob:euler}\ref{zeta:it:euler-count},
 $E(\F_8)$ is the union of the orbits of size $1$ and $3$, and there are none of size
 $3$. So $E(\F_8) = E(\F_2)$. The Hasse interval over $\F_8$ is
-$\lvert a_3\rvert \leq 2\sqrt 8 \approx 5.66$, and $a_3 = 5$ is as large as it can be:
+$\lvert a_3\rvert \leq 2\sqrt 8 \approx 5.66$, and $a_3 = 5$, the largest value it can take:
 $E(\F_8)$ is as small as an elliptic curve over $\F_8$ allows.
 \end{solution}
   \item\label{zeta:it:byhand-euler} Check the Euler product of
@@ -4188,8 +4200,8 @@ Modulo $T^3$, the factors with $\deg P \geq 3$ are $1$, so
 while $(1 + T + 2T^2)(1 + 3T + 7T^2) \equiv 1 + 4T + 12T^2$, using
 $1/\bigl((1-T)(1-2T)\bigr) = \sum_n(2^{n+1} - 1)T^n$.
 \end{solution}
-  \item\label{zeta:it:byhand-magma} Check, where \mg{Places(E, d)} lists the closed points of
-        degree $d$:
+  \item\label{zeta:it:byhand-magma} Here \mg{Places(E, d)} lists the closed points of
+        degree $d$. Run the code and check its output.
 \begin{magma}
 E := EllipticCurve([GF(2) | 1, 0, 0, 0, 1]);            // y^2 + xy = x^3 + 1
 [#ChangeRing(E, GF(2^n)) : n in [1..8]];     // [ 4, 8, 4, 16, 44, 56, 116, 288 ]
@@ -4233,8 +4245,7 @@ is an isomorphism.
 
 \begin{wscorollary}[{Isogenies form a free module \cite{Silverman09}*{Corollary~III.7.5}}]
 \label{zeta:cor:hom-free}
-The group $\Hom(E_1, E_2)$ is a free $\Z$-module of finite rank, being a subgroup of the
-free module of.
+The group $\Hom(E_1, E_2)$ is a free $\Z$-module of finite rank.
 \end{wscorollary}
 
 \begin{problem}[Isogenous curves have the same number of rational points]
@@ -4272,7 +4283,7 @@ $\ell \neq p$ and put $V_i \coloneqq T_\ell(E_i) \otimes \Q_\ell$.
         $T_\ell(E_1) \to T_\ell(E_2)$ commutes with the action of $\Gal_{\F_q}$ if and only
         if it intertwines $\Frob_{1,\ell}$ and $\Frob_{2,\ell}$.
 \begin{solution}
-For $Q \in E_i(\Fbar_q)$ we have $\sigma(Q) = \Frob_i(Q)$, as in
+For every $Q \in E_i(\Fbar_q)$ we have $\sigma(Q) = \Frob_i(Q)$, as in
 \cref{zeta:prob:zeta}\ref{zeta:it:zeta-frob}. So $\sigma$ acts on $T_\ell(E_i)$ by
 $\Frob_{i,\ell}$. A map commuting with $\Gal_{\F_q}$ therefore intertwines the Frobenius
 maps. Conversely, if $\lambda$ commutes with $\sigma$, it commutes with every element of
@@ -4305,7 +4316,7 @@ still intertwines and is nonzero.
         $\Z_\ell$-linear map $T_\ell(E_1) \to T_\ell(E_2)$ intertwines the two Frobenius
         maps.
 \begin{solution}
-Since $a^2 = 4q$ is even, so is $a$. Thus $a/2 \in \Z$, and $q = (a/2)^2$ is the square
+Since $a^2 = 4q$, the integer $a^2$ is even, so $a$ is even. Thus $a/2 \in \Z$, and $q = (a/2)^2$ is the square
 of the integer $a/2 = \pm\sqrt q$. Now
 $f(T) = (T - a/2)^2$, and by \cref{zeta:prop:trace}
 \[
@@ -4319,7 +4330,7 @@ and every $\Z_\ell$-linear map commutes with multiplication by a scalar.
 \begin{solution}
 In either case, by \ref{zeta:it:isog-galois}, there is a nonzero element
 of $\Hom_{\Gal_{\F_q}}(T_\ell(E_1), T_\ell(E_2))$, so by \cref{zeta:thm:tate}
-$\Hom(E_1, E_2) \otimes \Z_\ell \neq 0$. As $\Hom(E_1, E_2) \cong \Z^\rho$ is free
+$\Hom(E_1, E_2) \otimes \Z_\ell \neq 0$. Since $\Hom(E_1, E_2) \cong \Z^\rho$ is free
 (\cref{zeta:cor:hom-free}), $\Hom(E_1, E_2) \otimes \Z_\ell \cong \Z_\ell^\rho$, so
 $\rho \geq 1$ and there is a
 nonzero isogeny $E_1 \to E_2$ defined over $\F_q$.
@@ -4344,7 +4355,8 @@ the reduction over $\F_p$. How are the $\theta_p$ distributed in $[0, \pi]$ as $
 varies? That is the Sato--Tate conjecture. The product over the primes of good
 reduction of the factors $(1 - a_pp^{-s} + p^{1-2s})^{-1}$, the reciprocals of the
 numerators of the $\zeta$-functions of the reductions, is, up to finitely many factors, the
-$L$-function of the curve, the subject of the Birch and Swinnerton-Dyer conjecture.
+$L$-function of the curve. That $L$-function is the subject of the Birch and
+Swinnerton-Dyer conjecture.
 
 \bigskip
 
@@ -4373,7 +4385,7 @@ If you have no local installation, every block below runs in the free
 \begin{itemize}
   \item A power $q = p^e$ of a prime $p$.
   \item The $p^r$-power Frobenius morphism $\Frob^r\colon C \to C^{(p^r)}$ of a curve $C$
-        over a field of characteristic $p$, for $r \geq 1$, which raises coordinates to
+        over a field of characteristic $p$, for each $r \geq 1$, which raises coordinates to
         the $p^r$-th power. For an elliptic curve $E$, its dual isogeny
         $\Versch^r\colon E^{(p^r)} \to E$ is the Verschiebung.
   \item The $q$-power Frobenius \emph{endomorphism} of an elliptic curve $E$ over $\F_q$.
@@ -4384,7 +4396,7 @@ If you have no local installation, every block below runs in the free
         is an endomorphism of $E$, with dual $\Versch^e \in \End(E)$. Here $\End(E)$
         consists of the endomorphisms defined over $\F_q$.
   \item The group $E[m](\Fbar_q)$ of $m$-torsion points of $E$ with coordinates in
-        $\Fbar_q$, for $m \geq 1$.
+        $\Fbar_q$, for each $m \geq 1$.
   \item The \defi{supersingular} elliptic curves $E$ over $\F_q$: those with
         $E[p^r](\Fbar_q) = 0$ for one, equivalently every, $r \geq 1$
         \cite{Silverman09}*{Theorem~V.3.1 and the definition after it}. The others are
@@ -4423,7 +4435,7 @@ its trace of Frobenius.
 
 \begin{wsproposition}[{Frobenius is purely inseparable \cite{Silverman09}*{Proposition~II.2.11}}]
 \label{supersingular:prop:frob}
-For $r \geq 1$, the Frobenius morphism $\Frob^r$ is purely inseparable of degree $p^r$.
+For every $r \geq 1$, the Frobenius morphism $\Frob^r$ is purely inseparable of degree $p^r$.
 \end{wsproposition}
 
 \begin{wscorollary}[{Purely inseparable isogenies \cite{Silverman09}*{Corollary~II.2.12}}]
@@ -4442,7 +4454,7 @@ $\Fbar_q$.
 
 \begin{wscorollary}[{Separability of $[m] + [n]\Frob^e$ \cite{Silverman09}*{Corollary~III.5.5}}]
 \label{supersingular:cor:sep}
-For $m, n \in \Z$, the endomorphism $[m] + [n]\Frob^e$ is
+For all $m, n \in \Z$, the endomorphism $[m] + [n]\Frob^e$ is
 separable if and only if $p \nmid m$.
 \end{wscorollary}
 
@@ -4455,7 +4467,7 @@ $\Versch^e \circ \Frob^e = \Frob^e \circ \Versch^e = [q]$.
 
 \begin{wscorollary}[{The degree of $[m]$ \cite{Silverman09}*{Corollary~III.6.4(a)}}]
 \label{supersingular:cor:degree}
-For $m \in \Z$, the multiplication-by-$m$ map has degree $\deg[m] = m^2$.
+For every $m \in \Z$, the multiplication-by-$m$ map has degree $\deg[m] = m^2$.
 \end{wscorollary}
 
 \begin{wscorollary}[{The $p$-power torsion \cite{Silverman09}*{Corollary~III.6.4(c)}}]
@@ -4553,14 +4565,14 @@ end for;
         explain why part~\ref{supersingular:it:trace-prime} fails for $p = 3$.
 \begin{solution}
 \ans{The third column, $a$. The two curves have $7$ and $1$ rational points.}
-$E$ is supersingular exactly when $3 \mid a$, that is, when
+The curve $E$ is supersingular exactly when $3 \mid a$, that is, when
 $\#E(\F_3) \equiv 1 \pmod 3$. The table shows the four classes with $a_2 = 0$ (these are
 the curves with $j = 0$) and the four with $a_2 \neq 0$. Over $\F_3$ every $x$ satisfies $x^3 = x$, so $x^3 - x + 1 = 1$ for all $x \in \F_3$: the equation $y^2 = x^3 - x + 1$
 has the two solutions $y = \pm 1$ for each of the three values of $x$, and with $O$,
 $\#E(\F_3) = 7$, $a = -3$. Likewise $x^3 - x - 1 = -1 = 2$ is not a square in
 $\F_3$, so $y^2 = x^3 - x - 1$ has no affine rational points and $\#E(\F_3) = 1$,
 $a = 3$. Both curves are supersingular with $\#E(\F_3) \neq 4$: part~\ref{supersingular:it:trace-prime}
-fails for $p = 3$ because $a = \pm 3$ lies in the Hasse interval
+fails for $p = 3$ because the values $a = \pm 3$ lie in the Hasse interval
 $\lvert a\rvert \leq 2\sqrt 3 \approx 3.46$.
 \end{solution}
   \item\label{supersingular:it:trace-two} The same over $\F_2$, where a Weierstrass equation needs
@@ -4600,7 +4612,7 @@ odd. In the table this is the condition $a_1 = 0$. For the three supersingular c
         rational points, $\#E(\F_2) = 1$ and $a = 2$.
 \end{itemize}
 The analogue of part~\ref{supersingular:it:trace-prime} would say $\#E(\F_2) = 3$, and two of the
-three supersingular curves violate it: $a = \pm 2$ lies in the Hasse interval
+three supersingular curves violate it: the values $a = \pm 2$ lie in the Hasse interval
 $\lvert a\rvert \leq 2\sqrt 2 \approx 2.83$.
 \begin{solremark}
 Again $j = 0$. Compare \cite{Silverman09}*{Exercise~5.7}.
@@ -4700,9 +4712,9 @@ Let $E$ be an elliptic curve over $\F_q$.
 \begin{solution}
 Put $G \coloneqq E(\F_q)$, a finite abelian group, and
 $N \coloneqq \#G$. Then $G$ is the direct sum of its $\ell$-primary parts
-$G_\ell$ over the primes $\ell \mid N$, and $G_\ell \cong \bigoplus_i \Z/\ell^{k_i}\Z$
-for some exponents $k_1 \leq \dots \leq k_s$, where the number $s$ of cyclic factors is
-the dimension of the $\F_\ell$-vector space $G[\ell] = G_\ell[\ell]$. Now
+$G_\ell$ over the primes $\ell \mid N$. Let $s$ be the dimension of the $\F_\ell$-vector
+space $G[\ell] = G_\ell[\ell]$. Then $G_\ell \cong \bigoplus_{i=1}^s \Z/\ell^{k_i}\Z$
+for some exponents $k_1 \leq \dots \leq k_s$. Now
 $G[\ell]$ is a subgroup of $E[\ell](\Fbar_q)$, which is $(\Z/\ell\Z)^2$ for
 $\ell \neq p$ by \cref{supersingular:cor:torsion}, and $0$ or $\Z/p\Z$ for
 $\ell = p$ by \cref{supersingular:cor:ptorsion}. So $s \leq 2$ for $\ell \neq p$,
@@ -4725,10 +4737,10 @@ $G \cong \Z/m\Z \times \Z/mn\Z$ is $(\Z/m\Z)^2$, with $m^2$ elements. It is cont
 in $E[m](\Fbar_q)$, which also has $m^2$ elements because $p \nmid m$
 (\cref{supersingular:cor:torsion}). So every $m$-torsion point of $E(\Fbar_q)$ is
 $\F_q$-rational, and by \cref{supersingular:cor:mu} the group $\F_q^\times$
-contains the $m$-th roots of unity, which form a cyclic group of order $m$ (as
+contains the $m$-th roots of unity, which form a cyclic group of order $m$ (since
 $p \nmid m$). Since $\F_q^\times$ has order $q - 1$, $m \mid q - 1$.
 \end{solution}
-  \item\label{supersingular:it:group-ss} Suppose $q = p \geq 5$ and $E$ is supersingular. Show that
+  \item\label{supersingular:it:group-ss} Suppose that $q = p \geq 5$ and that $E$ is supersingular. Show that
         $m = 1$ or $m = 2$, and that $m = 1$ if $p \equiv 1 \pmod 4$.
 \begin{solution}
 By \cref{supersingular:prob:trace}\ref{supersingular:it:trace-prime}, $\#E(\F_p) = p + 1$, so
@@ -4865,7 +4877,7 @@ unity. It is a root of $x^\ell - 1$, so it lies in $\Zp$, and its reduction $\ba
 is a root of $x^\ell - 1$ in $\F_p$. The $\ell$ roots $1, \zeta, \dots, \zeta^{\ell-1}$
 reduce to $\ell$ distinct elements of $\F_p$: their reductions are the roots of
 $x^\ell - 1 = \prod_i (x - \zeta^i)$ read modulo $p$, and $x^\ell - 1$ is separable over
-$\F_p$ because its derivative $\ell x^{\ell - 1}$ does not vanish at a root, as
+$\F_p$ because its derivative $\ell x^{\ell - 1}$ does not vanish at a root, since
 $p \neq \ell$. Hence $\bar\zeta \in \F_p^\times$ has order exactly $\ell$, and
 $\ell \mid p - 1$.
 \end{solution}
@@ -4874,11 +4886,11 @@ $\ell \mid p - 1$.
         conclude. Where did you use $\ell \geq 3$?
 \begin{solution}
 \ans{The hypothesis $\ell \geq 3$ is used exactly at $\ell \mid 2$.}
-Suppose $p \geq 5$ splits completely in $L$, with
-$p \nmid \ell\Delta$, and that $E_p$ is supersingular. By
-\cref{supersingular:prob:trace}\ref{supersingular:it:trace-prime}, $\#E_p(\F_p) = p + 1$, so
-part~\ref{supersingular:it:ordinary-torsion} gives $\ell \mid p + 1$ and $\ell \mid p - 1$, hence
-$\ell \mid 2$, contradicting $\ell \geq 3$. So every such $p$ is ordinary. By
+Let $p \geq 5$ be a prime with $p \nmid \ell\Delta$ that splits completely in $L$. By
+part~\ref{supersingular:it:ordinary-torsion}, $\ell \mid \#E_p(\F_p)$ and $\ell \mid p - 1$. If $\ell$
+also divided $p + 1$, it would divide $(p + 1) - (p - 1) = 2$, which is impossible since
+$\ell \geq 3$. So $\ell \nmid p + 1$. Hence $\#E_p(\F_p) \neq p + 1$, and $E_p$ is ordinary
+by \cref{supersingular:prob:trace}\ref{supersingular:it:trace-prime}. By
 \cref{supersingular:thm:chebotarev} there are infinitely many primes that
 split completely in $L$, and removing the finitely many primes dividing $6\ell\Delta$
 leaves infinitely many ordinary primes. For $\ell = 2$ the two congruences say only that
@@ -4922,10 +4934,11 @@ and all ordinary, as parts \ref{supersingular:it:ordinary-torsion} and \ref{supe
 predict for the primes splitting completely in $\Q(E[3])$.
 
 For $\ell = 5$ the list is every prime $p < 300$ with $p \nmid 5\Delta$ and
-$p \equiv 1 \pmod 5$ (the bad prime $11$ is also $\equiv 1 \pmod 5$, but the listing
-leaves it out, as part~\ref{supersingular:it:ordinary-torsion} says nothing about it), which
+$p \equiv 1 \pmod 5$, which
 suggests that $\Q(E[5])$ is the field $\Q(\mu_5)$ of $5$-th roots of unity: the
 primes splitting completely in $\Q(\mu_5)$ are exactly those with $p \equiv 1 \pmod 5$.
+The bad prime $11$ is also $\equiv 1 \pmod 5$, but the listing leaves it out, since
+part~\ref{supersingular:it:ordinary-torsion} says nothing about it.
 \begin{solremark}
 That is right for this curve. The rational point $(5, 5)$ generates a subgroup
 $\Z/5\Z$ of $E[5](\Qbar)$ on which the Galois group acts trivially, and pairing
@@ -4977,7 +4990,8 @@ mathematics behind it.
   \item The torsion subgroup $T \coloneqq E(\Q)_{\tors}$.
   \item A prime $p$ is \defi{good} if $p \nmid \Delta$. Then reducing the equation modulo
         $p$ gives an elliptic curve $E_p$ over $\F_p$.
-  \item For an abelian group $G$, $G[m]$ is the subgroup killed by $m$.
+  \item For an abelian group $G$ and an integer $m \geq 1$, the subgroup of $G$ killed by
+        $m$ is $G[m]$.
   \item A finite abelian group $G$ is isomorphic to $\Z/n_1\Z \times \Z/n_2\Z$ for at most
         one pair of integers $1 \leq n_1 \mid n_2$. When it is, we write $n_1(G)$ and
         $n_2(G)$ for them.
@@ -5032,7 +5046,7 @@ $x(P) \in \Zp$ unless $p = 2$ and $n = 1$.
         a multiple of prime order in $E_1(\Qp)$.}
 \begin{solution}
 By \cref{torsion:prop:hom} it suffices to show that
-$T \cap E_1(\Qp) = \{O\}$. Suppose $P \in T \cap E_1(\Qp)$ has order
+$T \cap E_1(\Qp) = \{O\}$. Suppose that $P \in T \cap E_1(\Qp)$ has order
 $m \geq 2$, let $\ell$ be a prime dividing $m$, and put
 $Q \coloneqq (m/\ell)P$, which lies in $E_1(\Qp)$ and has order $\ell$. If
 $\ell \neq p$, this contradicts \cref{torsion:prop:prime-to-p}. If $\ell = p$, then
@@ -5108,7 +5122,7 @@ $6$ and $13$ at $p = 5, 7$ are coprime. So $T = \{O\}$ for both curves. The rati
 point $(1, 2)$ is not $O$, so it has infinite order, and its multiples are infinitely
 many distinct rational points.
 \end{solution}
-  \item\label{torsion:it:order-model} \mg{OrderBound} skips the primes dividing the
+  \item\label{torsion:it:order-model} The function \mg{OrderBound} skips the primes dividing the
         discriminant of the equation it is given. Compare two equations for the first
         curve, with $N = 7$:
 \begin{magma}
@@ -5150,8 +5164,8 @@ every $e \geq 1$.
 
 \begin{problem}[The structure bound]
 \label{torsion:prob:structure}
-The curve $y^2 = x^3 + x$ shows that the orders are not the whole story. \mg{Invariants}
-returns $[n_1(G), n_2(G)]$ for $G = E_p(\F_p)$, omitting $n_1(G)$ when it is $1$, and
+The curve $y^2 = x^3 + x$ shows that the orders are not the whole story. The intrinsic
+\mg{Invariants} returns $[n_1(G), n_2(G)]$ for $G = E_p(\F_p)$, omitting $n_1(G)$ when it is $1$, and
 returns $[\,]$ when $G$ is trivial:
 \begin{magma}
 E3 := EllipticCurve([1, 0]);                     // y^2 = x^3 + x
@@ -5324,8 +5338,8 @@ good := [p : p in PrimesUpTo(50) | p ne 3 and p ne 5];
         bound cannot separate isogenous curves, and why the structure bound separates these two.
 \begin{solution}
 If $E$ and $E'$ are isogenous over $\Q$, then $E_p$ and $E'_p$
-are isogenous over $\F_p$ at each good prime of both equations, so
-$\#E_p(\F_p) = \#E'_p(\F_p)$ \cite{Silverman09}*{Exercise~5.4(a)}, and the order bounds
+are isogenous over $\F_p$ at each good prime of both equations, by
+\cref{torsion:prop:isogeny-reduction}. So $\#E_p(\F_p) = \#E'_p(\F_p)$ by \cref{torsion:prop:isogeny-count}, and the order bounds
 agree. The group structures need not: at $p = 7$ the groups are
 $\Z/2\Z \times \Z/4\Z$ for 15.a4 and $\Z/8\Z$ for 15.a8, so $b_2 = 4$ for the
 first and $b_2 = 8$ for the second, and the structure bound is sharp for both.
@@ -5369,8 +5383,8 @@ $4 \mid n_2$.
         compute both bounds.
 \begin{solution}
 The section ``Invariants'' of a curve's page gives the equation,
-the $a$-invariants and the discriminant; ``Mordell--Weil group'' gives the torsion
-structure and generators; the table ``Local data'' lists the bad primes. The LMFDB's
+the $a$-invariants and the discriminant. The section ``Mordell--Weil group'' gives the
+torsion structure and generators, and the table ``Local data'' lists the bad primes. The LMFDB's
 torsion must satisfy both bounds, and its generators can be checked as in
 part~\ref{torsion:it:lmfdb-certify}.
 \end{solution}
@@ -5440,7 +5454,7 @@ For an equation $y^2 = x^3 + a_2x^2 + a_4x + a_6$ (that is, $a_1 = a_3 = 0$),
 \Delta = -16\bigl(4a_2^3a_6 - a_2^2a_4^2 - 18a_2a_4a_6 + 4a_4^3 + 27a_6^2\bigr),
 \qquad c_4 = 16\bigl(a_2^2 - 3a_4\bigr),
 \end{equation}
-which follow from the formulas of.
+which follow from the general formulas for $\Delta$ and $c_4$ with $a_1 = a_3 = 0$.
 \end{wsproposition}
 
 \begin{wsproposition}[{Minimal equations \cite{Silverman09}*{Remark~VII.1.1}}]
@@ -5503,14 +5517,15 @@ Their slopes lie in $\F_p$: split.
 \[
 \Delta = -16p(4\varepsilon^3 + 27p), \qquad v(\Delta) = 1, \qquad c_4 = 16\varepsilon^2,
 \]
-using $p \nmid \varepsilon$. So $c_4$ is a unit: multiplicative. The tangent lines to
+using $p \nmid \varepsilon$. So the equation is minimal (\cref{reduction:prop:minimal}), and $c_4$ is a
+unit: multiplicative. The tangent lines to
 $y^2 = x^2(x + \varepsilon)$ at $(0, 0)$ are $y^2 = \varepsilon x^2$, with slopes
 $\pm\sqrt{\varepsilon} \notin \F_p$: nonsplit.
 \end{solution}
   \item\label{reduction:it:read-additive} $y^2 = x^3 + p$.
 \begin{solution}
 \ans{Minimal. Additive.}
-$\Delta = -432p^2$ has $v(\Delta) = 2$, so the equation is minimal, and $c_4 = 0$:
+Here $\Delta = -432p^2$, so $v(\Delta) = 2$ and the equation is minimal, and $c_4 = 0$:
 additive. The reduction $y^2 = x^3$ has a cusp at $(0, 0)$.
 \end{solution}
   \item\label{reduction:it:read-scaled} $y^2 = x^3 + p^6$.
@@ -5530,7 +5545,7 @@ This is why reduction types are defined with a minimal equation.
   \item\label{reduction:it:read-twelve} $y^2 = x^3 + x^2 + p^{12}$.
 \begin{solution}
 \ans{Minimal. Split multiplicative.}
-$\Delta = -16p^{12}(27p^{12} + 4)$ has $v(\Delta) = 12$, but $c_4 = 16$ is a unit, so the
+Here $\Delta = -16p^{12}(27p^{12} + 4)$, so $v(\Delta) = 12$, but $c_4 = 16$ is a unit, so the
 equation is minimal by \cref{reduction:prop:minimal}: a scaling as in \ref{reduction:it:read-scaled} would
 divide $c_4$ by $u^4$ and leave $\Z_p$. The reduction is the same as in
 \ref{reduction:it:read-split}.
@@ -5560,7 +5575,7 @@ Info([0, 1, 0, 0, p^12]);                  // <12, I12, -T + 1>
         with bad reduction. \Cref{reduction:prob:lines} explains them.
 \begin{solution}
 \ans{They agree.}
-$\mathrm{I}_1$, $\mathrm{I}_1$ and $\mathrm{I}_{12}$ are multiplicative, $\mathrm{II}$ is
+The symbols $\mathrm{I}_1$, $\mathrm{I}_1$ and $\mathrm{I}_{12}$ are multiplicative, $\mathrm{II}$ is
 additive, and \Magma\ finds the good reduction of \ref{reduction:it:read-scaled}, with
 $v(\Delta) = 0$ for its minimal equation:
 \begin{center}
@@ -5615,8 +5630,8 @@ whose linear part $z$ does not vanish.
         \[
         y^2 + a_1xy = x^3 + a_2x^2,
         \]
-        and that the tangent lines at $S$ are the lines $y = \alpha x$ with
-        $g(\alpha) = 0$, where $g(t) \coloneqq t^2 + a_1t - a_2$.
+        and that, for $g(t) \coloneqq t^2 + a_1t - a_2$, the tangent lines at $S$ are the
+        lines $y = \alpha x$ with $g(\alpha) = 0$.
 \begin{solution}
 Write $S = (x_0, y_0)$ and substitute $x + x_0$ for $x$ and
 $y + y_0$ for $y$. This keeps the Weierstrass form and has coefficients in $\F_p$. In the
@@ -5644,14 +5659,14 @@ Substituting $y = tx$ gives
 t^2x^2 + a_1tx^2 = x^3 + a_2x^2, \quad\text{that is,}\quad x^2\bigl(g(t) - x\bigr) = 0.
 \]
 So the affine points of $E_p$ on the line are $S$ and, if $g(t) \neq 0$, the point $P_t$.
-If $g(t) = 0$, the line is tangent at $S$ and meets $E_p$ only there. $P_t$ is
+If $g(t) = 0$, the line is tangent at $S$ and meets $E_p$ only there. The point $P_t$ is
 nonsingular, since $P_t \neq S$. Conversely, a nonsingular affine point $(x, y)$ has
 $x \neq 0$, since $x = 0$ forces $y^2 = 0$, which is $S$. So it lies on the line of slope
 $t = y/x$ through $S$, with $g(t) \neq 0$, and equals $P_t$. The two maps are inverse to
 each other.
 \end{solution}
-  \item\label{reduction:it:lines-count} Deduce that $\#E_p^{\ns}(\F_p) = p + 1 - r$, where $r$ is the
-        number of roots of $g$ in $\F_p$, and hence that
+  \item\label{reduction:it:lines-count} Let $r$ be the number of roots of $g$ in $\F_p$. Deduce that
+        $\#E_p^{\ns}(\F_p) = p + 1 - r$, and hence that
         \[
         a_p =
         \begin{cases}
@@ -5669,7 +5684,7 @@ $O$. Adding $S$,
 \]
 By \cref{reduction:def:types} and \ref{reduction:it:lines-normal}, $r = 2$ for split multiplicative
 reduction, $r = 0$ for nonsplit, and $r = 1$ for additive reduction, where $g$ is a
-square. So $a_p = 1, -1, 0$. This matches \cref{reduction:prob:read}\ref{reduction:it:read-magma}.
+square. So $a_p = 1$, $-1$ and $0$, respectively. This matches \cref{reduction:prob:read}\ref{reduction:it:read-magma}.
 \begin{solremark}
 The three values are the numbers of $\F_p$-points of $\Gm$, of a twisted multiplicative
 group and of $\Ga$: $E_p^{\ns}$ is isomorphic to one of these as a group
@@ -5695,7 +5710,7 @@ points, so $a_5 = -1$.
 
 \begin{problem}[Twists and extensions]
 \label{reduction:prob:change}
-Let $p \geq 5$. For $d \in \Qp^\times$ and $E\colon y^2 = x^3 + a_2x^2 + a_4x + a_6$, the
+Let $p \geq 5$. For each $d \in \Qp^\times$ and each $E\colon y^2 = x^3 + a_2x^2 + a_4x + a_6$, the
 \defi{quadratic twist} of $E$ by $d$ is
 \[
 E^{(d)}\colon y^2 = x^3 + da_2x^2 + d^2a_4x + d^3a_6.
@@ -5729,12 +5744,13 @@ From now on, $E\colon y^2 = x^3 + x^2 + p$ is the curve of
         preserved by unramified extensions?
 \begin{solution}
 \ans{Unramified extensions preserve the reduction type, but not split versus nonsplit.}
+By \ref{reduction:it:change-twist}, since $\varepsilon$ is a unit, the twist
 $E^\varepsilon\colon y^2 = x^3 + \varepsilon x^2 + \varepsilon^3p$ has
 $v(\Delta) = v(\Delta(E)) = 1$ and $v(c_4) = 0$, so it is minimal with multiplicative
 reduction, and its reduction $y^2 = x^2(x + \varepsilon)$ has tangent slopes
 $\pm\sqrt\varepsilon \notin \F_p$: nonsplit. By \cref{reduction:prob:lines}, $a_p(E) = 1$ and
 $a_p(E^\varepsilon) = -1$. Over the unramified extension $\Qp(\sqrt\varepsilon)$, whose
-residue field is $\F_{p^2}$, the two curves become isomorphic, and both have split
+residue field is $\F_{p^2}$, the two curves become isomorphic by \ref{reduction:it:change-twist}, and both have split
 multiplicative reduction there.
 \end{solution}
   \item\label{reduction:it:change-ramified} Show that $E^{(p)}\colon y^2 = x^3 + px^2 + p^4$ has additive
@@ -5858,15 +5874,15 @@ multiplicative reduction if $v_2(A) \geq 5$ (\cref{reduction:prop:types}). With 
 and good reduction at the odd primes not dividing $ABC$, $E$ is semistable. (At odd $p$,
 the substitution has $u = 2$, a unit, so it does not change the reduction type there.)
 \end{solution}
-  \item\label{reduction:it:frey-conductor} The \defi{conductor} of $E$ is $N = \prod_p p^{f_p}$, where
-        $f_p = 0$ if $E$ has good reduction at $p$, $f_p = 1$ if it has multiplicative
-        reduction, and $f_p \geq 2$ if it has additive reduction. Under the hypotheses of
+  \item\label{reduction:it:frey-conductor} For each prime $p$, the exponent $f_p$ is $0$ if $E$ has good
+        reduction at $p$, $1$ if it has multiplicative reduction, and at least $2$ if it
+        has additive reduction. The \defi{conductor} of $E$ is $N = \prod_p p^{f_p}$. Under the hypotheses of
         part~\ref{reduction:it:frey-two}, compute $N$ in terms of $A, B, C$. Find the curves for
         $(A, B, C) = (16, -1, 15)$ and $(32, -5, 27)$ in the LMFDB, and check their
         conductors and their split and nonsplit primes against your answers.
 \begin{solution}
 \ans{$N$ is the product of the odd primes dividing $ABC$, times $2$ if $32 \mid A$.}
-Every $f_p$ is $0$ or $1$, and $f_p = 1$ exactly at the odd primes dividing $ABC$, and at
+By \ref{reduction:it:frey-two}, $E$ is semistable, so every $f_p$ is $0$ or $1$, and $f_p = 1$ exactly at the odd primes dividing $ABC$, and at
 $2$ when $32 \mid A$. For $(16, -1, 15)$, $N = 15$: the curve is 15a3 in Cremona's
 labels, with split multiplicative reduction at $5$ ($B = -1$ is a square modulo $5$) and
 nonsplit at $3$ ($-1$ is not a square modulo $3$). For $(32, -5, 27)$, $N = 30$: the curve
@@ -5938,14 +5954,14 @@ This section is \cite{Silverman09}*{Exercise~7.6}. The argument uses that $k$ is
 so it does not apply, for instance, to the completion of the maximal unramified extension
 of $\Qp$: a field complete with respect to a discrete valuation, with residue field
 $\overline{\F}_p$ (item~\ref{compactness-inertia:it:compact-residue}). Yet this is the case that the criterion
-of N\'eron--Ogg--Shafarevich needs: Silverman's proof of it uses the finiteness of
-$E(K^{\unr})/E_0(K^{\unr})$, where $K^{\unr}$ is the maximal unramified extension of $K$,
-whose residue field is an algebraic closure of $k$
+of N\'eron--Ogg--Shafarevich needs. Let $K^{\unr}$ be the maximal unramified extension
+of $K$, whose residue field is an algebraic closure of $k$. Silverman's proof of the
+criterion uses the finiteness of $E(K^{\unr})/E_0(K^{\unr})$
 \cite{Silverman09}*{proof of Theorem~VII.7.1}.
 
 \begin{wsdefinition}[The topology of $K$]
 \label{compactness-inertia:def:topology}
-We give $K$ the topology defined by $v$: the sets $a + \pi^n\calO_K$, for $a \in K$ and
+We give $K$ the topology defined by $v$: the sets $a + \pi^n\calO_K$, for all $a \in K$ and all
 $n \in \Z$, form a basis, and each of them is both open and closed. With it, $K$ is a
 Hausdorff topological field.
 \end{wsdefinition}
@@ -5988,7 +6004,7 @@ $(\#k)^n$ translates of $\pi^n\calO_K$. Equivalently, $K$ is locally compact.
   \item\label{compactness-inertia:it:morphism-eval} If $Q \in E(\overline{K})$ and $\psi_0, \psi_1, \psi_2$
         are regular at $Q$ and not all zero there, then
         $\alpha(Q) = [\psi_0(Q) : \psi_1(Q) : \psi_2(Q)]$ \cite{Silverman09}*{\S I.3}.
-  \item\label{compactness-inertia:it:morphism-rescale} Replacing each $\psi_i$ by $\phi\psi_i$, for
+  \item\label{compactness-inertia:it:morphism-rescale} Replacing each $\psi_i$ by $\phi\psi_i$, for every
         $\phi \in K(E)^\times$, gives the same point of $E(K(E))$, and for every
         $Q \in E(\overline{K})$ some $\phi$ makes $\phi\psi_0, \phi\psi_1, \phi\psi_2$
         regular at $Q$ and not all zero there: a power of a uniformizer of the discrete
@@ -6020,13 +6036,13 @@ be the set of primitive coordinate vectors.
         $S$.\hint{$q^{-1}(U)$ is stable under multiplication by
         $K^\times$.}
 \begin{solution}
-$S = \calO_K^3 - (\pi\calO_K)^3$. By \cref{compactness-inertia:prop:compact} and
+The set $S$ equals $\calO_K^3 - (\pi\calO_K)^3$. By \cref{compactness-inertia:prop:compact} and
 Tychonoff's theorem, $\calO_K^3$ is compact, and $(\pi\calO_K)^3$ is open, so $S$ is
 closed in a compact space, hence compact. It is also open: $S$ is the union over $i$ of
 the sets $\calO_K \times \calO_K \times \calO_K$ with the $i$-th factor replaced by
 $\calO_K^\times$, and $\calO_K^\times$ is open, being the union of the balls
 $u + \pi\calO_K$ with $u$ a unit. If $\bfx \in K^3 - \{0\}$ and $m = \min_i v(x_i)$, then
-$\pi^{-m}\bfx \in S$ and $q(\pi^{-m}\bfx) = q(\bfx)$, so $q(S) = \PP^2(K)$. As $q$ is
+$\pi^{-m}\bfx \in S$ and $q(\pi^{-m}\bfx) = q(\bfx)$, so $q(S) = \PP^2(K)$. Since $q$ is
 continuous, $\PP^2(K) = q(S)$ is compact.
 
 If $U$ is open, then $q^{-1}(U) \cap S$ is open in $S$. Conversely, suppose that
@@ -6056,7 +6072,7 @@ compact.
 \begin{solution}
 As in \ref{compactness-inertia:it:compact-closed}, the set where $h$ vanishes is
 closed, so $W$ is open. The function $G(\bfx) \coloneqq g(\bfx)/h(\bfx)$ is continuous on
-the open set $q^{-1}(W)$, and $G(c\bfx) = G(\bfx)$ for $c \in K^\times$, since $g$ and $h$
+the open set $q^{-1}(W)$, and $G(c\bfx) = G(\bfx)$ for all $c \in K^\times$, since $g$ and $h$
 have the same degree. So $G = \theta \circ q$ for a function $\theta\colon W \to K$. If
 $V \subseteq K$ is open, then $q^{-1}(\theta^{-1}(V)) = G^{-1}(V)$ is open in $q^{-1}(W)$,
 which is open in $K^3 - \{0\}$. So $\theta^{-1}(V)$ is open, and $\theta$ is continuous.
@@ -6081,7 +6097,7 @@ inverse $\tau_{-P}$ is continuous for the same reason, so $\tau_P$ is a homeomor
         $P \mapsto \bar P$, is locally constant. Deduce that $E_0(K)$ is open in $E(K)$,
         and also closed.
 \begin{solution}
-For $\bfx \in S$, the open neighborhood $\bfx + (\pi\calO_K)^3$ of
+For each $\bfx \in S$, the open neighborhood $\bfx + (\pi\calO_K)^3$ of
 $\bfx$ lies in $S$, and every $\bfx'$ in it has $\bar\bfx' = \bar\bfx$. So
 $\bfx \mapsto \overline{q(\bfx)}$ is locally constant on $S$. Hence for every subset
 $T \subseteq \PP^2(k)$, the set $q^{-1}(\{P : \bar P \in T\}) \cap S$ is a union of such
@@ -6253,9 +6269,9 @@ $J_\ell \subseteq J$.
         $J = I_v \cap \Gal_{K(E[m])}$, and deduce that the inertia group of $K(E[m])/K$ is
         isomorphic to $I_v/J$, independently of $m$.
 \begin{solution}
-By definition, $J \subseteq I_v \cap \Gal_{K(E[m])}$. Conversely, since $m \geq 3$, it has a
+By definition, $J \subseteq I_v \cap \Gal_{K(E[m])}$. Conversely, since $m \geq 3$, the integer $m$ has a
 divisor $\ell^r \geq 3$ with $\ell$ prime: an odd prime factor of $m$, or $4$ if $m$ is a
-power of $2$. Then $\ell \neq p$, as $p \nmid m$, and $E[\ell^r] \subseteq E[m]$. Let
+power of $2$. Then $\ell \neq p$, since $p \nmid m$, and $E[\ell^r] \subseteq E[m]$. Let
 $\sigma \in I_v \cap \Gal_{K(E[m])}$. Then $\sigma$ acts trivially on
 $E[\ell^r](\overline{K}) \cong T_\ell(E)/\ell^rT_\ell(E)$ (\cref{compactness-inertia:prop:tate}), so the matrix
 of $\rho_\ell(\sigma)$ in a $\Z_\ell$-basis of $T_\ell(E)$ is congruent to $I$ modulo
@@ -6307,7 +6323,7 @@ isomorphism, since
 (\pi\sqrt\pi\,y_1)^2 = \pi^3(x_1^3 - x_1) = (\pi x_1)^3 - \pi^2(\pi x_1).
 \]
 Let $\sigma \in \Gal_K$ and $\chi(\sigma) \coloneqq \sigma(\sqrt\pi)/\sqrt\pi \in \{\pm 1\}$.
-Then $\sigma(\phi(P)) = \phi(\chi(\sigma)\,\sigma(P))$ for $P \in E_1(\overline{K})$,
+Then $\sigma(\phi(P)) = \phi(\chi(\sigma)\,\sigma(P))$ for all $P \in E_1(\overline{K})$,
 because $(x_1, y_1) \mapsto (x_1, -y_1)$ is $[-1]$. If $\sigma \in I_v$, then $\sigma$
 fixes $E_1[m](\overline{K})$ for every $m$ with $p \nmid m$ (\cref{compactness-inertia:prop:good}), so $\sigma$
 acts on $E[m](\overline{K}) = \phi(E_1[m](\overline{K}))$, and on every $T_\ell(E)$, as
@@ -6359,8 +6375,9 @@ The first curve has $\Delta = 64$, a unit at $7$: good reduction, so $I_v = J$ b
 \ref{compactness-inertia:it:inertia-two} with $\pi = 7$, and $\#(I_v/J) = 2$. The third, $y^2 = x^3 + 7$, has
 $\#(I_v/J) = 6$, which divides $48$. It acquires good reduction over $L = \Q_7(\varpi)$
 with $\varpi^6 = 7$: the substitution $x = \varpi^2x_1$, $y = \varpi^3y_1$ gives
-$y_1^2 = x_1^3 + 1$. As $\mu_6(\Qbar_7) \subseteq \Q_7$, $L/\Q_7$ is Galois, and it is totally
-ramified of degree $6$. Its inertia group $I_v \cap \Gal_L$ lies in $J$, so $I_v/J$ is a
+$y_1^2 = x_1^3 + 1$. Since $\mu_6(\Qbar_7) \subseteq \Q_7$, the extension $L/\Q_7$ is Galois, and it is totally
+ramified of degree $6$. Since $E$ has good reduction over $L$, \cref{compactness-inertia:prop:good} shows that the inertia
+group $I_v \cap \Gal_L$ of $L$ lies in $J$, so $I_v/J$ is a
 quotient of the inertia group of $L/\Q_7$, of order $6$. \Magma\ says that it is all of it.
 \end{solution}
 \end{enumerate}
@@ -6411,8 +6428,8 @@ failure is measured by $H^1(k, E)$.
         \]
         This is the only place where $A$ stands for $A(\ksep)$.
   \item The quotient $B/m \coloneqq B/mB$ of an abelian group $B$. For the
-        multiplicative group of a field $L$ it is $L^\times/L^{\times m}$, where
-        $L^{\times m}$ is the subgroup of $m$-th powers.
+        multiplicative group of a field $L$, write $L^{\times m}$ for the subgroup of
+        $m$-th powers. Then $L^\times/m = L^\times/L^{\times m}$.
 \end{itemize}
 
 \section{Cocycles by hand}
@@ -6462,13 +6479,13 @@ $0 = \xi_1 = \xi_\sigma + \sigma\xi_\sigma = x - x$, which always holds. So
 $Z^1(G, \Z) \cong \Z$, via $\xi \mapsto \xi_\sigma$. The coboundary of $a$ has
 $\xi_\sigma = \sigma a - a = -2a$, so $B^1(G, \Z) \cong 2\Z$ and
 $H^1(G, \Z) \cong \Z/2\Z$. For the trivial action, \cref{kummer:prop:trivial} gives $H^0 = \Z$
-and $H^1 = \Hom(\Z/2\Z, \Z) = 0$, as $\Z$ has no element of order $2$.
+and $H^1 = \Hom(\Z/2\Z, \Z) = 0$, since $\Z$ has no element of order $2$.
 \end{solution}
   \item\label{kummer:it:coc-cyclic} Let $G = \langle \sigma \rangle$ be cyclic of order $n$, and
         $N \coloneqq 1 + \sigma + \dots + \sigma^{n - 1}$, acting on $A$. Show that
         $\xi \mapsto \xi_\sigma$ induces an
         isomorphism\hint{show that $\xi_{\sigma^i} = (1 + \sigma + \dots +
-        \sigma^{i - 1})\xi_\sigma$ for $i \geq 1$.}
+        \sigma^{i - 1})\xi_\sigma$ for all $i \geq 1$.}
         \[
         H^1(G, A) \cong \ker(N\colon A \to A)/(\sigma - 1)A.
         \]
@@ -6477,7 +6494,7 @@ Let $\xi$ be a $1$-cocycle and $x \coloneqq \xi_\sigma$. By induction on $i$, us
 $\xi_{\sigma^{i + 1}} = \xi_\sigma + \sigma\xi_{\sigma^i}$,
 \begin{equation}
 \label{kummer:eq:cyclic-cocycle}
-\xi_{\sigma^i} = (1 + \sigma + \dots + \sigma^{i - 1})x \qquad (i \geq 1).
+\xi_{\sigma^i} = (1 + \sigma + \dots + \sigma^{i - 1})x \qquad \text{for all } i \geq 1.
 \end{equation}
 So $\xi$ is determined by $x$, and $Nx = \xi_{\sigma^n} = \xi_1 = 0$. Conversely, let
 $x \in \ker N$, and define $\xi_{\sigma^i}$ by \eqref{kummer:eq:cyclic-cocycle} for every
@@ -6586,7 +6603,7 @@ is \defi{inflated} from $G/H$.
 \begin{solution}
 The elements of $G$ restrict to distinct homomorphisms $L^\times \to L^\times$, and the
 coefficients $\xi_\tau$ are nonzero. By \cref{kummer:thm:dedekind}, $\sum_\tau \xi_\tau \cdot \tau$ is not
-the zero function on $L^\times$, so some $c \in L^\times$ has $b \neq 0$. For $\sigma \in G$,
+the zero function on $L^\times$, so some $c \in L^\times$ has $b \neq 0$. For every $\sigma \in G$,
 the cocycle condition gives $\sigma(\xi_\tau) = \xi_\sigma^{-1}\xi_{\sigma\tau}$, so
 \[
 \sigma(b) = \sum_{\tau \in G} \sigma(\xi_\tau) \cdot (\sigma\tau)(c) = \xi_\sigma^{-1}\sum_{\tau \in G} \xi_{\sigma\tau} \cdot (\sigma\tau)(c)
@@ -6611,7 +6628,7 @@ $\sigma(b)/b$. It is trivial by \ref{kummer:it:h90-finite}.
         \]
 \begin{solution}
 Let $\sigma$ be complex conjugation, which generates $\Gal(\Q(i)/\Q)$. The element
-$a \coloneqq x + iy$ has $N(a) = x^2 + y^2 = 1$, so $a = \sigma(\beta)/\beta$ for some
+$a \coloneqq x + iy$ has $N(a) = x^2 + y^2 = 1$, so by \ref{kummer:it:h90-cyclic}, $a = \sigma(\beta)/\beta$ for some
 $\beta \in \Q(i)^\times$. Write $\beta = u - iv$ with $u, v \in \Q$ not both $0$. Then
 \[
 x + iy = \frac{u + iv}{u - iv} = \frac{(u + iv)^2}{u^2 + v^2}
@@ -6633,7 +6650,7 @@ contains $1$, because $\xi_1 = \xi_1 \cdot \xi_1$. By part \ref{kummer:it:galois
 The fibers of $\xi$ are open and cover the compact group $\Gal_k$, so $\xi$ takes finitely
 many values, and they lie in some finite extension of $k$ inside $\ksep$. Let $L$ be the
 Galois closure of the compositum of this extension and $L_0$, a finite Galois extension
-of $k$ with $\Gal_L \subseteq \Gal_{L_0}$. For $\tau \in \Gal_L$, $\xi_\tau = 1$, so
+of $k$ with $\Gal_L \subseteq \Gal_{L_0}$. For every $\tau \in \Gal_L$ we have $\xi_\tau = 1$, so
 $\xi_{\sigma\tau} = \xi_\sigma \cdot \sigma(\xi_\tau) = \xi_\sigma$. So $\xi$ factors through
 $\Gal_k/\Gal_L \cong \Gal(L/k)$ (\cref{kummer:prop:galois}), with values in
 $L^\times = ((\ksep)^\times)^{\Gal_L}$, and the cocycle condition for $\xi$ is the one for the
@@ -6688,12 +6705,11 @@ Every finite subgroup of the multiplicative group of a field is cyclic.
 \begin{wsproposition}[{The long exact sequence \cite{Silverman09}*{Propositions~B.1.2 and B.2.3}, \cite{Poonen02}*{Theorem~1}}]
 \label{kummer:prop:les}
 Let $0 \to A \to B \xrightarrow{\psi} C \to 0$ be an exact sequence of discrete $G$-modules.
-There is an exact sequence
+For $c \in C^G$, let $\delta(c) \in H^1(G, A)$ be the class of $g \mapsto gb - b$ for any
+$b \in B$ with $\psi(b) = c$. Then there is an exact sequence
 \[
-0 \to A^G \to B^G \to C^G \xrightarrow{\delta} H^1(G, A) \to H^1(G, B) \to H^1(G, C),
+0 \to A^G \to B^G \to C^G \xrightarrow{\delta} H^1(G, A) \to H^1(G, B) \to H^1(G, C).
 \]
-where, for $c \in C^G$, $\delta(c)$ is the class of $g \mapsto gb - b$ for any
-$b \in B$ with $\psi(b) = c$.
 \end{wsproposition}
 
 \begin{wsproposition}[{Inflation--restriction \cite{Silverman09}*{Proposition~B.2.4}}]
@@ -6723,7 +6739,8 @@ is separable: its derivative $mx^{m - 1}$ vanishes only at $0$, since $m \neq 0$
 and $0$ is not a root. So it has $m$ distinct roots, all in $\ksep$. For $a = 1$ this shows
 that $\mu_m(\ksep)$ has order $m$. It is cyclic by \cref{kummer:prop:cyclic}. For general $a$ it shows that $x \mapsto x^m$
 is surjective on $(\ksep)^\times$. Its kernel is $\mu_m(\ksep)$, and it commutes with the action of
-$\Gal_k$, as $\sigma(x^m) = (\sigma(x))^m$. The long exact sequence reads
+$\Gal_k$, since $\sigma(x^m) = (\sigma(x))^m$. The long exact sequence, together with
+$H^1(k, \Gm) = 1$ (\cref{kummer:prob:h90}\ref{kummer:it:h90-limit-zero}), reads
 \[
 k^\times \xrightarrow{m} k^\times \xrightarrow{\delta} H^1(k, \mu_m) \to H^1(k, \Gm) = 1,
 \]
@@ -6738,7 +6755,7 @@ so $\delta$ is surjective with kernel $k^{\times m}$.
 \begin{solution}
 Since $(\sigma(\alpha))^m = \sigma(a) = a$, $\xi_\sigma \in \mu_m(\ksep)$. The cocycle condition holds:
 $\xi_{\sigma\tau} = (\sigma\tau)(\alpha)/\alpha = (\sigma(\alpha)/\alpha) \cdot \sigma(\tau(\alpha)/\alpha) = \xi_\sigma \cdot \sigma(\xi_\tau)$.
-And $\xi_{\sigma\tau} = \xi_\sigma$ for $\tau$ in the open subgroup $\Gal_{k(\alpha)}$, so $\xi$ is locally
+And $\xi_{\sigma\tau} = \xi_\sigma$ for every $\tau$ in the open subgroup $\Gal_{k(\alpha)}$, so $\xi$ is locally
 constant, that is, continuous. The other choices of $\alpha$ are the $\zeta\alpha$ with
 $\zeta \in \mu_m(\ksep)$, and they replace $\xi$ by $\xi \cdot (\sigma \mapsto \sigma(\zeta)/\zeta)$, which
 differs from it by a coboundary. If $\beta^m = b$, then $(\alpha\beta)^m = ab$ and
@@ -6763,8 +6780,8 @@ $H^1(k, E)$ replaces $H^1(k, \Gm)$, and it is not zero in general.
 \end{solremark}
 \end{solution}
   \item\label{kummer:it:kseq-quadratic} Let $m = 2$, with $\Char k \neq 2$. Show that
-        $H^1(k, \mu_2) = \Hom_{\mathrm{conts}}(\Gal_k, \{\pm 1\})$, and that for
-        $d \in k^\times - k^{\times 2}$, $\delta(d)$ is the homomorphism
+        $H^1(k, \mu_2) = \Hom_{\mathrm{conts}}(\Gal_k, \{\pm 1\})$, and that for every
+        $d \in k^\times - k^{\times 2}$ the class $\delta(d)$ is the homomorphism
         $\chi_d\colon \sigma \mapsto \sigma(\sqrt d)/\sqrt d$, with kernel $\Gal_{k(\sqrt d)}$. Deduce
         that $d \mapsto k(\sqrt d)$ is a bijection from the nontrivial elements of
         $k^\times/k^{\times 2}$ to the quadratic extensions of $k$ inside $\ksep$.
@@ -6793,7 +6810,7 @@ squarefree integer other than $1$, each obtained once.
 \begin{solution}
 \ans{$\{\pm 1\}$, of order $2$, as \cref{kummer:prop:inf-res} predicts.}
 The field $\ksep$ is also a separable closure of $L$, with $\Gal_L \subseteq \Gal_k$. For
-$a \in k^\times$ and $\alpha^m = a$, the restriction of $\sigma \mapsto \sigma(\alpha)/\alpha$ to
+every $a \in k^\times$ and every $\alpha \in \ksep$ with $\alpha^m = a$, the restriction of $\sigma \mapsto \sigma(\alpha)/\alpha$ to
 $\Gal_L$ is the same formula, which is $\delta_L(a)$. So $\Res \circ \delta_k = \delta_L$ on
 $k^\times$, and since $\delta_L$ is injective, the kernel of $\Res$ is the image of the
 classes $a$ with $a \in L^{\times m}$.
@@ -6832,7 +6849,7 @@ same order as $B$.
         \delta\colon k^\times/k^{\times m} \to \Hom_{\mathrm{conts}}(\Gal_k, \mu_m(\ksep)).
         \]
         For
-        $a \in k^\times$ and $\alpha^m = a$, show that $\ker \delta(a) = \Gal_{k(\alpha)}$,
+        every $a \in k^\times$ and every $\alpha \in \ksep$ with $\alpha^m = a$, show that $\ker \delta(a) = \Gal_{k(\alpha)}$,
         and deduce that $k(\alpha)/k$ is Galois and cyclic, of degree the order of $a$ in
         $k^\times/k^{\times m}$.
 \begin{solution}
@@ -6855,7 +6872,7 @@ order of $a$.
         that
         \[
         \langle\ ,\ \rangle\colon \Gal(L/k) \times \Delta/k^{\times m} \to \mu_m(\ksep), \qquad
-        \langle \sigma, a \rangle \coloneqq \sigma(\alpha)/\alpha \quad (\alpha^m = a),
+        \langle \sigma, a \rangle \coloneqq \sigma(\alpha)/\alpha \quad \text{for any } \alpha \in \ksep \text{ with } \alpha^m = a,
         \]
         is a well defined bilinear pairing, and that it is perfect: the induced maps
         \[
@@ -6869,7 +6886,8 @@ order of $a$.
 \begin{solution}
 Let $a_1, \dots, a_r$ represent generators of $\Delta/k^{\times m}$. Every $a \in \Delta$
 is $a_1^{e_1}\cdots a_r^{e_r}c^m$ with $c \in k^\times$, so $L$ is generated by the roots
-of the separable polynomials $x^m - a_i$. All the roots of $x^m - a_i$ are $\zeta\alpha_i$
+of the separable polynomials $x^m - a_i$. Fix $\alpha_i \in \ksep$ with $\alpha_i^m = a_i$.
+All the roots of $x^m - a_i$ are $\zeta\alpha_i$
 with $\zeta \in \mu_m(\ksep) \subseteq k$, so $L$ is the splitting field of
 $\prod_i (x^m - a_i)$: finite and Galois.
 
@@ -6903,7 +6921,7 @@ Let $L$ be a finite abelian extension of exponent dividing $m$. By
 \cong H^1(\Gal(L/k), \mu_m(L)) = \Hom(\Gal(L/k), \mu_m(L)),
 \]
 which has order $[L : k]$ by \cref{kummer:prop:characters}. Every element of $\Delta_L$ is an
-$m$-th power in $L$, and then all its $m$-th roots lie in $L$, as $\mu_m(\ksep) \subseteq k$. So
+$m$-th power in $L$, and then all its $m$-th roots lie in $L$, since $\mu_m(\ksep) \subseteq k$. So
 $L' \coloneqq k(\Delta_L^{1/m}) \subseteq L$, and $[L' : k] = (\Delta_L : k^{\times m}) = [L : k]$
 by \ref{kummer:it:kth-pairing}. Hence $L' = L$. Conversely, let $L = k(\Delta^{1/m})$. Then
 $\Delta \subseteq \Delta_L$, and both have index $[L : k]$ over $k^{\times m}$, by
@@ -6924,7 +6942,7 @@ $\Q^\times/\Q^{\times 2}$ \cite{Milne22}*{Example~5.31}.
 The real field $\Q(\sqrt[3]2)$ does not contain the other roots $\zeta\sqrt[3]2$,
 $\zeta^2\sqrt[3]2$ of the irreducible polynomial $x^3 - 2$, so it is not normal. In
 \ref{kummer:it:kth-cyclic}, \cref{kummer:prop:trivial} no longer applies: complex conjugation inverts
-$\zeta$. The set $\{\sigma : \sigma(\alpha) = \alpha\} = \Gal_{\Q(\alpha)}$, for $\alpha = \sqrt[3]2$, is
+$\zeta$. Let $\alpha \coloneqq \sqrt[3]2$. The set $\{\sigma : \sigma(\alpha) = \alpha\} = \Gal_{\Q(\alpha)}$ is
 still the set where the cocycle $\xi_\sigma = \sigma(\alpha)/\alpha$ is $1$, and it is still a
 subgroup, but no longer the kernel of a homomorphism, and it is not normal.
 \end{solution}
@@ -6944,8 +6962,8 @@ An elementary proof: if $a = \beta^3$ with $\beta \in F$, then $a^2 = N_{F/\Q}(a
 N_{F/\Q}(\beta)^3$, so $a = a^3/a^2 = (a/N_{F/\Q}(\beta))^3 \in \Q^{\times 3}$.
 \end{solremark}
 \end{solution}
-          \item\label{kummer:it:kth-cube-s3} Let $a \in \Q^\times - \Q^{\times 3}$, $\alpha^3 = a$,
-                and $L \coloneqq F(\alpha)$. Show that $L/\Q$ is Galois of degree $6$, and
+          \item\label{kummer:it:kth-cube-s3} Let $a \in \Q^\times - \Q^{\times 3}$, let $\alpha \in \Qbar$ be a cube
+                root of $a$, and let $L \coloneqq F(\alpha)$. Show that $L/\Q$ is Galois of degree $6$, and
                 that conjugation by any $\tau \in \Gal(L/\Q)$ with $\tau(\zeta) = \zeta^{-1}$
                 acts on $\Gal(L/F) \cong \mu_3(F)$, the isomorphism of
                 \ref{kummer:it:kth-cyclic} over $F$, as inversion. Deduce that
@@ -6964,7 +6982,7 @@ so it is its splitting field, Galois over $\Q$. By \ref{kummer:it:kth-cube-inj},
 in $F$, so $[L : F] = 3$ by \ref{kummer:it:kth-cyclic} over $F$, and $[L : \Q] = 6$. Let
 $\gamma \in \Gal(L/F)$ and $\omega \coloneqq \gamma(\alpha)/\alpha \in \mu_3(F)$. The element
 $\beta \coloneqq \tau^{-1}\alpha$ is another cube root of $a$, so
-$\gamma(\beta)/\beta = \omega$ too, as $\gamma$ fixes $\mu_3(F) \subseteq F$. Then
+$\gamma(\beta)/\beta = \omega$ too, since $\gamma$ fixes $\mu_3(F) \subseteq F$. Then
 \[
 (\tau \gamma\tau^{-1})(\alpha) = \tau(\gamma(\beta)) = \tau(\omega\beta) = \tau(\omega)\,\alpha
 = \omega^{-1}\alpha.
@@ -7051,12 +7069,12 @@ $\F_q$, and it has exponent dividing $m$ exactly when $d \mid m$. The bijection 
 If $v \in \Z_p^\times$ reduces to a square $\bar c^2$ in $\F_p$, with $c \in \Z_p^\times$,
 then $F(w) \coloneqq w^2 - v$ has $F(c) \in p\Z_p$ and $F'(c) = 2c \in \Z_p^\times$, so $v$ is
 a square by \cref{kummer:lem:hensel}. Conversely, squares of units reduce to squares. So
-$\Z_p^\times/\Z_p^{\times 2} \cong \F_p^\times/\F_p^{\times 2}$, of order $2$ by
-\ref{kummer:it:loc-finite}, with representatives $1, u$. As $\Qp^\times = p^{\Z} \times
+reduction induces an isomorphism $\Z_p^\times/\Z_p^{\times 2} \to \F_p^\times/\F_p^{\times 2}$, of order $2$ by
+\ref{kummer:it:loc-finite}, with representatives $1, u$. Since $\Qp^\times = p^{\Z} \times
 \Z_p^\times$ and $p^2$ is a square, $\Qp^\times/\Qp^{\times 2}$ has order $4$, with
 representatives $1, u, p, up$. By \cref{kummer:prob:kseq}\ref{kummer:it:kseq-quadratic}, the quadratic
 extensions are $\Qp(\sqrt d)$ for $d = u, p, up$. By \cref{kummer:prop:kummer-unramified}, the
-unramified one is $\Qp(\sqrt u)$, as $v_p(u) = 0$ is even.
+unramified one is $\Qp(\sqrt u)$, since $v_p(u) = 0$, which is even.
 \end{solution}
   \item\label{kummer:it:loc-two} Show that a unit $v \in \Z_2^\times$ is a square if and only if
         $v \equiv 1 \pmod 8$. Deduce that $\Q_2^\times/\Q_2^{\times 2}$ has order $8$, with
@@ -7075,8 +7093,8 @@ An odd integer has square $\equiv 1 \pmod 8$, and the same holds in $\Z_2$, by c
 so squares of units are $\equiv 1 \pmod 8$. Conversely, let $v \equiv 1 \pmod 8$ and
 $c \coloneqq (v - 1)/4 \in 2\Z_2$. Then $F(w) = w^2 + w - c$ has $F(0) = -c \in 2\Z_2$ and
 $F'(0) = 1$, so it has a root $b \in \Z_2$ by \cref{kummer:lem:hensel}, and
-$(2b + 1)^2 = 4(b^2 + b) + 1 = 4c + 1 = v$. Hence
-$\Z_2^\times/\Z_2^{\times 2} \cong (\Z/8\Z)^\times = \{\pm 1, \pm 5\}$, and
+$(2b + 1)^2 = 4(b^2 + b) + 1 = 4c + 1 = v$. Hence reduction modulo $8$ induces an
+isomorphism $\Z_2^\times/\Z_2^{\times 2} \to (\Z/8\Z)^\times = \{\pm 1, \pm 5\}$, and
 $\Q_2^\times/\Q_2^{\times 2}$, with $\Q_2^\times = 2^{\Z} \times \Z_2^\times$, has the eight
 representatives $\pm 1, \pm 5, \pm 2, \pm 10$. By
 \cref{kummer:prob:kseq}\ref{kummer:it:kseq-quadratic}, the quadratic extensions of $\Qp$ correspond to
@@ -7091,13 +7109,13 @@ extensions of $\Q_2$, only $\Q_2(\sqrt 5) = \Q_2(\sqrt{-3})$ is unramified.
 
 \begin{wsdefinition}[{The group $k(S, m)$ \cite{Silverman09}*{Theorem~X.1.1(c)}}]
 \label{kummer:def:kSm}
-Let $k$ be a number field, $S$ a finite set of places of $k$ containing the archimedean
-ones, and
+Let $k$ be a number field and $S$ a finite set of places of $k$ containing the archimedean
+ones. Write $v$ also for the normalized valuation of a non-archimedean place $v$, and let
 \[
 k(S, m) \coloneqq \{a \in k^\times/k^{\times m} : v(a) \equiv 0 \pmod m \text{ for all }
-v \notin S\},
+v \notin S\}.
 \]
-where $v$ runs over the normalized valuations of $k$. Let $\calO_S$ be the ring of $S$-integers, the
+Let $\calO_S$ be the ring of $S$-integers, the
 $a \in k$ with $v(a) \geq 0$ for all $v \notin S$, and $\Cl(\calO_S)$ its ideal class
 group. For $k = \Q$ we list only the primes in $S$, and in \cite{Poonen02}*{\S 10},
 $\Q(S, 2)$ is written $\langle -1, S \rangle$.
@@ -7119,8 +7137,7 @@ The group $\Cl(\calO_S)$ is finite, and $\calO_S^\times$ is finitely generated
 Every $a \in \Q^\times$ is $\pm\prod_p p^{v_p(a)}$, uniquely. Modulo squares only the sign
 and the parities of the $v_p(a)$ matter, so
 $a \mapsto (\operatorname{sign} a, (v_p(a) \bmod 2)_p)$ is an isomorphism from
-$\Q^\times/\Q^{\times 2}$ to $\{\pm 1\} \times \bigoplus_p \Z/2\Z$, where the sum is over
-the primes.
+$\Q^\times/\Q^{\times 2}$ to $\{\pm 1\} \times \bigoplus_{p \text{ prime}} \Z/2\Z$.
 \end{solution}
   \item\label{kummer:it:glob-S} Let $S$ be a finite set of primes. Show that $\Q(S, 2)$ is the
         subgroup generated by $-1$ and the primes in $S$, of order $2^{\#S + 1}$.
@@ -7167,12 +7184,12 @@ G, m := pSelmerGroup(2, {PowerIdeal(OK)|});
 [K | G.i @@ m : i in [1..Ngens(G)]];  // [ -1, 2 ]
 \end{magma}
 \begin{solution}
-\ans{$a \mapsto [\mathfrak a]$, where $a\calO_S = \mathfrak a^m$.}
+\ans{$a \mapsto [\mathfrak a]$ for $a\calO_S = \mathfrak a^m$.}
 If $a$ represents an element of $k(S, m)$, its fractional ideal $a\calO_S$ has all
 exponents divisible by $m$, so it is $\mathfrak a^m$ for a unique fractional ideal
 $\mathfrak a$. Replacing $a$ by $ac^m$ replaces $\mathfrak a$ by $c\mathfrak a$, so
 $a \mapsto [\mathfrak a]$ is a well defined homomorphism to $\Cl(\calO_S)$, with values in
-$\Cl(\calO_S)[m]$, as $\mathfrak a^m$ is principal. It is surjective: if $\mathfrak a^m = a\calO_S$,
+$\Cl(\calO_S)[m]$, since $\mathfrak a^m$ is principal. It is surjective: if $\mathfrak a^m = a\calO_S$,
 then $a$ represents an element of $k(S, m)$ mapping to $[\mathfrak a]$. Its kernel: if
 $\mathfrak a = c\calO_S$, then $a/c^m \in \calO_S^\times$, so the kernel is the image of
 $\calO_S^\times$. Finally, $u \in \calO_S^\times$ maps to $1$ in $k^\times/k^{\times m}$ if
@@ -7183,7 +7200,7 @@ $v \notin S$. So $\calO_S^\times/\calO_S^{\times m}$ injects. Both ends are fini
 For $k = \Q(\sqrt{-5})$ and $S$ archimedean, $\calO_S = \Z[\sqrt{-5}]$, with unit group
 $\{\pm 1\}$, so $\calO_S^\times/\calO_S^{\times 2}$ is generated by $-1$. The class group has
 order $2$ (\Magma), generated by $\mathfrak p \coloneqq (2, 1 + \sqrt{-5})$, which is not
-principal, as no element of $\Z[\sqrt{-5}]$ has norm $2$. And
+principal, since no element of $\Z[\sqrt{-5}]$ has norm $2$. And
 $\mathfrak p^2 = (2)$. So $2$ represents an element of $k(S, 2)$ mapping to $[\mathfrak p]$, and
 $k(S, 2) = \langle -1, 2 \rangle$, of order $4$, as \Magma\ says.
 \begin{solremark}
@@ -7229,7 +7246,7 @@ $E(\Q)/2E(\Q)$. \Cref{weak-mw:prob:example} tests the bound on $y^2 = x^3 - x$.
         $\Gal_F \coloneqq \Gal(\Qbar/F)$.
   \item For $Q \in E(\Qbar)$, the field $\Q(Q)$ generated by the coordinates of $Q$, and
         the point $\sigma(Q)$, obtained by applying $\sigma \in \Gal_\Q$ to the coordinates.
-  \item The compositum $L$ of the fields $\Q(Q)$ for $Q \in E(\Qbar)$ with
+  \item The compositum $L$ of the fields $\Q(Q)$ for all $Q \in E(\Qbar)$ with
         $2Q \in E(\Q)$. Silverman writes $L = \Q([2]^{-1}E(\Q))$.
   \item The quotient $B/2 \coloneqq B/2B$ of an abelian group $B$, and the group
         $\Q^\times/\Q^{\times 2}$ of classes of rational numbers modulo squares.
@@ -7266,7 +7283,7 @@ $\Gal(\Qbar^H/\Q) \cong \Gal_\Q/H$ by restriction. In particular, $\Qbar^{\Gal_\
 \label{weak-mw:def:cohomology}
 Let $A$ be a discrete $\Gal_\Q$-module. A \defi{$1$-cocycle} is a continuous map
 $\xi\colon \Gal_\Q \to A$, $\sigma \mapsto \xi_\sigma$, with
-$\xi_{\sigma\tau} = \xi_\sigma + \sigma\xi_\tau$ for all $\sigma, \tau$. For $a \in A$,
+$\xi_{\sigma\tau} = \xi_\sigma + \sigma\xi_\tau$ for all $\sigma, \tau$. For each $a \in A$,
 the map $\sigma \mapsto \sigma a - a$ is a $1$-cocycle, and the $1$-cocycles of this form
 are the \defi{$1$-coboundaries}. Then
 $H^1(\Gal_\Q, A)$ is the group of $1$-cocycles modulo the $1$-coboundaries. For an
@@ -7308,7 +7325,7 @@ it commutes with $\sigma$. Hence
 \[
 2\bigl(\sigma(Q) - Q\bigr) = \sigma(2Q) - 2Q = \sigma(P) - P = O,
 \]
-as $P$ is a rational point. Any other choice is $Q + T$ with $T \in E[2](\Qbar)$, and
+since $P$ is a rational point. Any other choice is $Q + T$ with $T \in E[2](\Qbar)$, and
 $\sigma(T) = T$ because $T \in E(\Q)$. So $\sigma(Q + T) - (Q + T) = \sigma(Q) - Q$.
 \end{solution}
   \item\label{weak-mw:it:pair-bilinear} Let $P, P' \in E(\Q)$ and $\sigma, \tau \in \Gal_\Q$. Show
@@ -7370,7 +7387,7 @@ $\Qbar$-points \cite{Silverman09}*{Proposition~II.2.3}, and its kernel is $E[2](
 by definition. Every point of $E(\Qbar)$ has coordinates in a finite extension $F$ of
 $\Q$, so its stabilizer contains the open subgroup $\Gal_F$, and the module is discrete.
 By \cref{weak-mw:prop:les}, $\delta(P)$ is the class of $\sigma \mapsto \sigma(Q) - Q$ with $2Q = P$, which is
-$\kappa(P, \cdot)$. As $\Gal_\Q$ acts trivially on $E[2](\Qbar)$, \cref{weak-mw:prop:trivial}
+$\kappa(P, \cdot)$. Since $\Gal_\Q$ acts trivially on $E[2](\Qbar)$, \cref{weak-mw:prop:trivial}
 identifies $H^1(\Q, E[2])$ with $\Hom_{\mathrm{conts}}(\Gal_\Q, E[2](\Qbar))$, a group
 in which every coboundary is $0$. The exact sequence of \cref{weak-mw:prop:les} reads
 \[
@@ -7428,7 +7445,7 @@ Suppose that $p \nmid \Delta$. Every $Q \in E(\Qbar_p)$ has projective coordinat
 $[X : Y : Z]$ in the valuation ring of $\Qbar_p$, not all in its maximal ideal, and
 $\bar Q \coloneqq [\bar X : \bar Y : \bar Z] \in E_p(\Fbar_p)$. The reduction map
 $E(\Qbar_p) \to E_p(\Fbar_p)$, $Q \mapsto \bar Q$, is a homomorphism, and
-$\overline{\sigma(Q)} = \bar\sigma(\bar Q)$ for $\sigma \in \Gal_{\Qp}$.
+$\overline{\sigma(Q)} = \bar\sigma(\bar Q)$ for all $\sigma \in \Gal_{\Qp}$.
 \end{wsproposition}
 
 \begin{wsproposition}[{Kummer theory \cite{Silverman09}*{Exercise~8.4}}]
@@ -7462,7 +7479,7 @@ and of the primes in $S$, so it has order $2^{s + 1}$.
 By \cref{weak-mw:prob:pairing}\ref{weak-mw:it:pair-bilinear} and \ref{weak-mw:it:pair-kernels},
 $\sigma \mapsto \kappa(\cdot, \sigma)$ is an injective homomorphism
 $\Gal(L/\Q) \hookrightarrow \Hom(E(\Q), E[2](\Qbar))$. The target is abelian and killed
-by $2$, so the same holds for $\Gal(L/\Q)$. As $L/\Q$ is Galois, \cref{weak-mw:prop:kummer}
+by $2$, so the same holds for $\Gal(L/\Q)$. Since $L/\Q$ is Galois, \cref{weak-mw:prop:kummer}
 applies to $F = L$.
 \end{solution}
   \item\label{weak-mw:it:unr-injective} Let $p \notin S$. Show that $E$ has good reduction at $p$,
@@ -7491,7 +7508,7 @@ By \cref{weak-mw:prop:reduction} and $\bar\sigma = 1$,
 \overline{\sigma(Q) - Q} = \bar\sigma(\bar Q) - \bar Q = \bar Q - \bar Q = \bar O.
 \]
 By \cref{weak-mw:prob:pairing}\ref{weak-mw:it:pair-defined}, $\sigma(Q) - Q \in E[2](\Qbar)$, so $\sigma(Q) = Q$ by
-\ref{weak-mw:it:unr-injective}. So $\sigma$ fixes the coordinates of $Q$, hence $\Q(Q)$. As this holds
+\ref{weak-mw:it:unr-injective}. So $\sigma$ fixes the coordinates of $Q$, hence $\Q(Q)$. Since this holds
 for every such $Q$, the element $\sigma$ fixes their compositum $L$. Hence $I_p \subseteq \Gal_L$.
 \begin{solremark}
 In the language of \cref{weak-mw:prob:pairing}\ref{weak-mw:it:pair-delta}, the homomorphism
@@ -7505,7 +7522,7 @@ Item \ref{weak-mw:it:unr-injective} is where rational $2$-torsion makes this ele
         $\#\Gal(L/\Q) \leq 2^{s + 1}$ and $\#E(\Q)/2E(\Q) \leq 4^{s + 1}$.
 \begin{solution}
 \ans{$\#E(\Q)/2E(\Q) \leq 4^{s + 1}$.}
-Let $d$ represent a class of $D$, and let $p \notin S$, so $p$ is odd, as $2 \in S$. Then
+Let $d$ represent a class of $D$, and let $p \notin S$, so $p$ is odd, since $2 \in S$. Then
 $\sqrt d \in L$, and $I_p$ fixes $L$ by \ref{weak-mw:it:unr-inertia}, so $\Q(\sqrt d)$ is
 unramified at $p$, and $v_p(d)$ is even by \cref{weak-mw:prop:quadratic}. So $D \subseteq \Q(S, 2)$,
 an $\F_2$-vector space of dimension $s + 1$ (\cref{weak-mw:def:QS2}). If $d_1, \dots, d_n$, with
@@ -7531,13 +7548,13 @@ $\#E(\Q)/2E(\Q) = 2^{r + 2}$, and the bound says $r \leq 2s$.
 
 This section runs \cref{weak-mw:prob:unramified} on $y^2 = x^3 - x$, that is,
 $(e_1, e_2, e_3) = (0, 1, -1)$. The images of its points of order two under the explicit
-form of the Kummer map are \cite{Silverman09}*{Proposition~X.1.4}.
+form of the Kummer map are computed in \cite{Silverman09}*{Proposition~X.1.4}.
 
 \begin{problem}[The curve $y^2 = x^3 - x$]
 \label{weak-mw:prob:example}
 In this problem, $E$ is the curve $y^2 = x^3 - x$, with $T_1 = (0, 0)$, $T_2 = (1, 0)$ and
 $T_3 = (-1, 0)$. \Magma\ finds its rank and its torsion subgroup, and checks that the
-halves of each $T_i$ are defined over $\Q(\zeta_8)$:
+halves of each $T_k$ are defined over $\Q(\zeta_8)$:
 \begin{magma}
 E := EllipticCurve([-1, 0]);
 Rank(E);                         // 0 true
@@ -7556,8 +7573,8 @@ The differences $e_i - e_j$ are $\pm 1$ and $\pm 2$, so $S = \{2\}$ and $s = 1$.
 $\Q(S, 2) = \langle -1, 2 \rangle$, so $L \subseteq \Q(i, \sqrt 2)$, and the bound is
 $4^2 = 16$.
 \end{solution}
-  \item\label{weak-mw:it:ex-halve} For $i = 1, 2, 3$, find the four $Q \in E(\Qbar)$ with
-        $2Q = T_i$, and show that $L = \Q(i, \sqrt 2) = \Q(\zeta_8)$.\hint{for
+  \item\label{weak-mw:it:ex-halve} For $k = 1, 2, 3$, find the four $Q \in E(\Qbar)$ with
+        $2Q = T_k$, and show that $L = \Q(i, \sqrt 2) = \Q(\zeta_8)$.\hint{for
         $Q = (x, y)$ with $y \neq 0$, the duplication formula on this curve reads
         $x(2Q) = (x^2 + 1)^2/(4y^2)$.}
 \begin{solution}
@@ -7567,22 +7584,22 @@ $y^2 = x^3 - x$. For $T_1$, $x(2Q) = 0$ gives $x^2 = -1$. Then $y^2 = x(x^2 - 1)
 \[
 Q = (i, \pm(1 - i)), \quad (-i, \pm(1 + i)),
 \]
-as $(1 - i)^2 = -2i$ and $(1 + i)^2 = 2i$. For $T_2$, $x(2Q) = 1$ gives
+since $(1 - i)^2 = -2i$ and $(1 + i)^2 = 2i$. For $T_2$, $x(2Q) = 1$ gives
 $(x^2 + 1)^2 = 4(x^3 - x)$, that is, $(x^2 - 2x - 1)^2 = 0$, so $x = 1 \pm \sqrt 2$. Then
 $x^2 - 1 = 2x$, so $y^2 = 2x^2$ and $Q = (x, \pm\sqrt 2\, x)$. For $T_3$, $x(2Q) = -1$
 gives $(x^2 + 2x - 1)^2 = 0$, so $x = -1 \pm \sqrt 2$. Then $x^2 - 1 = -2x$, so
-$y^2 = -2x^2$ and $Q = (x, \pm\sqrt{-2}\, x)$. As $E(\Q) = \{O, T_1, T_2, T_3\}$, the field $L$ is the compositum of $\Q(i)$, $\Q(\sqrt 2)$
-and $\Q(\sqrt 2, \sqrt{-2})$, which is $\Q(i, \sqrt 2) = \Q(\zeta_8)$, as
+$y^2 = -2x^2$ and $Q = (x, \pm\sqrt{-2}\, x)$. Since $E(\Q) = \{O, T_1, T_2, T_3\}$, the field $L$ is the compositum of $\Q(i)$, $\Q(\sqrt 2)$
+and $\Q(\sqrt 2, \sqrt{-2})$, which is $\Q(i, \sqrt 2) = \Q(\zeta_8)$, since
 $\zeta_8 = (1 + i)/\sqrt 2$. It is ramified at $2$ only, as it should be.
 \end{solution}
   \item\label{weak-mw:it:ex-pairing} Let $\sigma, \tau \in \Gal(L/\Q)$ with $\sigma(i) = -i$,
         $\sigma(\sqrt 2) = \sqrt 2$, $\tau(i) = i$ and $\tau(\sqrt 2) = -\sqrt 2$. Compute
-        $\kappa(T_i, \sigma)$ and $\kappa(T_i, \tau)$ for $i = 1, 2, 3$, and deduce that no $T_i$ lies in
+        $\kappa(T_k, \sigma)$ and $\kappa(T_k, \tau)$ for $k = 1, 2, 3$, and deduce that no $T_k$ lies in
         $2E(\Q)$. Compute $\#E(\Q)/2E(\Q)$ and compare it with the bound of
         \ref{weak-mw:it:ex-bound}.
 \begin{solution}
 \ans{$\#E(\Q)/2E(\Q) = 4$, against the bound $16$.}
-By bilinearity it is enough to treat $T_1$ and $T_2$, as $T_3 = T_1 + T_2$. Take the
+By bilinearity it is enough to treat $T_1$ and $T_2$, since $T_3 = T_1 + T_2$. Take the
 half $Q = (i, 1 - i)$ of $T_1$. It is fixed by $\tau$, so $\kappa(T_1, \tau) = O$. And
 $\sigma(Q) = (-i, 1 + i)$, while $-Q = (i, i - 1)$. The line through these two points has
 slope $(i - 1 - 1 - i)/(2i) = i$, so $\sigma(Q) - Q$ has $x$-coordinate
@@ -7599,8 +7616,8 @@ T_2 & O & T_1 \\
 T_3 & T_3 & T_1
 \end{array}
 \]
-No row vanishes, so no $T_i$ lies in $2E(\Q)$, by
-\cref{weak-mw:prob:pairing}\ref{weak-mw:it:pair-kernels}. As $E(\Q) = E[2](\Qbar)$, also
+No row vanishes, so no $T_k$ lies in $2E(\Q)$, by
+\cref{weak-mw:prob:pairing}\ref{weak-mw:it:pair-kernels}. Since $E(\Q) = E[2](\Qbar)$, also
 $2E(\Q) = \{O\}$ directly. Hence
 $\#E(\Q)/2E(\Q) = 4$. The pairing is perfect, as it should be: $\Gal(L/\Q)$ has order $4$,
 and only $4$ of the $16$ homomorphisms $\Gal(L/\Q) \to E[2](\Qbar)$ come from rational
@@ -7706,7 +7723,7 @@ $\lvert h(2P) - 4h(P) \rvert \leq c + \lvert h(0) \rvert \leq 3c/2$.
         with $h(P + Q) \leq 2h(P) + C(Q)$ for all $P \in A$, and give $C(Q)$ explicitly.
 \begin{solution}
 \ans{$d_{n+1} = 2d_n + d_{n-1} + c$, $d_0 = c/2$, $d_1 = 0$, $C(Q) = 2h(Q) + 2c' + c$.}
-Fix $P \in A$, and let $e_n \coloneqq h(nP) - n^2 h(P)$ for $n \in \Z$. By
+Fix $P \in A$, and let $e_n \coloneqq h(nP) - n^2 h(P)$ for each $n \in \Z$. By
 \ref{heights:it:ht-constants}, $\lvert e_0 \rvert = \lvert h(0) \rvert \leq c/2$, and $e_1 = 0$. So
 $d_0 = c/2$ and $d_1 = 0$ work.
 
@@ -7821,7 +7838,7 @@ Since $\rho > 0$, induction gives
 h(P_n) \leq \rho^n h(P) + \frac{C}{b}\bigl(1 + \rho + \dots + \rho^{n-1}\bigr)
 \leq \rho^n h(P) + \frac{C}{b - a},
 \]
-where the last step uses $C \geq 0$. For $n$ large, $\rho^n h(P) \leq 1$, so
+where the last step uses $C \geq 0$. For all sufficiently large $n$, we have $\rho^n h(P) \leq 1$, so
 $h(P_n) \leq 1 + C/(b - a)$, and $P = m^n P_n + \sum_{j=1}^{n} m^{j-1} Q_{i_j}$. The set
 $\{h \leq 1 + C/(b - a)\}$ is finite by the Northcott property. No lower bound on $h$ is
 needed.
@@ -7864,7 +7881,7 @@ unbounded.
 \ans{Northcott if and only if $w_i \to \infty$. The quotient $A/m$ is infinite.}
 Each map $x \mapsto \sqrt{w_i}\,x_i$ is a homomorphism $A \to \R$, so each
 $w_i x_i^2$ satisfies the parallelogram law, by \cref{heights:prob:heights}\ref{heights:it:ht-squares}, and the sums are
-finite. Suppose $w_i \to \infty$ and let $C \in \R$. Only finitely many $i$ have $w_i \leq C$.
+finite. Suppose that $w_i \to \infty$, and let $C \in \R$. Only finitely many $i$ have $w_i \leq C$.
 If $h(x) \leq C$ and $x_i \neq 0$, then $w_i \leq w_i x_i^2 \leq C$, so $x$ is supported on
 those $i$, with $\lvert x_i \rvert \leq \sqrt{C/w_i}$. So $\{h \leq C\}$ is finite. If $w_i$
 does not tend to infinity, then $w_i \leq C$ for infinitely many $i$, and the corresponding
@@ -7968,7 +7985,7 @@ set $\{x \in \Z^r : \lvert x \rvert^2 \leq 2C/\lambda\}$.
 The converse holds: a quadratic height on $\Z^r$ with the Northcott property is positive
 definite \cite{Silverman09}*{Lemma~VIII.9.5}. Its proof needs Minkowski's theorem, and
 \cite{Silverman09}*{Exercise~8.16} shows why: $q(x, y) = (x - \sqrt 2\, y)^2$ is positive on
-$\Z^2 \setminus \{0\}$ without being positive definite. That is for next time. Note that a
+$\Z^2 \setminus \{0\}$ without being positive definite. That is for next time. A
 quadratic height can be negative, as $G = -1$ on $\Z$ shows.
 \end{solremark}
 \end{solution}
@@ -8000,8 +8017,8 @@ number field.
         non-archimedean places.
   \item For $v \in \Places_K$, the completion $K_v$, the absolute value
         $\lvert\ \rvert_v$ on $K_v$ extending the usual absolute value on $\Q_p$ or $\R$,
-        and the local degree $n_v \coloneqq [K_v : \Q_v]$, where $\Q_v$ is the completion
-        of $\Q$ at the restriction of $v$.
+        and, for the completion $\Q_v$ of $\Q$ at the restriction of $v$, the local degree
+        $n_v \coloneqq [K_v : \Q_v]$.
   \item For a point $P = [x_0 : \dots : x_N]$ of $\PP^N(K)$ and $v \in \Places_K$, the
         number $\lvert P \rvert_v \coloneqq \max_i \lvert x_i \rvert_v$. It depends on the
         choice of coordinates.
@@ -8020,8 +8037,8 @@ small height.
 \label{proj-heights:prop:formulas}
 \begin{enumerate}
   \item\label{proj-heights:it:formulas-extension} Let $L$ be a finite extension of $K$, and let
-        $v \in \Places_K$. Then $\sum_{w \mid v} n_w = [L : K]\, n_v$, the sum over the
-        places $w \in \Places_L$ that restrict to $v$.
+        $v \in \Places_K$. Then the sum of $n_w$ over the
+        places $w \in \Places_L$ that restrict to $v$ is $\sum_{w \mid v} n_w = [L : K]\, n_v$.
   \item\label{proj-heights:it:formulas-product} Let $x \in K^\times$. Then
         $\prod_{v \in \Places_K} \lvert x \rvert_v^{n_v} = 1$.
 \end{enumerate}
@@ -8054,9 +8071,9 @@ In particular, $H(P)$ does not depend on the choice of $K$, and $H(P) \geq 1$.
 
 \begin{wstheorem}[{Northcott's theorem \cite{Silverman09}*{Theorem~VIII.5.11}}]
 \label{proj-heights:thm:northcott}
-Let $C$ and $d$ be real numbers. Then the set of points $P \in \PP^N(\Qbar)$ with
-$H(P) \leq C$ and $[\Q(P) : \Q] \leq d$ is finite, where $\Q(P)$ is the field generated by the
-ratios $x_i/x_j$ with $x_j \neq 0$ of the coordinates of $P$. In particular, the set
+For $P \in \PP^N(\Qbar)$, let $\Q(P)$ be the field generated by the ratios $x_i/x_j$ with
+$x_j \neq 0$ of the coordinates of $P$. Let $C$ and $d$ be real numbers. Then the set of
+points $P \in \PP^N(\Qbar)$ with $H(P) \leq C$ and $[\Q(P) : \Q] \leq d$ is finite. In particular, the set
 $\{P \in \PP^N(K) : H_K(P) \leq C\}$ is finite.
 \end{wstheorem}
 
@@ -8231,7 +8248,7 @@ least $1$. By induction on $N$, for every $v \in \Places_K$,
 \max(\lvert x_1 \cdots x_N \rvert_v, 1) \leq \prod_{i=1}^N \max(\lvert x_i \rvert_v, 1).
 \]
 Raise to the power $n_v$, multiply over $v$, and take the $[K : \Q]$-th root. For $x = 2$,
-the product $x \cdot x^{-1} = 1$ has height $1 < H(2)H(1/2) = 4$.
+the product $xx^{-1} = 1$ has height $1 < H(2)H(1/2) = 4$.
 \end{solution}
   \item\label{proj-heights:it:bp-sum} Show that
         $H(x_1 + x_2 + \dots + x_N) \leq N\, H(x_1) H(x_2) \cdots H(x_N)$, and that the
@@ -8244,7 +8261,7 @@ Let $K$ be a number field containing $x_1, \dots, x_N$, and $v \in \Places_K$. L
 $\epsilon(v) \coloneqq 1$ if $v$ is archimedean and $\epsilon(v) \coloneqq 0$ otherwise. The
 triangle inequality, or the ultrametric one, gives
 $\lvert x_1 + \dots + x_N \rvert_v \leq N^{\epsilon(v)} \max_i \lvert x_i \rvert_v$. Since
-moreover $\max_i a_i \leq \prod_i \max(a_i, 1)$ for $a_i \geq 0$,
+moreover $\max_i a_i \leq \prod_i \max(a_i, 1)$ for all real $a_1, \dots, a_N \geq 0$,
 \[
 \max(\lvert x_1 + \dots + x_N \rvert_v, 1)
 \leq N^{\epsilon(v)} \max\bigl(\max_i \lvert x_i \rvert_v, 1\bigr)
@@ -8310,8 +8327,8 @@ This section is \cite{Silverman09}*{Exercise~8.9}, which extends
 \cite{Silverman09}*{Remark~VIII.5.5} from $\Q$ to a number field. The description of the
 non-archimedean places is \cite{Hindry&Silverman00}*{Proposition~B.1.3} and the discussion
 before it. For a nonzero prime ideal $\pp$ of $\calO_K$, let
-$\ord_\pp\colon K^\times \to \Z$ be the exponent of $\pp$ in the factorization of the
-fractional ideal $x\calO_K$, and $\Nm \pp \coloneqq \#\calO_K/\pp$. The norm extends
+$\ord_\pp\colon K^\times \to \Z$ send $x$ to the exponent of $\pp$ in the factorization of
+the fractional ideal $x\calO_K$, and $\Nm \pp \coloneqq \#\calO_K/\pp$. The norm extends
 multiplicatively to fractional ideals: $\Nm_{K/\Q} \mathfrak a \coloneqq \prod_\pp
 (\Nm \pp)^{\ord_\pp \mathfrak a}$.
 
@@ -8387,7 +8404,7 @@ field has one archimedean place, complex, with $n_v = 2$, where
 $\lvert P \rvert_v^2 = \max(\lvert 2 \rvert^2, \lvert 1 + a \rvert^2) = \max(4, 6) = 6$.
 So $H_K(P) = 6/2 = 3$ and $H(P) = 3^{1/2}$.
 
-Coordinates of $P$ are $\lambda \cdot 2$ and $\lambda(1 + a)$ for some $\lambda \in K^\times$,
+Coordinates of $P$ are $2\lambda$ and $\lambda(1 + a)$ for some $\lambda \in K^\times$,
 and they generate $\lambda\mathfrak b$, which is not principal, hence not $\calO_K$. In the
 output, $\mathtt{arch} = 6$ is the archimedean product, and $\mathtt{fin} = 1/2$ the
 non-archimedean one, which is $(\Nm \mathfrak b)^{-1}$. Finally,
@@ -8424,7 +8441,7 @@ Silverman's proof of the Mordell--Weil theorem over $\Q$.
 \item A number field $k$, elements $a, b \in k$ with
   $\Delta \coloneqq -16(4a^3 + 27b^2) \neq 0$, and the elliptic curve
   $E_{a,b}\colon y^2 = x^3 + ax + b$ over $k$.
-\item The height $H$ on $\PP^N(\Qbar)$, and $h \coloneqq \log H$. For $t \in \Q$, with $t = u/w$ in lowest terms,
+\item The height $H$ on $\PP^N(\Qbar)$, and $h \coloneqq \log H$. For every $t \in \Q$, written $t = u/w$ in lowest terms,
   $H([t : 1]) = \max(\lvert u \rvert, \lvert w \rvert)$. See   \cite{Silverman09}*{\S VIII.5}.
 \item The $x$-coordinate $x\colon E_{a,b} \to \PP^1$, with $x(O) = [1 : 0]$, and
   the height $h_x(P) \coloneqq h(x(P))$ of a point $P \in E_{a,b}(\Qbar)$. So
@@ -8459,12 +8476,13 @@ $m \coloneqq \min_i v(\alpha_i)$, and $I \coloneqq \{i : v(\alpha_i) = m\}$.
 \begin{solution}
 \ans{The other terms add up to an element of valuation $> m$.}
 The inequality follows from the definition, by induction on $n$. For the equality, first
-let $n = 2$ and $v(\alpha_1) < v(\alpha_2)$. If $v(\alpha_1 + \alpha_2) > v(\alpha_1)$, then
+let $n = 2$ and $v(\alpha_1) < v(\alpha_2)$. Since $v(-\alpha_2) = v(\alpha_2)$,
 \[
 v(\alpha_1) = v\bigl((\alpha_1 + \alpha_2) - \alpha_2\bigr)
-\geq \min\bigl(v(\alpha_1 + \alpha_2), v(\alpha_2)\bigr) > v(\alpha_1),
+\geq \min\bigl(v(\alpha_1 + \alpha_2), v(\alpha_2)\bigr).
 \]
-a contradiction, since $v(-\alpha_2) = v(\alpha_2)$. In general, let $I = \{1\}$. Then
+This minimum is not $v(\alpha_2)$, which is larger than $v(\alpha_1)$. So
+$v(\alpha_1) \geq v(\alpha_1 + \alpha_2) \geq \min\bigl(v(\alpha_1), v(\alpha_2)\bigr) = v(\alpha_1)$. In general, let $I = \{1\}$. Then
 $v(\alpha_2 + \dots + \alpha_n) \geq \min_{i \geq 2} v(\alpha_i) > m$, and the case $n = 2$
 applies to $\alpha_1$ and $\alpha_2 + \dots + \alpha_n$.
 \end{solution}
@@ -8476,7 +8494,7 @@ applies to $\alpha_1$ and $\alpha_2 + \dots + \alpha_n$.
 Let $\beta_i \coloneqq \alpha_i/\pi^m$, so that $v(\beta_i) \geq 0$, with equality exactly for
 $i \in I$. Then $v(\alpha_1 + \dots + \alpha_n) = m + v(\beta_1 + \dots + \beta_n)$, and
 $\beta_1 + \dots + \beta_n \in \calO_v$ has valuation $0$ if and only if its reduction is
-nonzero. For $i \notin I$, $v(\beta_i) \geq 1$, so $\bar\beta_i = 0$, and the reduction is
+nonzero. For every $i \notin I$, we have $v(\beta_i) \geq 1$, so $\bar\beta_i = 0$, and the reduction is
 $\sum_{i \in I} \bar\beta_i$. For an example, take $v = v_p$ and $1 + (p - 1) = p$: both terms
 have valuation $0$, and their residues $1$ and $-1$ cancel.
 \begin{solremark}
@@ -8507,9 +8525,9 @@ For $t \in k$,
 \[
 H([t : 1])^{[k : \Q]} = \prod_{v \in \Places_k} \max(1, \lvert t \rvert_v)^{n_v},
 \]
-with $n_v \coloneqq [k_v : \Q_p]$ or $[k_v : \R]$. For the place of a nonzero prime ideal
-$\mfp$ of $\calO_k$, $\lvert t \rvert_v^{n_v} = N(\mfp)^{-v_\mfp(t)}$, where $N(\mfp)$ is the
-order of $\calO_k/\mfp$. The \defi{denominator ideal} of $t$ is
+with $n_v \coloneqq [k_v : \Q_p]$ or $[k_v : \R]$. For the place $v$ of a nonzero prime ideal
+$\mfp$ of $\calO_k$, with $N(\mfp) \coloneqq \#\calO_k/\mfp$, we have
+$\lvert t \rvert_v^{n_v} = N(\mfp)^{-v_\mfp(t)}$. The \defi{denominator ideal} of $t$ is
 $\mathfrak{d}(t) \coloneqq \prod_\mfp \mfp^{\max(0, -v_\mfp(t))}$, an ideal of $\calO_k$.
 \end{wsdefinition}
 
@@ -8526,10 +8544,10 @@ Write $x = x(P)$ and $y = y(P)$. Let $p$ be a prime with $v_p(x) < 0$. Since $a,
 $v_p(ax) \geq v_p(x) > 3v_p(x)$ and $v_p(b) \geq 0 > 3v_p(x)$, so $x^3$ is the only term of
 smallest valuation in $x^3 + ax + b$, and
 $2v_p(y) = v_p(x^3 + ax + b) = 3v_p(x)$ by \cref{ec-torsion-heights:prob:ultra}\ref{ec-torsion-heights:it:ultra-unique}. Then
-$v_p(x) = -2r$ and $v_p(y) = -3r$ for some integer $r \geq 1$. If $v_p(x) \geq 0$, then
-$v_p(y^2) = v_p(x^3 + ax + b) \geq 0$, so $v_p(y) \geq 0$. Let $d \coloneqq \prod_p p^r$, the
+$v_p(x) = -2r_p$ and $v_p(y) = -3r_p$ for some integer $r_p \geq 1$. If $v_p(x) \geq 0$, then
+$v_p(y^2) = v_p(x^3 + ax + b) \geq 0$, so $v_p(y) \geq 0$. Let $d \coloneqq \prod_p p^{r_p}$, the
 product over the primes with $v_p(x) < 0$. Then $n \coloneqq d^2x$ and $m \coloneqq d^3y$ are
-integers prime to $d$. As $\gcd(n, d^2) = 1$, the fraction $n/d^2$ is in lowest terms, and
+integers prime to $d$. Since $\gcd(n, d^2) = 1$, the fraction $n/d^2$ is in lowest terms, and
 $H(x(P)) = \max(\lvert n \rvert, d^2)$.
 \begin{solremark}
 So the rational points of $E_{a,b}$ with $H(x) \leq B$ have $\lvert n \rvert \leq B$ and
@@ -8547,7 +8565,7 @@ bound of \cite{Silverman09}*{Theorem~VIII.3.1} becomes a list of generators of $
 \begin{solution}
 \ans{The argument of \ref{ec-torsion-heights:it:shape-q} works at each prime $\mfp$.}
 Write $x = x(P)$ and $y = y(P)$. At a prime $\mfp$ with $v_\mfp(x) < 0$, the term $x^3$ is again
-the only one of smallest valuation, as $v_\mfp(a), v_\mfp(b) \geq 0$. So
+the only one of smallest valuation, since $v_\mfp(a), v_\mfp(b) \geq 0$. So
 $v_\mfp(x) = -2r_\mfp$ and $v_\mfp(y) = -3r_\mfp$ with $r_\mfp \geq 1$, and $v_\mfp(y) \geq 0$
 when $v_\mfp(x) \geq 0$. Let $\mathfrak{d} \coloneqq \prod_\mfp \mfp^{r_\mfp}$, over the primes with
 $v_\mfp(x) < 0$. Then $\mathfrak{d}(x) = \mathfrak{d}^2$ and $\mathfrak{d}(y) = \mathfrak{d}^3$. In \cref{ec-torsion-heights:def:height-k}, the
@@ -8641,7 +8659,7 @@ height.
 \begin{solution}
 \ans{Here $x(2T) = 0$ and $x(4T) = 0$, so $4T = -2T$.}
 By \cref{ec-torsion-heights:prop:dup-formula} with $a = 0$ and $b = 1$, $x(2T) = (16 - 16)/(4 \cdot 9) = 0$, so
-$2T = (0, \pm 1)$, and $x(4T) = 0/4 = 0$. So $4T = \pm 2T$. As $y(T) \neq 0$, $2T \neq O$, so
+$2T = (0, \pm 1)$, and $x(4T) = 0/4 = 0$. So $4T = \pm 2T$. Since $y(T) \neq 0$, we have $2T \neq O$, so
 $4T \neq 2T$, and $4T = -2T$, that is, $6T = O$. The order is not $1$, $2$ or $3$: $T \neq O$,
 $2T \neq O$, and $3T = O$ would mean $x(2T) = x(T) = 2$. So $T$ has order $6$, and
 $h_x(T) = \log H(2) = \log 2$.
@@ -8657,7 +8675,7 @@ By \cref{ec-torsion-heights:prop:dup-formula} with $a = b = 1$, $x(2P) = 1/4$, a
 x(4P) = \frac{(1/4)^4 - 2(1/4)^2 - 8(1/4) + 1}{4\bigl((1/4)^3 + 1/4 + 1\bigr)}
 = \frac{-287/256}{81/16} = -\frac{287}{1296},
 \]
-in lowest terms, as $287 = 7 \cdot 41$. If $P$ were a torsion point, so would be $4P$, and
+in lowest terms, since $287 = 7 \cdot 41$. If $P$ were a torsion point, so would be $4P$, and
 \ref{ec-torsion-heights:it:kron-bound}, which uses only the lower bound, would give
 $H(x(4P)) \leq 619^{1/3} < 9$. But $H(x(4P)) = 1296$. So $P$ has infinite order.
 \begin{solremark}
@@ -8667,10 +8685,10 @@ The Lutz--Nagell theorem \cite{Silverman09}*{Corollary~VIII.7.2} gives another p
 $x(2P) = 1/4$ is not an integer, so $2P$ is not a torsion point.
 \end{solremark}
 \begin{solremark}
-The canonical height $\hat h(P) \coloneqq \lim_{n \to \infty} 4^{-n} h_x(2^nP)$ gives the exact
+The canonical height $\hat h(P) \coloneqq \lim_{n \to \infty} 4^{-n} h_x(2^nP)$, twice
+Silverman's, gives the exact
 analogue of Kronecker's theorem: $\hat h(mP) = m^2\hat h(P)$, and $\hat h(P) = 0$ if and only
-if $P$ is a torsion point \cite{Silverman09}*{Theorem~VIII.9.3(b), (d)}, where $\hat h$ is
-half of ours. Writing $\hat h - h_x$ as a telescoping series with terms
+if $P$ is a torsion point \cite{Silverman09}*{Theorem~VIII.9.3(b), (d)}. Writing $\hat h - h_x$ as a telescoping series with terms
 $4^{-n-1}\bigl(h_x(2^{n+1}P) - 4h_x(2^nP)\bigr)$ gives $\lvert \hat h - h_x \rvert \leq C/3$.
 So \ref{ec-torsion-heights:it:kron-bound} says that $h_x(T)$ is within $C/3$ of $\hat h(T) = 0$.
 \end{solremark}
@@ -8762,7 +8780,7 @@ for some $b, c \in k$.
 \ans{Take $r = x(P)$ and $t = y(P)$.}
 Since $P \neq O$, it is an affine $k$-point $(x(P), y(P))$. The change of variables
 $x = x' + x(P)$, $y = y' + y(P)$ has $u = 1$ and $s = 0$, and gives $P$ the coordinates
-$(0, 0)$. As $(0, 0)$ satisfies the new equation, its constant term $a_6$ is $0$.
+$(0, 0)$. Since $(0, 0)$ satisfies the new equation, its constant term $a_6$ is $0$.
 \end{solution}
           \item\label{kubert-tate:it:tate-tangent} Suppose that $P = (0, 0)$, so that $a_6 = 0$. Show
                 that $a_3 \neq 0$, and that the change of variables with $u = 1$, $r = t = 0$
@@ -8824,7 +8842,7 @@ $x^3 - bx^2 = x^2(x - b) = 0$. So the line meets $E$ at $P$ twice and at $(b, 0)
 \[
 2P = -(b, 0) = \bigl(b, -(1 - c)b + b\bigr) = (b, bc).
 \]
-As $b \neq 0$, the line through $P$ and $2P$ is $y = cx$. On it the equation becomes
+Since $b \neq 0$, the line through $P$ and $2P$ is $y = cx$. On it the equation becomes
 \[
 c^2x^2 + (1 - c)cx^2 - bcx = x^3 - bx^2, \quad\text{that is,}\quad x(x - b)(x - c) = 0.
 \]
@@ -8843,7 +8861,7 @@ The point at infinity $O$ is none of $P$, $2P$ and $3P$, which are affine. So $m
         $r = t = 0$, compute the new coefficients $a_1', \dots, a_4'$.}
 \begin{solution}
 \ans{The change of variables is the identity.}
-As $P$ is $(0, 0)$ in both coordinates, $r = t = 0$. Substituting $x = u^2x'$ and
+Since $P$ is $(0, 0)$ in both coordinates, $r = t = 0$. Substituting $x = u^2x'$ and
 $y = u^3y' + su^2x'$ in \eqref{kubert-tate:eq:tate}, and dividing by $u^6$, gives as in
 \ref{kubert-tate:it:tate-tangent}
 \[
@@ -8860,7 +8878,7 @@ $a_2 = -b \neq 0$, and $u = 1$. Then $b' = -a_3' = b$, and $1 - c' = a_1' = a_1 
 \ans{Here $m = 4$ means $3P = -P$, and $m = 5$ means $3P = -2P$.}
 By \ref{kubert-tate:it:tate-multiples}, $m \geq 4$. So $m = 4$ if and only if $4P = O$, that is,
 $3P = -P$. By \cref{kubert-tate:prop:group-law}, $-P = (0, b)$, and $3P = (c, b - c)$ equals $(0, b)$
-if and only if $c = 0$. Likewise, $m = 5$ if and only if $5P = O$, since $5$ is prime,
+if and only if $c = 0$. Likewise, since $5$ is prime, we have $m = 5$ if and only if $5P = O$,
 that is, $3P = -2P$. Here $-2P = (b, 0)$, the third $k$-point on the tangent line at $P$,
 and $(c, b - c) = (b, 0)$ if and only if $c = b$.
 \begin{solremark}
@@ -8906,7 +8924,7 @@ $y = (d - 1)x$. On it the equation becomes
 x^3 - \bigl((d - 1)^2 + (1 - c)(d - 1) + cd\bigr)x^2 + cd(d - 1)x = 0.
 \]
 Its roots are $0$, $c$ and a third root $x_3$, counted with multiplicity, and
-$cx_3 = cd(d - 1)$. As $c \neq 0$, $x_3 = d(d - 1)$. By \cref{kubert-tate:prop:group-law} the third
+comparing the coefficients of $x$ gives $cx_3 = cd(d - 1)$. Since $c \neq 0$, we get $x_3 = d(d - 1)$. By \cref{kubert-tate:prop:group-law} the third
 $k$-point on the line is $-(P + 3P) = -4P = (d(d - 1), d(d - 1)^2)$, and
 \[
 4P = \bigl(d(d - 1),\ -d(d - 1)^2 - (1 - c)d(d - 1) + cd\bigr)
@@ -8921,9 +8939,9 @@ $k$-point on the line is $-(P + 3P) = -4P = (d(d - 1), d(d - 1)^2)$, and
 \ans{Here $c = d^2 - d$ and $b = d^3 - d^2$, with $d \in k$.}
 The $k$-points $P$, $2P$ and $4P$ are distinct, since $P$, $2P$ and $3P$ are not $O$. The
 line through $P$ and $2P$ meets $E$ again at $-3P$. If $4P$ lies on it, then $4P = -3P$,
-so $7P = O$ and $m = 7$, as $7$ is prime. Conversely, if $m = 7$, then $-3P = 4P$ lies on
+so $7P = O$ and $m = 7$, since $7$ is prime. Conversely, if $m = 7$, then $-3P = 4P$ lies on
 the line. By \ref{kubert-tate:it:tate-multiples} this line is $y = cx$, and by \ref{kubert-tate:it:tate-four-p}
-the $k$-point $4P$ lies on it if and only if $d^2(c - d + 1) = cd(d - 1)$. As $d \neq 0$,
+the $k$-point $4P$ lies on it if and only if $d^2(c - d + 1) = cd(d - 1)$. Since $d = b/c \neq 0$,
 this is $dc - d^2 + d = cd - c$, that is, $c = d^2 - d$. Then $b = cd = d^3 - d^2$.
 \begin{solremark}
 This is the family of \cite{Silverman09}*{Remark~VIII.7.8}:
@@ -8945,7 +8963,7 @@ y^2 + (1 + d - d^2)xy + (d^2 - d^3)y = x^3 + (d^2 - d^3)x^2, \qquad
 \ans{Here $d = f^2 - f + 1$, $c = f^2(f - 1)$ and $b = f^2(f - 1)(f^2 - f + 1)$, with $f \in k$.}
 The $k$-points $2P$, $3P$ and $4P$ are distinct, since $P$ and $2P$ are not $O$. The line
 through $2P$ and $3P$ meets $E$ again at $-5P$. If $4P$ lies on it, then $4P = -5P$, so
-$9P = O$ and $m = 9$, as $m \geq 4$. Conversely, if $m = 9$, then $-5P = 4P$ lies on the
+$9P = O$ and $m = 9$, since $m \geq 4$. Conversely, if $m = 9$, then $-5P = 4P$ lies on the
 line. Here $2P = (cd, c^2d)$ and $3P = (c, c(d - 1))$, so the line has slope
 $\lambda = (cd - d + 1)/(d - 1)$, and $4P$ lies on it if and only if
 $(d - 1)\bigl(y(4P) - y(3P)\bigr) = (d - 1)\lambda\bigl(x(4P) - x(3P)\bigr)$, that is,
@@ -8986,9 +9004,9 @@ $x$-coordinate if and only if $iP = -jP$, since $iP = jP$ would give $(i - j)P =
 numerators vanish exactly where the $x$-coordinates agree. Indeed the denominators of
 $x(5P)$, $x(6P)$ and $x(8P)$ are $(d - 1)^2$, $(c - d + 1)^2$ and
 $\bigl(cd - (2d - 1)(d - 1)\bigr)^2$ (checked in Magma), which vanish only where $5P$,
-$6P$ or $8P$ is $O$. For $8P$, this holds as $8P = O$ means that $4P = -4P$, that is,
-$2y(4P) + (1 - c)x(4P) - cd = d\bigl(cd - (2d - 1)(d - 1)\bigr) = 0$. And $d \neq 0$ (as $b \neq 0$), $d \neq 1$ (as
-$m \neq 5$), $f \neq 0$ (as $c \neq 0$) and $f \neq 1$ (as $f = 1$ means $c = d - 1$,
+$6P$ or $8P$ is $O$. For $8P$, this holds since $8P = O$ means that $4P = -4P$, that is,
+$2y(4P) + (1 - c)x(4P) - cd = d\bigl(cd - (2d - 1)(d - 1)\bigr) = 0$. And $d \neq 0$ (since $b \neq 0$), $d \neq 1$ (since
+$m \neq 5$), $f \neq 0$ (since $c \neq 0$) and $f \neq 1$ (since $f = 1$ means $c = d - 1$,
 that is, $b = c + c^2$ and $m = 6$).
 \end{solution}
         \begin{enumerate}
@@ -9003,7 +9021,7 @@ that is, $b = c + c^2$ and $m = 6$).
 \begin{solution}
 \ans{Take $d = (v^2 - 2v + 2)/v$ and $f = (3v^2 - 6v + 4)/v^2$, with $v \in k^\times$.}
 Since $m \geq 9$, the $x$-coordinates of $4P$ and $8P$ agree if and only if $12P = O$,
-that is, $m = 12$. By the solution above and the first line of output, this holds if and
+that is, $m = 12$. By the solution of \ref{kubert-tate:it:tate-magma} and the first line of its output, this holds if and
 only if $f^2 - (d^2 + d)f + 3d^2 - 3d + 1 = 0$. Its discriminant as a polynomial in $f$ is
 \[
 (d^2 + d)^2 - 4(3d^2 - 3d + 1) = d^4 + 2d^3 - 11d^2 + 12d - 4 = (d - 1)^2(d^2 + 4d - 4).
@@ -9040,19 +9058,19 @@ and for the other $v \in k^\times$ the $k$-point $(0, 0)$ has order exactly $12$
 \begin{solution}
 \ans{Put $w \coloneqq \bigl(2d - (f^3 - 3f^2 + 4f)\bigr)/(f - 1)$.}
 Since $m \geq 9$, the $x$-coordinates of $5P$ and $6P$ agree if and only if $11P = O$,
-that is, $m = 11$, as $11$ is prime. By the solution above and the second line of output,
+that is, $m = 11$, since $11$ is prime. By the solution of \ref{kubert-tate:it:tate-magma} and the second line of its output,
 this holds if and only if $d^2 - (f^3 - 3f^2 + 4f)d + f = 0$. Completing the square,
 \[
 \bigl(2d - (f^3 - 3f^2 + 4f)\bigr)^2 = (f^3 - 3f^2 + 4f)^2 - 4f
 = f(f - 1)^2(f^3 - 4f^2 + 8f - 4).
 \]
-As $f \neq 1$, dividing by $(f - 1)^2$ gives $w^2 = f(f^3 - 4f^2 + 8f - 4)$, and
+Since $f \neq 1$, dividing by $(f - 1)^2$ gives $w^2 = f(f^3 - 4f^2 + 8f - 4)$, and
 $d = \bigl((f - 1)w + f^3 - 3f^2 + 4f\bigr)/2$ recovers $d$, so the two curves are
 birational. The quartic $f(f^3 - 4f^2 + 8f - 4)$ has distinct roots, since $0$ is not a
 root of the cubic, whose discriminant $-176 = -2^4 \cdot 11$ is not $0$ in $k$. So the
 smooth projective model $C$ of $w^2 = f(f^3 - 4f^2 + 8f - 4)$ has a map $f\colon C \to \PP^1$
-of degree $2$, ramified exactly over the four roots, and not over $\infty$, as the degree
-$4$ is even. As $\operatorname{char} k \neq 2$, Hurwitz's formula
+of degree $2$, ramified exactly over the four roots, and not over $\infty$, since the degree
+$4$ is even. Since $\operatorname{char} k \neq 2$, Hurwitz's formula
 \cite{Silverman09}*{Theorem~II.5.9} is an equality, $2g - 2 = 2(-2) + 4 = 0$, and $C$ has
 genus one.
 \begin{solremark}
@@ -9134,7 +9152,7 @@ reduction at every prime $p$.
 \begin{solution}
 \ans{Take the equation of \cref{kubert-tate:cor:global}.}
 By \cref{kubert-tate:cor:global}, $E$ has a Weierstrass equation with coefficients in $\Z$ that is
-minimal at every prime $p$. By \cref{kubert-tate:prop:good}, $v_p(\Delta) = 0$ for every $p$. As
+minimal at every prime $p$. By \cref{kubert-tate:prop:good}, $v_p(\Delta) = 0$ for every $p$. Since
 $\Delta \in \Z$, it is $\pm 1$.
 \end{solution}
   \item\label{kubert-tate:it:everywhere-odd} Show that $a_1$ is odd.\hint{if $a_1$ is even, show that
@@ -9144,7 +9162,7 @@ $\Delta \in \Z$, it is $\pm 1$.
 Suppose that $a_1$ is even. Then $b_2 = a_1^2 + 4a_2 \equiv 0 \pmod 4$ and
 $b_4 = 2a_4 + a_1a_3$ is even. So $b_2^2b_8 \equiv 0 \pmod{16}$, $8b_4^3 \equiv 0 \pmod 8$
 and $9b_2b_4b_6 \equiv 0 \pmod 8$, and \cref{kubert-tate:prop:formulas} gives
-$\Delta \equiv -27b_6^2 \pmod 8$. As $\Delta$ is odd, so is $b_6$, and then
+$\Delta \equiv -27b_6^2 \pmod 8$. Since $\Delta$ is odd, so is $b_6$, and then
 $b_6^2 \equiv 1 \pmod 8$ and $\Delta \equiv -27 \equiv 5 \pmod 8$. But
 $\pm 1 \equiv 1$ or $7 \pmod 8$, a contradiction.
 \end{solution}
@@ -9163,13 +9181,13 @@ $24b_4 \equiv 0 \pmod 8$. So $c_4 = b_2^2 - 24b_4 \equiv 1 \pmod 8$.
         divides $432 = 2^4 \cdot 3^3$.}
 \begin{solution}
 \ans{The two factors are positive, and their greatest common divisor divides $27$.}
-As $\varepsilon^2 = 1$, we have $c_4^3 = (u + 12\varepsilon)^3
+Since $\varepsilon^2 = 1$, we have $c_4^3 = (u + 12\varepsilon)^3
 = u^3 + 36\varepsilon u^2 + 432u + 1728\varepsilon$. By \cref{kubert-tate:prop:formulas},
 \[
 c_6^2 = c_4^3 - 1728\varepsilon = u\,(u^2 + 36\varepsilon u + 432).
 \]
 Here $u^2 + 36\varepsilon u + 432 = (u + 18\varepsilon)^2 + 108 > 0$, and $u$ is odd, by
-\ref{kubert-tate:it:everywhere-c4}, so $u \neq 0$. As $c_6^2 \geq 0$, $u > 0$. A common divisor of
+\ref{kubert-tate:it:everywhere-c4}, so $u \neq 0$. Since $c_6^2 \geq 0$, also $u > 0$. A common divisor of
 $u$ and $u^2 + 36\varepsilon u + 432$ divides $432 = 2^4 \cdot 3^3$, and is odd, so it
 divides $27$. So every prime $\ell \neq 3$ divides at most one of the two factors, and
 $v_\ell(u) = v_\ell(c_6^2)$ is even. Hence $u = 3^e s^2$ for some $e \geq 0$ and some
@@ -9180,7 +9198,7 @@ square if $e$ is odd.
         bad reduction at some prime $p$.
 \begin{solution}
 \ans{Odd squares are $1$ modulo $8$, and three times an odd square is $3$.}
-By \ref{kubert-tate:it:everywhere-c4}, and as $12\varepsilon \equiv 4 \pmod 8$ for $\varepsilon = \pm 1$,
+By \ref{kubert-tate:it:everywhere-c4}, and since $12\varepsilon \equiv 4 \pmod 8$ for $\varepsilon = \pm 1$,
 \[
 u = c_4 - 12\varepsilon \equiv 1 - 4 \equiv 5 \pmod 8.
 \]
@@ -9212,8 +9230,9 @@ our computations.
 \subsection*{Standing notation}
 \begin{itemize}
 \item An elliptic curve $E$ over $\Q$, given by a Weierstrass equation.
-\item The height $h_x(P) \coloneqq \log H(x(P))$ of a rational point $P \neq O$, where
-  $H(u/w) \coloneqq \max(\lvert u \rvert, \lvert w \rvert)$ for $u/w$ in lowest terms, and
+\item The height $H(u/w) \coloneqq \max(\lvert u \rvert, \lvert w \rvert)$ of a rational
+  number written $u/w$ in lowest terms.
+\item The height $h_x(P) \coloneqq \log H(x(P))$ of a rational point $P \neq O$, and
   $h_x(O) \coloneqq 0$. \Magma\ calls it \mg{NaiveHeight}.
 \item The canonical height $\hat h(P) \coloneqq \tfrac12 \lim_{n \to \infty} 4^{-n} h_x(2^nP)$
   of a rational point $P$, and the height pairing
@@ -9336,8 +9355,7 @@ $y^2 = x^3 + 17$ of \cite{Silverman09}*{Example~III.2.4}, after
 \cref{canonical-height:prob:generate} carry Silverman's names. He notes that they generate the Mordell--Weil
 group, and that this is true but not so easy to prove. \Cref{canonical-height:prob:generate} proves it with
 \Magma's \mg{CPSHeightBounds}, which returns real numbers $l$ and $u$ with
-$l \leq h_x(P) - 2\hat h(P) \leq u$ for every rational point $P$ \cite{Magma}. First, two
-facts about lattices in general.
+$l \leq h_x(P) - 2\hat h(P) \leq u$ for every rational point $P$ \cite{Magma}.
 
 \begin{wsdefinition}[{Lattices and covolume \cite{Hindry&Silverman00}*{\S B.5}}]
 \label{canonical-height:def:lattice}
@@ -9352,15 +9370,15 @@ $\{t_1\lambda_1 + \dots + t_r\lambda_r : 0 \leq t_i < 1\}$.
 In \cref{canonical-height:def:lattice}, $\covol(\Lambda)^2 = \det(\lambda_i \cdot \lambda_j)_{i,j}$.
 \end{wsproposition}
 
-From now on, $V$ and $\Lambda$ denote the following.
-
 \begin{wsproposition}[{The height lattice \cite{Silverman09}*{Proposition~VIII.9.6}}]
 \label{canonical-height:prop:height-lattice}
-Let $V \coloneqq E(\Q) \otimes_\Z \R$, let $v_P \coloneqq P \otimes 1$ for a rational point
-$P$, and let $\Lambda$ be the image of $E(\Q)$ in $V$. The pairing extends to an inner
+Let $V \coloneqq E(\Q) \otimes_\Z \R$, let $v_P \coloneqq P \otimes 1$ for each rational
+point $P$, and let $\Lambda$ be the image of $E(\Q)$ in $V$. The pairing extends to an inner
 product on $V$, with $\lvert v_P \rvert^2 = 2\hat h(P)$. Then $\Lambda$ is a lattice in
 $V$, and the kernel of $E(\Q) \to \Lambda$ is $E(\Q)_\tors$.
 \end{wsproposition}
+
+From now on, $V$, $\Lambda$ and $v_P$ are as in \cref{canonical-height:prop:height-lattice}.
 
 \begin{wsdefinition}[{The elliptic regulator \cite{Silverman09}*{\S VIII.9}}]
 \label{canonical-height:def:regulator}
@@ -9476,7 +9494,7 @@ $P - Q = mP_1 + nP_3$ lies in $\Z P_1 + \Z P_3$, so $P$ and $Q$ lie in it or not
         and deduce that $H(x(Q)) \leq 5$.\hint{the function $v \mapsto \lvert v \rvert^2$ is
         convex, so on a parallelogram it is largest at a corner.}
 \begin{solution}
-\ans{$2\hat h(Q) \leq 0.561255$, so $H(x(Q)) \leq e^{1.74231} = 5.71$.}
+\ans{$2\hat h(Q) \leq 0.561255$, so $H(x(Q)) \leq e^{1.74231} < 5.72$.}
 The corners of the parallelogram are $\pm\tfrac12(v_{P_1} + v_{P_3})$ and
 $\pm\tfrac12(v_{P_1} - v_{P_3})$. By bilinearity,
 $\lvert v_{P_1} \pm v_{P_3} \rvert^2 = g_{11} \pm 2g_{13} + g_{33}$, which is $2.24502$ and
@@ -9486,16 +9504,16 @@ corner, so
 2\hat h(Q) = \lvert v_Q \rvert^2 \leq \tfrac14 \max(2.24502, 0.789176) = 0.561255.
 \]
 Then $h_x(Q) \leq 2\hat h(Q) + u \leq 0.561255 + 1.18106 = 1.74231$, so
-$H(x(Q)) \leq e^{1.74231} = 5.71$. Since $H(x(Q))$ is an integer, $H(x(Q)) \leq 5$.
+$H(x(Q)) \leq e^{1.74231} < 5.72$. Since $H(x(Q))$ is an integer, $H(x(Q)) \leq 5$.
 \end{solution}
   \item\label{canonical-height:it:gen-conclude} Conclude that $P_1$ and $P_3$ generate $E(\Q)$.
 \begin{solution}
-\ans{Otherwise some $Q \notin \Z P_1 + \Z P_3$ has $H(x(Q)) \leq 5$, and there is none.}
-Suppose that a rational point $P$ is not in $\Z P_1 + \Z P_3$. By \ref{canonical-height:it:gen-reduce} there is
-a rational point $Q \notin \Z P_1 + \Z P_3$ with $v_Q$ in the shaded parallelogram. In
-particular $Q \neq O$, and $H(x(Q)) \leq 5$ by \ref{canonical-height:it:gen-bound}. The \Magma\ search shows
-that $x(Q) = x(R)$ for some $R \in \Z P_1 + \Z P_3$. Then $Q = \pm R$ lies in
-$\Z P_1 + \Z P_3$, a contradiction.
+\ans{Every $Q$ of \ref{canonical-height:it:gen-reduce} is $O$ or $\pm R$ for some $R \in \Z P_1 + \Z P_3$.}
+Let $P$ be a rational point, and let $Q$ be as in \ref{canonical-height:it:gen-reduce}, with $v_Q$ in the
+shaded parallelogram. If $Q = O$, then $Q \in \Z P_1 + \Z P_3$. Otherwise
+$H(x(Q)) \leq 5$ by \ref{canonical-height:it:gen-bound}, and the \Magma\ search shows that $x(Q) = x(R)$
+for some $R \in \Z P_1 + \Z P_3$. Then $Q = \pm R$ lies in $\Z P_1 + \Z P_3$. In both
+cases, $P \in \Z P_1 + \Z P_3$ by \ref{canonical-height:it:gen-reduce}.
 \begin{solremark}
 This is the saturation step of a computation of $E(\Q)$. \Magma's \mg{Regulator(E)} runs it
 on its own, so its agreement with $\det G$ is a consistency check, not a proof. In general,
@@ -9743,13 +9761,13 @@ Coordinates(I, B^3);             // [ B, -1 ]
         $F(A, B)$ and $G(A, B)$ divides $A^3$ and $B^3$.}
 \begin{solution}
 \ans{Here $c_4 = 16F$ and $\Delta = 16(ABC)^2$, and $F$ is prime to $ABC$.}
-A prime dividing two of $A$, $B$, $C$ divides the third, as $C = A + B$. So, since
+A prime dividing two of $A$, $B$, $C$ divides the third, since $C = A + B$. So, since
 $\gcd(A, B, C) = 1$, they are pairwise coprime. By the output, $c_4 = 16F$ and $\Delta = 16G^2$, where $G = AB(A + B) = ABC$, and
 \[
 A^3 = AF - G, \qquad B^3 = BF - G
 \]
 in $\Z[A, B]$, hence for our integers $A$ and $B$. A prime $p$ dividing $F$ and $G$
-divides $A^3$ and $B^3$, so it divides $A$ and $B$. As $A$ and $B$ are coprime, there is
+divides $A^3$ and $B^3$, so it divides $A$ and $B$. Since $A$ and $B$ are coprime, there is
 no such prime. So $F$ is prime to $G$, hence to $G^2$, and
 \[
 \gcd(c_4, \Delta) = \gcd(16F, 16G^2) = 16\gcd(F, G^2) = 16.
@@ -9765,7 +9783,7 @@ no such prime. So $F$ is prime to $G$, hence to $G^2$, and
   \ans{The scaling factor is $u = \pm 1$ or $u = \pm 2$.} By \cref{szpiro-abc:prop:change}, a
   global minimal equation for $E$ comes from \eqref{szpiro-abc:eq:frey} by a change of
   variables with some $u \in \Q^\times$, and it has discriminant
-  $\Delta_E = u^{-12}\Delta$ and invariant $u^{-4}c_4$. As \eqref{szpiro-abc:eq:frey} has
+  $\Delta_E = u^{-12}\Delta$ and invariant $u^{-4}c_4$. Since \eqref{szpiro-abc:eq:frey} has
   coefficients in $\Z$ and the global minimal equation is minimal at every prime $p$,
   $v_p(\Delta_E) \leq v_p(\Delta)$, that is, $v_p(u) \geq 0$. So $u \in \Z$. The global
   minimal equation has coefficients in $\Z$, hence so do $u^{-4}c_4$ and
@@ -9781,7 +9799,7 @@ no such prime. So $F$ is prime to $G$, hence to $G^2$, and
 Let $p$ be an odd prime dividing $ABC$. Then $p$ divides $\Delta = 16(ABC)^2$. By
 \ref{szpiro-abc:it:minimal-gcd}, $\gcd(c_4, \Delta) = 16$ is a power of $2$, so $p$ does not divide
 $c_4$. So $v_p(c_4) = 0 < 4$, and \eqref{szpiro-abc:eq:frey} is minimal at $p$ by
-\cref{szpiro-abc:prop:types}\ref{szpiro-abc:it:types-minimal}. As $v_p(\Delta) > 0$ and $v_p(c_4) = 0$, the curve
+\cref{szpiro-abc:prop:types}\ref{szpiro-abc:it:types-minimal}. Since $v_p(\Delta) > 0$ and $v_p(c_4) = 0$, the curve
 $E$ has multiplicative reduction at $p$ by \cref{szpiro-abc:prop:types}\ref{szpiro-abc:it:types-type}.
 \end{solution}
 \end{enumerate}
@@ -9802,14 +9820,14 @@ dividing $2^6 \cdot 3^3$, which the constants in the conjectures absorb.
 
 \begin{wsdefinition}[{Conductor \cite{Silverman09}*{\S VIII.11}}]
 \label{szpiro-abc:def:conductor}
-The \defi{conductor} of $E$ is
-\[
-N_E \coloneqq \prod_p p^{f_p(E)},
-\]
-where the exponent $f_p(E)$ is $0$ if $E$ has good reduction at $p$, $1$ if it has
-multiplicative reduction at $p$, and $2$ if it has additive reduction at $p$ and
+For each prime $p$, the exponent $f_p(E)$ is $0$ if $E$ has good reduction at $p$, $1$ if
+it has multiplicative reduction at $p$, and $2$ if it has additive reduction at $p$ and
 $p \geq 5$. If $E$ has additive reduction at $p = 2$ or $p = 3$, then $f_p(E)$ is defined
 in \cite{Silverman94}*{\S IV.10}, and $2 \leq f_2(E) \leq 8$ and $2 \leq f_3(E) \leq 5$.
+The \defi{conductor} of $E$ is
+\[
+N_E \coloneqq \prod_p p^{f_p(E)}.
+\]
 \end{wsdefinition}
 
 \begin{wsremark}[{The exponents $f_2$ and $f_3$ \cite{Silverman09}*{\S C.16}}]
@@ -9975,7 +9993,7 @@ The primes dividing $c_4^3c_6^2 \cdot 1728\Delta$ divide $c_4$, $c_6$, $6$ or $\
 R(c_4^3c_6^2 \cdot 1728\Delta) \leq R(c_4)R(c_6) \cdot 6 \cdot R(\Delta)
 \leq 6\lvert c_4c_6 \rvert R(\Delta).
 \]
-As the equation is minimal, every prime $p$ dividing $\Delta = \Delta_E$ is a prime of bad
+Since the equation is minimal, every prime $p$ dividing $\Delta = \Delta_E$ is a prime of bad
 reduction by \cref{szpiro-abc:prop:types}\ref{szpiro-abc:it:types-type}. So $f_p(E) \geq 1$, and
 $R(\Delta) \leq N_E$.
 \end{solution}
@@ -9994,8 +10012,9 @@ H(P) \leq \lambda_\varepsilon R(c_4^3c_6^2 \cdot 1728\Delta)^{1 + \varepsilon}
 \leq \lambda_\varepsilon\bigl(6\lvert c_4c_6 \rvert N_E\bigr)^{1 + \varepsilon}
 \leq \lambda_\varepsilon\bigl(6H(P)^{5/6}N_E\bigr)^{1 + \varepsilon}.
 \]
-Dividing by $H(P)^{5(1 + \varepsilon)/6}$ gives the inequality of the statement. As $1 - 5\varepsilon > 0$, raising it to the
-power $6/(1 - 5\varepsilon)$ gives
+Dividing by $H(P)^{5(1 + \varepsilon)/6}$ gives the inequality of the statement. Since $1 - 5\varepsilon > 0$, raising it to the
+power $6/(1 - 5\varepsilon)$ bounds $H(P)$. And $H(P) \geq 1728\lvert \Delta \rvert > \lvert \Delta_E \rvert$
+by \ref{szpiro-abc:it:as-point}, since $\Delta = \Delta_E$. So
 \[
 \lvert \Delta_E \rvert < H(P)
 \leq \bigl(6^{1 + \varepsilon}\lambda_\varepsilon\bigr)^{6/(1 - 5\varepsilon)}
@@ -10028,10 +10047,10 @@ which minimality bounds \cite{Silverman09}*{Exercise~8.21}.
 \part[Thue's equation]{Thue's equation}
 \label{thue:part}
 \noindent
-This worksheet works through \cite{Silverman09}*{Exercises~9.5 and~9.6(a)--(b)}. In
-1909 Thue proved that an equation $F(x, y) = b$, where $F$ is a binary form of
-degree at least $3$ with integer coefficients and nonzero discriminant and $b$
-is a nonzero integer, has only finitely many integer solutions. His idea was to
+This worksheet works through \cite{Silverman09}*{Exercises~9.5 and~9.6(a)--(b)}. Let $F$
+be a binary form of degree at least $3$ with integer coefficients and nonzero
+discriminant, and let $b$ be a nonzero integer. In 1909 Thue proved that the equation
+$F(x, y) = b$ has only finitely many integer solutions. His idea was to
 turn the equation into a problem of Diophantine approximation. A solution with
 $y$ large makes $x/y$ very close to a root of $F(T, 1)$, and algebraic numbers
 cannot be approximated too well by rational numbers. \Cref{thue:prob:lower-bound}
@@ -10047,11 +10066,11 @@ the start of each section.
   \item A number field $K$, its set of places $\Places_K$, and the subset $\Places_K^\infty$
         of archimedean places.
   \item For $v \in \Places_K$, the completion $K_v$, the absolute value $\lvert\ \rvert_v$ on
-        $K_v$ extending the usual absolute value on $\Q_p$ or $\R$, and the local degree
-        $n_v \coloneqq [K_v : \Q_v]$, where $\Q_v$ is the completion of $\Q$ at the
-        restriction of $v$.
+        $K_v$ extending the usual absolute value on $\Q_p$ or $\R$, the completion $\Q_v$
+        of $\Q$ at the restriction of $v$, and the local degree
+        $n_v \coloneqq [K_v : \Q_v]$.
   \item An algebraic closure $\Kbar$ of $K$. For $v \in \Places_K$, an algebraic closure
-        $\overline{K_v}$ of $K_v$, to which $\lvert\ \rvert_v$ extends uniquely, as $K_v$ is
+        $\overline{K_v}$ of $K_v$, to which $\lvert\ \rvert_v$ extends uniquely, since $K_v$ is
         complete, and a $K$-embedding $\iota_v\colon \Kbar \to \overline{K_v}$. Then
         $\lvert z \rvert_v \coloneqq \lvert \iota_v(z) \rvert_v$ extends $\lvert\ \rvert_v$ to
         $\Kbar$. The $\iota_v$ are arbitrary, and every statement below holds for every choice
@@ -10064,7 +10083,7 @@ the start of each section.
         $x \in K$, $H_K(x) \coloneqq H_K([x : 1])$. For coprime integers $p$ and $q$ with
         $q \neq 0$, $H_\Q(p/q) = \max(\lvert p \rvert, \lvert q \rvert)$.
   \item The product formula $\prod_{v \in \Places_K}\lvert a \rvert_v^{n_v} = 1$ for
-        $a \in K^\times$ \cite{Silverman09}*{Product Formula~VIII.5.3}.
+        every $a \in K^\times$ \cite{Silverman09}*{Product Formula~VIII.5.3}.
 \end{itemize}
 
 \section{Polynomials are small only near their roots}
@@ -10114,7 +10133,7 @@ $M(f) \leq (n + 1)^{1/2}\max_k \lvert a_k \rvert$.
 \label{thue:prop:gauss}
 Let $v$ be a non-archimedean place of $K$. For a polynomial $g$ with coefficients in $\Kbar$,
 let $\lvert g \rvert_v$ be the maximum of the absolute values of its coefficients. Then
-$\lvert gh \rvert_v = \lvert g \rvert_v \lvert h \rvert_v$. In particular, if
+$\lvert gh \rvert_v = \lvert g \rvert_v \lvert h \rvert_v$ for all such $g, h$. In particular, if
 $f = a_0\prod_{i = 1}^n (T - \xi_i)$, then
 \[
 \lvert f \rvert_v = \lvert a_0 \rvert_v\prod_{i = 1}^n \max(1, \lvert \xi_i \rvert_v).
@@ -10184,13 +10203,13 @@ V \coloneqq
 1 & \xi_n & \xi_n^2 & \cdots & \xi_n^{n - 2}
 \end{pmatrix}.
 \]
-For $n = 2$, $V = (1)$. As $f \in \Z[T]$ has distinct roots, $D(f)$ is a nonzero integer. So
+For $n = 2$, $V = (1)$. Since $f \in \Z[T]$ has distinct roots, $D(f)$ is a nonzero integer. So
 \begin{align*}
 1 &\leq \lvert D(f) \rvert^{1/2} \\
 \intertext{Split the pairs $i < j$ in the definition of $D(f)$ according to whether $i = 1$:}
 &= \lvert a_0 \rvert\prod_{j = 2}^n \lvert \xi_1 - \xi_j \rvert
    \cdot \lvert a_0 \rvert^{n - 2}\prod_{2 \leq i < j \leq n}\lvert \xi_i - \xi_j \rvert \\
-\intertext{As $f'(\xi_1) = a_0\prod_{j = 2}^n (\xi_1 - \xi_j)$ and
+\intertext{Since $f'(\xi_1) = a_0\prod_{j = 2}^n (\xi_1 - \xi_j)$ and
 $\lvert \det V \rvert = \prod_{2 \leq i < j \leq n}\lvert \xi_i - \xi_j \rvert$,}
 &= \lvert f'(\xi_1) \rvert \lvert a_0 \rvert^{n - 2}\lvert \det V \rvert \\
 \intertext{By \cref{thue:prop:hadamard}, $\lvert \det V \rvert$ is at most the product of the
@@ -10222,8 +10241,8 @@ Let $\xi_i$ be a root nearest to $t$. By \ref{thue:it:lb-nearest}, with $\vareps
 \]
 \begin{solremark}
 Silverman states the weaker bound
-$\lvert f(t) \rvert \geq (2n^2A)^{-n}\min_i \lvert t - \xi_i \rvert$. It follows, since $A \geq 1$
-as $a_0$ is a nonzero integer, and $n + 1 \leq n^2$ as $n \geq 2$, so
+$\lvert f(t) \rvert \geq (2n^2A)^{-n}\min_i \lvert t - \xi_i \rvert$. It follows: $A \geq 1$
+because $a_0$ is a nonzero integer, and $n + 1 \leq n^2$ because $n \geq 2$, so
 \[
 2^{n - 1}(n + 1)^{n - 3/2}A^{n - 2} \leq 2^n(n^2)^nA^n = (2n^2A)^n.
 \]
@@ -10241,7 +10260,7 @@ every $t \in \C$. Rationality enters only in \cref{thue:prob:thue}, through Roth
 \begin{solution}
 \ans{One can take $C_f = \prod_{v \in S}\min(1, c_v)^{n_v}$ with
 $c_v = \varepsilon_v^{n - 1}\min_i \lvert f'(\xi_i) \rvert_v$.}
-For $v \in S$, let $\delta_v \coloneqq \min_i \lvert t - \xi_i \rvert_v$. As the roots are
+For $v \in S$, let $\delta_v \coloneqq \min_i \lvert t - \xi_i \rvert_v$. Since the roots are
 distinct, $f'(\xi_i) \neq 0$ for every $i$, so $c_v > 0$. By \ref{thue:it:lb-nearest},
 $\lvert f(t) \rvert_v \geq c_v\delta_v$. For real numbers $x, y \geq 0$,
 $\min(1, xy) \geq \min(1, x)\min(1, y)$. So
@@ -10276,7 +10295,9 @@ At an archimedean $v$, the rest of that chain bounds
 $\lvert a_0 \rvert_v^{n - 2}\prod_{2 \leq i < j \leq n}\lvert \xi_i - \xi_j \rvert_v$ by
 $(n - 1)^{(n - 1)/2}M_v(f)^{n - 2}$. At a non-archimedean $v$,
 $\lvert \xi_i - \xi_j \rvert_v \leq \max(1, \lvert \xi_i \rvert_v)\max(1, \lvert \xi_j \rvert_v)$,
-and each $i \geq 2$ occurs in $n - 2$ pairs, so it is bounded by $M_v(f)^{n - 2}$. So in both
+and each $i \geq 2$ occurs in $n - 2$ pairs, so
+$\lvert a_0 \rvert_v^{n - 2}\prod_{2 \leq i < j \leq n}\lvert \xi_i - \xi_j \rvert_v$ is bounded by
+$M_v(f)^{n - 2}$. So in both
 cases
 \[
 \lvert D(f) \rvert_v^{1/2}
@@ -10289,7 +10310,7 @@ applied to a root $\xi_i$ nearest to $t$, this gives
 \[
 \lvert f(t) \rvert_v \geq \frac{\delta_v\lvert D(f) \rvert_v^{1/2}}{\gamma_v\lvert f \rvert_v^{n - 2}}.
 \]
-As $\gamma_v \geq 1$,
+Since $\gamma_v \geq 1$,
 \[
 \min\bigl(1, \lvert f(t) \rvert_v\bigr) \geq \gamma_v^{-1}\min(1, \delta_v)\min\bigl(1, \lvert D(f) \rvert_v\bigr)^{1/2}\max\bigl(1, \lvert f \rvert_v\bigr)^{-(n - 2)}.
 \]
@@ -10297,7 +10318,7 @@ As $\gamma_v \geq 1$,
 \emph{The product over $S$.} Raise this to the power $n_v$ and multiply over $v \in S$. Three
 factors need a bound.
 \begin{itemize}
-  \item As $\sum_{v \in \Places_K^\infty} n_v = [K : \Q]$,
+  \item Since $\sum_{v \in \Places_K^\infty} n_v = [K : \Q]$,
         $\prod_{v \in S}\gamma_v^{n_v} \leq \bigl(2^{n - 1}(n + 1)^{n - 3/2}\bigr)^{[K : \Q]}$.
   \item The number $\max(1, \lvert f \rvert_v)^{n_v}$ is the factor of $H$ at $v$, and every
         factor of $H$ is at least $1$. So $\prod_{v \in S}\max(1, \lvert f \rvert_v)^{n_v} \leq H$.
@@ -10388,12 +10409,11 @@ $b \in K^\times$.
   \item\label{thue:it:thue-z} Let $K = \Q$, and suppose that $F \in \Z[X, Y]$ and $b \in \Z$. Show
         that $F(x, y) = b$ has only finitely many solutions
         $(x, y) \in \Z^2$.\hint{first reach $F(1, 0)F(0, 1) \neq 0$ with changes of variables
-        $(x, y) \mapsto (x, y + mx)$ and $(x, y) \mapsto (x + my, y)$, $m \in \Z$. Then let
+        $(x, y) \mapsto (x, y + mx)$ and $(x, y) \mapsto (x + my, y)$ with $m \in \Z$. Then let
         $f(T) = F(T, 1)$, write $b = y^df(x/y)$ for $y \neq 0$, and use
         \cref{thue:prob:lower-bound}\ref{thue:it:lb-rational} and Roth's theorem.}
 \begin{solution}
-\ans{For large $y$, $x/y$ is too close to a root of $F(T, 1)$, as $d \geq 3$.}
-The proof has four steps.
+\ans{For large $y$, $x/y$ is too close to a root of $F(T, 1)$, since $d \geq 3$.}
 \begin{enumerate}[label={Step \arabic*.}, leftmargin=*]
   \item Changes of variables make $F(1, 0)F(0, 1) \neq 0$.
   \item For a solution with $\lvert y \rvert$ large, $t \coloneqq x/y$ is within
@@ -10402,10 +10422,10 @@ The proof has four steps.
   \item Each $t$ comes from finitely many solutions, and so do the small values of $y$.
 \end{enumerate}
 
-\emph{Step 1: reduction.} For $m \in \Z$, the maps $(x, y) \mapsto (x, y + mx)$ and
+\emph{Step 1: reduction.} For every $m \in \Z$, the maps $(x, y) \mapsto (x, y + mx)$ and
 $(x, y) \mapsto (x + my, y)$ are bijections of $\Z^2$, and composing $F$ with them gives
 binary forms of degree $d$ with integer coefficients and nonzero discriminant, since an
-invertible linear substitution keeps non-proportional linear forms non-proportional. As
+invertible linear substitution keeps non-proportional linear forms non-proportional. Since
 $F(X, Y) = X^dF(1, Y/X)$, the polynomial $F(1, T)$ is nonzero, so $F(1, m) \neq 0$ for some
 $m \in \Z$. Then $G(X, Y) \coloneqq F(X, Y + mX)$ has $G(1, 0) \neq 0$. Likewise
 $G(k, 1) \neq 0$ for some $k \in \Z$, and $G(X + kY, Y)$ takes the values $G(1, 0)$ and
@@ -10429,14 +10449,14 @@ $y$ need not be coprime. Let $C' \coloneqq C(R + 1)^d$. Then
 \lvert t - \xi_i \rvert \leq C'H_\Q(t)^{-d}.
 \]
 
-\emph{Step 3: finitely many $t$.} As $d \geq 3$ and $H_\Q(t) \geq 1$, Step 2 gives
+\emph{Step 3: finitely many $t$.} Since $d \geq 3$ and $H_\Q(t) \geq 1$, Step 2 gives
 \[
 \lvert t - \xi_i \rvert \leq C'H_\Q(t)^{-1/2} \cdot H_\Q(t)^{-5/2}.
 \]
 If $H_\Q(t) \geq C'^2$, then $\min(1, \lvert t - \xi_i \rvert) \leq H_\Q(t)^{-5/2}$, and
 \cref{thue:thm:roth}, with $K = \Q$, $S = \{\infty\}$ and $\varepsilon = 1/2$, applied to each of
 the $d$ roots, leaves only finitely many such $t$. Only finitely many $t \in \Q$ have
-$H_\Q(t) < C'^2$, as their numerators and denominators are bounded. So the solutions with
+$H_\Q(t) < C'^2$, since their numerators and denominators are bounded. So the solutions with
 $\lvert y \rvert^d \geq C$ give only finitely many values of $t$.
 
 \emph{Step 4: back to the solutions.} For each value of $t$ from Step 3,
@@ -10446,7 +10466,7 @@ values of $y$. For each, the polynomial $F(X, y) - b$ has leading coefficient $a
 so only finitely many $x$ satisfy $F(x, y) = b$.
 \begin{solremark}
 The hypothesis $d \geq 3$ is needed: the equation $x^2 - 2y^2 = 1$ has the infinitely many
-solutions given by $x + y\sqrt 2 = \pm(3 + 2\sqrt 2)^k$, $k \in \Z$. For $d = 2$ the argument
+solutions given by $x + y\sqrt 2 = \pm(3 + 2\sqrt 2)^k$ with $k \in \Z$. For $d = 2$ the argument
 gives $\lvert t - \xi_i \rvert \leq C'H_\Q(t)^{-2}$, which Dirichlet's theorem allows infinitely
 often \cite{Silverman09}*{Proposition~IX.1.2}.
 \end{solremark}
@@ -10489,16 +10509,16 @@ explicit, if huge, bound for the solutions, and then reduces it until a search i
 \emph{Reductions.} The changes of variables of \ref{thue:it:thue-z} are also bijections of
 $\calO_S \times \calO_S$. As there, $F(1, m) \neq 0$ for some $m \in \Z$, so after replacing
 $F$ by $F(X, Y + mX)$ and $G$ by $G(X, Y + mX)$ we may assume that $a_0 \coloneqq F(1, 0)$ is
-nonzero. Then $G(1, 0) \neq 0$, as $G$ divides $F$. Write $F = GG'$ with $G' \in K[X, Y]$. A
+nonzero. Then $G(1, 0) \neq 0$, since $G$ divides $F$. Write $F = GG'$ with $G' \in K[X, Y]$. A
 nonzero element of $K$ has $\lvert\ \rvert_v > 1$ at only finitely many places, and enlarging
 $S$ only enlarges $\calO_S$, so we may assume that the coefficients of $G'$ lie in $\calO_S$.
 Since $G(1, 0) \neq 0$, the polynomial $G(T, 1)$ has degree $g$, and it is irreducible over $K$,
-as a factorization of it would homogenize to one of $G$. Its roots
+since a factorization of it would homogenize to one of $G$. Its roots
 $\xi_1, \dots, \xi_g \in \Kbar$ are distinct, since $F$ has nonzero discriminant. They are
 nonzero, since $G(0, 1) \neq 0$: otherwise $X$ would divide $G$, which is irreducible of degree
 at least $3$. If $y = 0$, then $a_0x^d = b$ leaves at most $d$ values of $x$. So let
 $(x, y)$ be a solution with $y \neq 0$, and let $t \coloneqq x/y$ and
-$M_v \coloneqq \max(\lvert x \rvert_v, \lvert y \rvert_v)$ for $v \in \Places_K$.
+$M_v \coloneqq \max(\lvert x \rvert_v, \lvert y \rvert_v)$ for every $v \in \Places_K$.
 
 \emph{The places of $S$.} The element $c \coloneqq G'(x, y)$ lies in $\calO_S$, and
 $c \neq 0$ because $G(x, y)c = b$. By the product formula,
@@ -10509,7 +10529,7 @@ $\prod_{v \in S}\lvert c \rvert_v^{n_v} = \prod_{v \notin S}\lvert c \rvert_v^{-
 
 \emph{A local bound.} Fix $v \in S$, and let $a \coloneqq G(1, 0)$,
 $R_v \coloneqq \max(1, 2\max_i \lvert \xi_i \rvert_v)$,
-$m_v \coloneqq \min_i \lvert \partial_TG(\xi_i, 1) \rvert_v$, which is positive as the roots are
+$m_v \coloneqq \min_i \lvert \partial_TG(\xi_i, 1) \rvert_v$, which is positive since the roots are
 distinct, and $\delta_v \coloneqq \min_i\min(1, \lvert t - \xi_i \rvert_v)$. Let
 $\kappa_v \coloneqq \min(2^{-g}\lvert a \rvert_v, \varepsilon_v^{g - 1}R_v^{-g}m_v)$, with
 $\varepsilon_v$ as in \cref{thue:prob:lower-bound}\ref{thue:it:lb-nearest}. It is positive and
@@ -10519,14 +10539,14 @@ $G(x, y) = a\prod_i (x - \xi_iy)$. If $\lvert x \rvert_v > R_v\lvert y \rvert_v$
 $M_v = \lvert x \rvert_v$ and
 $\lvert x - \xi_iy \rvert_v \geq \lvert x \rvert_v - \lvert \xi_i \rvert_v\lvert y \rvert_v \geq \lvert x \rvert_v/2$
 for every $i$, so $\lvert G(x, y) \rvert_v \geq 2^{-g}\lvert a \rvert_vM_v^g$, which is enough
-as $\delta_v \leq 1$. Otherwise $M_v \leq R_v\lvert y \rvert_v$, and
+since $\delta_v \leq 1$. Otherwise $M_v \leq R_v\lvert y \rvert_v$, and
 \cref{thue:prob:lower-bound}\ref{thue:it:lb-nearest}, applied to $G(T, 1)$, gives
 \[
 \lvert G(x, y) \rvert_v = \lvert y \rvert_v^g\lvert G(t, 1) \rvert_v
 \geq R_v^{-g}M_v^g \cdot \varepsilon_v^{g - 1}m_v\delta_v.
 \]
 
-\emph{The height.} For $v \notin S$, $M_v \leq 1$, so
+\emph{The height.} For every $v \notin S$, we have $M_v \leq 1$, since $x, y \in \calO_S$, so
 $H_K(t) = H_K([x : y]) \leq \prod_{v \in S}M_v^{n_v}$. Raising the local bounds to the powers
 $n_v$ and multiplying, with $\kappa \coloneqq \prod_{v \in S}\kappa_v^{n_v}$,
 \[
@@ -10539,11 +10559,11 @@ $n_v$ and multiplying, with $\kappa \coloneqq \prod_{v \in S}\kappa_v^{n_v}$,
 \emph{One root.} For each $v \in S$, choose $i(v)$ with
 $\lvert t - \xi_{i(v)} \rvert_v = \min_i \lvert t - \xi_i \rvert_v$. There are only finitely
 many maps $i\colon S \to \{1, \dots, g\}$, so it suffices to fix one and show that only
-finitely many $t$ have it. As $G(T, 1)$ is irreducible over $K$, for each $v \in S$ there is
+finitely many $t$ have it. Since $G(T, 1)$ is irreducible over $K$, for each $v \in S$ there is
 $\sigma_v \in \Aut(\Kbar/K)$ with $\sigma_v(\xi_1) = \xi_{i(v)}$. Replace each $\iota_v$ by
 the $K$-embedding $\iota_v \circ \sigma_v$, and write $\lvert\ \rvert'_v$ for the resulting
 extension of $\lvert\ \rvert_v$ to $\Kbar$, so that
-$\lvert z \rvert'_v = \lvert \sigma_v(z) \rvert_v$. As $\sigma_v(t) = t$,
+$\lvert z \rvert'_v = \lvert \sigma_v(z) \rvert_v$. Since $\sigma_v(t) = t$,
 $\lvert t - \xi_1 \rvert'_v = \lvert t - \xi_{i(v)} \rvert_v$. With
 $C \coloneqq B/\kappa$, and since $g \geq 3$ and $H_K(t) \geq 1$,
 \[
@@ -10587,10 +10607,10 @@ have infinitely many rational points.
   \item A number field $K$ with algebraic closure $\Kbar$, set of places $\Places_K$ and set
         of archimedean places $\Places_K^\infty$.
   \item For $v \in \Places_K$, the completion $K_v$, the absolute value $\lvert\ \rvert_v$ on
-        $K_v$ extending the usual absolute value on $\Q_p$ or $\R$, and the local degree
-        $n_v \coloneqq [K_v : \Q_v]$, where $\Q_v$ is the completion of $\Q$ at the
-        restriction of $v$. If $w$ is a place of a finite extension of $K$ above $v$, then
-        $\lvert a \rvert_w = \lvert a \rvert_v$ for $a \in K$.
+        $K_v$ extending the usual absolute value on $\Q_p$ or $\R$, and, for the completion
+        $\Q_v$ of $\Q$ at the restriction of $v$, the local degree
+        $n_v \coloneqq [K_v : \Q_v]$. If $w$ is a place of a finite extension of $K$ above $v$, then
+        $\lvert a \rvert_w = \lvert a \rvert_v$ for all $a \in K$.
   \item The height $H_K(a) \coloneqq \prod_{v \in \Places_K} \max(1, \lvert a \rvert_v)^{n_v}$
         of $a \in K$, which satisfies $H_K(a) \geq 1$ \cite{Silverman09}*{\S VIII.5}.
   \item A finite set $S \subseteq \Places_K$ containing $\Places_K^\infty$. The ring of
@@ -10673,10 +10693,10 @@ If $x(P) = 0$, then $P$ is a pole of $t_O$, and both sides are $1$.
         as in \ref{siegel:it:int-distance}.
 \begin{solution}
 \ans{The largest of the $\# S$ terms of the sum is at least their average.}
-For $v \notin S$, $\lvert x(P) \rvert_v \leq 1$, so the factor of $H_K(x(P))$ at $v$ is $1$.
+For each $v \in \Places_K \setminus S$, we have $\lvert x(P) \rvert_v \leq 1$, so the factor of $H_K(x(P))$ at $v$ is $1$.
 Taking logarithms gives the formula. Let $v \in S$ be a place where the term
 $n_v\log\max(1, \lvert x(P) \rvert_v)$ is largest. The sum has $\# S$ terms, so it is at most
-$\# S$ times this term. As $n_v \leq [K : \Q]$, and by \ref{siegel:it:int-distance},
+$\# S$ times this term. Since $n_v \leq [K : \Q]$, and by \ref{siegel:it:int-distance},
 \[
 h_x(P) \leq \# S\log\max\bigl(1, \lvert x(P) \rvert_v\bigr) = -2\,\# S\log d_v(P, O).
 \]
@@ -10688,7 +10708,7 @@ h_x(P) \leq \# S\log\max\bigl(1, \lvert x(P) \rvert_v\bigr) = -2\,\# S\log d_v(P
 \begin{solution}
 \ans{Infinitely many such $P$ would be too close to $O$ at one place of $S$.}
 If $E(K)$ is finite, there is nothing to prove. So let $E(K)$ be infinite, and suppose that
-the set is infinite. For each $P$ in the set, \ref{siegel:it:int-height} gives a place of $S$. As
+the set is infinite. For each $P$ in the set, \ref{siegel:it:int-height} gives a place of $S$. Since
 $S$ is finite, one place $v \in S$ is given for infinitely many $P$. Let $P_1, P_2, \dots$
 be distinct rational points among them, so that
 \[
@@ -10716,7 +10736,6 @@ proved with Roth's theorem, which gives no bound for its exceptions
 \label{siegel:sec:hyperelliptic}
 
 \Cref{siegel:prob:hyperelliptic} is the proof of \cite{Silverman09}*{Theorem~IX.4.3}.
-It relies on the following theorem.
 
 \begin{wstheorem}[{The $S$-unit equation \cite{Silverman09}*{Theorem~IX.4.1}}]
 \label{siegel:thm:s-unit}
@@ -10770,7 +10789,7 @@ element of $K'$ has absolute value $1$ at all but finitely many places of $K'$. 
 $c$ and $\alpha_i - \alpha_j$, for $i \neq j$, are nonzero, since the roots are distinct. So
 after adding finitely many places to $S'$, the elements $c$ and $\alpha_i - \alpha_j$ are
 $S'$-units and the $\alpha_i$ are $S'$-integers. These properties persist when $S'$ grows.
-As the class group of $K'$ is finite, we may enlarge $S'$ once more so that $\calO_{S'}$ is
+Since the class group of $K'$ is finite, we may enlarge $S'$ once more so that $\calO_{S'}$ is
 a principal ideal domain \cite{Silverman09}*{proof of Proposition~VIII.1.6}.
 \begin{solremark}
 Silverman's reductions omit $\alpha_i \in \calO_S$. It does not follow from the others. Over
@@ -10793,7 +10812,7 @@ Take $K'$ and $S'$ as in \ref{siegel:it:red-adapted}, and apply \ref{siegel:it:r
 \begin{solution}
 \ans{Every prime of $\calO_S$ divides $x - \alpha_i$ to an even power.}
 If $x = \alpha_i$, take $b_i \coloneqq 1$ and $z_i \coloneqq 0$. So fix $i$ with
-$x \neq \alpha_i$. As $x$ and the roots lie in $\calO_S$, so do the $x - \alpha_j$. The ring
+$x \neq \alpha_i$. Since $x$ and the roots lie in $\calO_S$, so do the $x - \alpha_j$. The ring
 $\calO_S$ is a principal ideal domain, by \cref{siegel:def:adapted}\ref{siegel:it:ad-pid}, hence a unique
 factorization domain. Let $\pi$ be a prime element of $\calO_S$ that divides
 $x - \alpha_i$. If $\pi$ also divided $x - \alpha_j$ for some $j \neq i$, it would divide
@@ -10958,7 +10977,7 @@ $u(u^3 + 8u^2 + 2u - 8) = -1$, so $1/u \in \calO_T$. The second gives
 \[
 w(w^3 - 12w^2 + 32w - 24) = -4,
 \]
-so $1/w = -(w^3 - 12w^2 + 32w - 24)/4 \in \calO_T$, as $4$ is a unit of $\Z[1/6]$. So
+so $1/w = -(w^3 - 12w^2 + 32w - 24)/4 \in \calO_T$, since $4$ is a unit of $\Z[1/6]$. So
 $(u, w)$ is a solution of $u + w = 1$ in $\calO_T^\times$. Note that $1/w$ is not an
 algebraic integer: the place $2$ of $S$ is needed.
 \begin{solremark}
@@ -11014,7 +11033,7 @@ explicit instance of Shafarevich's theorem \cite{Silverman09}*{\S IX.6}.
 \Cref{baker-shafarevich:prob:curves} reduces Shafarevich's theorem \cite{Silverman09}*{Theorem~IX.6.1}, for
 elliptic curves over $\Q$ with all their points of order two rational and with good reduction
 outside $\{2, 3\}$, to the $S$-unit equation $\lambda + \mu = 1$
-\cite{Silverman09}*{Theorem~IX.4.1}. It uses the following facts.
+\cite{Silverman09}*{Theorem~IX.4.1}.
 
 \begin{wsdefinition}[{Good reduction \cite{Silverman09}*{\S VII.5}}]
 \label{baker-shafarevich:def:good}
@@ -11056,14 +11075,14 @@ points of order two rational, and with good reduction at every prime $p \geq 5$.
 \begin{solution}
 \ans{Take the equation of \cref{baker-shafarevich:prop:s-minimal} and factor its right side.}
 Let $y^2 = x^3 + Ax + B$ be as in \cref{baker-shafarevich:prop:s-minimal}. The points of order two of $E$ are
-the rational points $(e, 0)$ with $e^3 + Ae + B = 0$. As they are all rational, the cubic
+the rational points $(e, 0)$ with $e^3 + Ae + B = 0$. Since they are all rational, the cubic
 $x^3 + Ax + B$ has three distinct roots $e_1, e_2, e_3 \in \Q$. Each $e_i$ is a root of a
 monic polynomial with coefficients in $\calO_S$, so for each prime $p \geq 5$ it is
 $p$-integral: if $\lvert e_i \rvert_p > 1$, then
-\begin{align*}
-  |Ae_i + B|_p \leq& \max(|Ae_i|_p,|B|_p) \\
-  \leq& \max(|A|_p|e_i|_p, 1) \leq 1 < |e_i|_p^3.
-\end{align*}
+\[
+  |Ae_i + B|_p \leq \max(|A|_p|e_i|_p, |B|_p) \leq \max(|e_i|_p, 1) = |e_i|_p < |e_i|_p^3,
+\]
+since $|A|_p, |B|_p \leq 1$.
 This contradicts $e_i^3 + Ae_i + B = 0$. Hence $e_i \in \calO_S$. The
 discriminant is
 \[
@@ -11083,7 +11102,7 @@ $y^2 = x(x - d)(x - d\lambda)$ with
 d \coloneqq e_2 - e_1 \quad\text{and}\quad \lambda \coloneqq \frac{e_3 - e_1}{e_2 - e_1}.
 \]
 Then $d \in \calO_S^\times$, and $\lambda$ and $1 - \lambda = (e_2 - e_3)/(e_2 - e_1)$ are
-quotients of units, so $\lambda \in \Lambda_S$. For $u \in \Q^\times$, the substitution
+quotients of units, so $\lambda \in \Lambda_S$. For every $u \in \Q^\times$, the substitution
 $x = u^2x'$, $y = u^3y'$ turns $E_\lambda^{(d)}$ into $E_\lambda^{(d/u^2)}$. Every element of
 $\calO_S^\times$ is a square times one of $\pm 1$, $\pm 2$, $\pm 3$, $\pm 6$, so $d$ may be
 taken among these.
@@ -11101,10 +11120,11 @@ $p$-adic unit.
   \item\label{baker-shafarevich:it:cur-reduce} Show that if $\lambda \in \Lambda_S$, then $1 - \lambda$ and
         $1/\lambda$ lie in $\Lambda_S$, and that one of $\lambda$, $1/\lambda$,
         $1/(1 - \lambda)$ lies in the interval $(0, 1)$. Show that every $\lambda \in \Lambda_S$ with $0 < \lambda < 1$ is
-        $1/c$ or $1 - 1/c$ for an integer $c \geq 2$ with $\{c - 1, c\} = \{2^i, 3^j\}$ and
-        $i, j \geq 0$. So $\Lambda_S$ is determined by the solutions of
+        $1/c$ or $1 - 1/c$ for some integer $c \geq 2$ with $\{c - 1, c\} = \{2^i, 3^j\}$ and
+        $i, j \geq 0$. So $\Lambda_S$ is determined by the solutions $(i, j)$, with
+        $i, j \geq 0$, of
         \[
-        \lvert 2^i - 3^j \rvert = 1, \qquad i, j \geq 0.
+        \lvert 2^i - 3^j \rvert = 1.
         \]
         \hint{write $\lambda = a/c$ in lowest terms, with $0 < a < c$, and compare $a$, $c - a$
         and $c$.}
@@ -11117,7 +11137,7 @@ $1/\lambda \in (0, 1)$. If $\lambda < 0$, then $1 - \lambda > 1$ and
 $1/(1 - \lambda) \in (0, 1)$.
 
 Now let $0 < \lambda < 1$ and write $\lambda = a/c$ with $0 < a < c$ coprime. Let
-$b \coloneqq c - a > 0$. Then $a$, $b$ and $c$ are pairwise coprime. As $\lambda = a/c$ and
+$b \coloneqq c - a > 0$. Then $a$, $b$ and $c$ are pairwise coprime. Since $\lambda = a/c$ and
 $1 - \lambda = b/c$ are units of $\calO_S$ in lowest terms, $a$, $b$ and $c$ are divisible by
 no prime other than $2$ and $3$. At most one of them is even and at most one is divisible by
 $3$, so one of them is $1$. It is not $c = a + b \geq 2$. Exchanging $\lambda$ and
@@ -11162,11 +11182,11 @@ For an integer $a_0$ and integers $a_1, \dots, a_n \geq 1$, let
 [a_0; a_1, \dots, a_n] \coloneqq
 a_0 + \cfrac{1}{a_1 + \cfrac{1}{a_2 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}}.
 \]
-Let $\theta \in \R \setminus \Q$. Set $\theta_0 \coloneqq \theta$ and, for $k \geq 0$,
+Let $\theta \in \R \setminus \Q$. Set $\theta_0 \coloneqq \theta$ and, for each $k \geq 0$,
 \[
 a_k \coloneqq \lfloor \theta_k \rfloor, \qquad \theta_{k + 1} \coloneqq \frac{1}{\theta_k - a_k}.
 \]
-Then $a_k \geq 1$ for $k \geq 1$. The sequence $[a_0; a_1, a_2, \dots]$ is the
+Then $a_k \geq 1$ for all $k \geq 1$. The sequence $[a_0; a_1, a_2, \dots]$ is the
 \defi{continued fraction} of $\theta$. For $n \geq 0$, the $n$-th \defi{convergent} of $\theta$
 is the rational number $p_n/q_n \coloneqq [a_0; a_1, \dots, a_n]$, written in lowest terms
 with $q_n > 0$.
@@ -11186,7 +11206,7 @@ The goal is to find all integers $i, j \geq 0$ with $\lvert 2^i - 3^j \rvert = 1
   \item\label{baker-shafarevich:it:bak-small} Find the solutions with $i = 0$ or $j = 0$. For a solution with
         $i, j \geq 1$, let $L \coloneqq j\log 3 - i\log 2$. Show that
         $0 < \lvert L \rvert \leq 2^{1 - i}$ and that $j \leq i$.\hint{$\lvert\log(1 + t)\rvert \leq
-        \lvert t \rvert/(1 - \lvert t \rvert)$ for $\lvert t \rvert < 1$.}
+        \lvert t \rvert/(1 - \lvert t \rvert)$ for all real $t$ with $\lvert t \rvert < 1$.}
 \begin{solution}
 \ans{Only $(i, j) = (1, 0)$. Then $L = \log(1 \pm 2^{-i})$.}
 If $i = 0$, then $3^j \in \{0, 2\}$, which is impossible. If $j = 0$, then $2^i \in \{0, 2\}$,
@@ -11337,7 +11357,7 @@ and with good reduction at every prime $p \geq 5$.
 \begin{enumerate}
   \item\label{baker-shafarevich:it:list-lambda} By \cref{baker-shafarevich:prob:curves}\ref{baker-shafarevich:it:cur-reduce}, every element of
         $\Lambda_S$ is $\mu$, $1/\mu$ or $1 - 1/\mu$ for some $\mu \in \Lambda_S$ with
-        $0 < \mu < 1$, and every such $\mu$ is $1/c$ or $1 - 1/c$ for an integer $c \geq 2$
+        $0 < \mu < 1$, and every such $\mu$ is $1/c$ or $1 - 1/c$ for some integer $c \geq 2$
         with $\{c - 1, c\} = \{2^i, 3^j\}$. So each solution $(i, j)$ of
         $\lvert 2^i - 3^j \rvert = 1$ gives one value of $c = \max\{2^i, 3^j\}$. Use the
         solutions of \cref{baker-shafarevich:prob:baker}\ref{baker-shafarevich:it:bak-search} to list the elements of
@@ -11513,8 +11533,8 @@ For $u = 10$, the rational points $\pm P$ and $\pm 2P$ have $u^2x \in \{300, 129
 $(300, \pm 5000)$ and $(129, \pm 383)$ are integral points of $E_{-2 \cdot 10^6}$. By the code,
 $N(-2 \cdot 10^6) = 4$.
 \end{solution}
-  \item\label{mordell:it:many-unbounded} For $n \geq 1$, write $x(nP) = a_n/e_n$ in lowest terms, with
-        $e_n \geq 1$. For $k \geq 1$, let
+  \item\label{mordell:it:many-unbounded} For every $n \geq 1$, write $x(nP) = a_n/e_n$ in lowest terms, with
+        $e_n \geq 1$. For every $k \geq 1$, let
         \[
         u_k \coloneqq \lcm(e_1, \dots, e_k) \quad\text{and}\quad D_k \coloneqq -2u_k^6.
         \]
@@ -11556,8 +11576,8 @@ $C \coloneqq \log 2 + 12\hat h(P) + 6c$. By \ref{mordell:it:many-unbounded},
 \[
 N(D_k) \geq 2k \geq 2C^{-1/3}(\log\lvert D_k \rvert)^{1/3}.
 \]
-If the $D_k$ took only finitely many values, one value $D$ would equal $D_k$ for infinitely
-many $k$, and $N(D) \geq 2k$ for all of them. This contradicts \cref{mordell:cor:siegel}. So the
+Since $N(D_k) \geq 2k$ for every $k$ and each $N(D)$ is finite (\cref{mordell:cor:siegel}), the
+$D_k$ take infinitely many values. So the
 inequality holds for infinitely many integers $D$, with $c' \coloneqq 2C^{-1/3}$.
 \begin{solremark}
 In the listing, the number of digits of $e_n$ grows like $n^2$, as the canonical height
@@ -11605,14 +11625,14 @@ a principal ideal domain by \cref{mordell:prop:ring}. Let $x, y \in \Z$ with $y^
         $x^3$.}
 \begin{solution}
 \ans{A common divisor has norm dividing $\gcd(4p, x^3) = 1$.}
-For $\alpha = (a + b\sqrt{-p})/2 \in R$, let $\bar\alpha \coloneqq (a - b\sqrt{-p})/2$. The norm
+For every $\alpha = (a + b\sqrt{-p})/2 \in R$, let $\bar\alpha \coloneqq (a - b\sqrt{-p})/2$. The norm
 of $\alpha$ is
 \[
 \Nm(\alpha) \coloneqq \alpha\bar\alpha = \frac{a^2 + pb^2}{4}.
 \]
 It is a nonnegative integer, and $\Nm(\alpha\beta) = \Nm(\alpha)\Nm(\beta)$.
 
-If $\alpha\beta = 1$, then $\Nm(\alpha)\Nm(\beta) = 1$, so $\Nm(\alpha) = 1$. Then
+If $\alpha \in R^\times$, with inverse $\beta$, then $\Nm(\alpha)\Nm(\beta) = 1$, so $\Nm(\alpha) = 1$. Then
 $a^2 + pb^2 = 4$ with $p \geq 11$, so $b = 0$ and $\alpha = a/2 = \pm 1$.
 
 If $x$ were even, then $y^2 = x^3 - p \equiv -p \equiv 5 \pmod 8$. This is impossible, since
@@ -11900,9 +11920,10 @@ must be large when $\varepsilon$ is small. Such examples are found by computer s
 \label{mordell:sec:rank}
 
 \Cref{mordell:prob:rank} is based on \cite{Silverman09}*{Exercise~9.18}, on the curve $E_{2089}$. Its
-integral points are small combinations of four generators. The following corollary and
-conjecture are the case of the curves $E_D$ over $\Q$ of the reduction exact sequence over
-$\Q_p$, and of a conjecture of Lang on the number of integral points.
+integral points are small combinations of four generators. The following corollary
+specializes the reduction exact sequence over $\Q_p$ to the curves $E_D$ over $\Q$. The
+conjecture after it specializes a conjecture of Lang on the number of integral points to
+these curves.
 
 \begin{wscorollary}[{Reduction modulo $p$ \cite{Silverman09}*{Proposition~VII.2.1}}]
 \label{mordell:cor:reduction}
@@ -11936,7 +11957,7 @@ P_1 \coloneqq (-12, 19), \qquad P_2 \coloneqq (-10, 33), \qquad P_3 \coloneqq (-
 \begin{solution}
 \ans{The points of order two are the $(e, 0)$ with $e^3 = -2089$.}
 Since $12^3 = 1728 < 2089 < 2197 = 13^3$, the integer $-2089$ is not a cube, so $E(\Q)$ has
-no point of order two. As $3$ is prime to $p - 1$, the map $t \mapsto t^3$ is a bijection of
+no point of order two. Since $3$ is prime to $p - 1$, the map $t \mapsto t^3$ is a bijection of
 $\F_p$. So there is exactly one $e \in \F_p$ with $e^3 = -2089$, and $(e, 0)$ is the only
 point of order two of $E(\F_p)$. Let $G \coloneqq E(\F_p)$. The kernel $G[2]$ of
 multiplication by $2$ has order $2$, and its image $2G$ has order $\# G/\# G[2]$. So $G/2G$
@@ -11972,7 +11993,7 @@ p & P_1 & P_2 & P_3 & P_4 \\ \hline
 \end{array}
 \]
 Suppose that $\sum n_iP_i = O$ with the $n_i$ not all zero. Let $2^k$ be the largest power of
-$2$ dividing every $n_i$, and $n_i = 2^km_i$. Then $2^k\sum m_iP_i = O$. By
+$2$ dividing every $n_i$, and write $n_i = 2^km_i$. Then $2^k\sum m_iP_i = O$. By
 \ref{mordell:it:rank-two}, $E(\Q)$ has no point of order two, so $\sum m_iP_i = O$, with some $m_i$
 odd. Applying $\phi_p$ gives $\sum m_i\phi_p(P_i) = 0$ in $\Z/2$ for each $p$. The row of
 $71$ gives $m_3$ even. Then the row of $29$ gives $m_1$ even, the row of $41$ gives $m_2$
