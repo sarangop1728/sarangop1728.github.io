@@ -147,8 +147,8 @@ of the algebraic geometry background, I recommend Chapters I and II in
 | 22  | <2026-12-01 Tue> | Twisting, Selmer, and Ш                                   | X.1, X.2                     |
 | 23  | <2026-12-03 Thu> |                                                           | X.3                          |
 | 24  | <2026-12-08 Tue> |                                                           | X.4                          |
-| 25  | <2026-12-10 Thu> |                                                           | X.5                          |
-| 26  | <2026-12-15 Tue> |                                                           | X.6                          |
+| 25  | <2026-12-10 Thu> | [[https://www.dropbox.com/scl/fi/ykc8ngpxn8b41eh54n5vp/selmer-sha-examples.pdf?rlkey=ss0hml9qa00g9ejaianhah889&dl=0][Examples of Selmer and Ш (slides)]] |                              |
+| 26  | <2026-12-15 Tue> | [[https://www.dropbox.com/scl/fi/ah5n5834y0u9yle5tod2b/large-rank.pdf?rlkey=8zlar14c5gno2jpii2hvwvbi7&dl=0][Elliptic curves of large rank (slides)]] |                              |
 |-----+------------------+-----------------------------------------------------------+------------------------------|
 
 * Reading, participation, collaboration, and engagement
