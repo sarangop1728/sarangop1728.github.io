@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Powers of Frobenius and normalized traces</title>
+<!-- Self-contained: no external files. Hash: #ab, #ac or #K3, then optionally &r=1000 or &end. -->
+<style>
+  :root { color-scheme: light; --ink: #262626; --soft: #6b6b6b; --rule: #d9d9d9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink);
+         font: 16px/1.45 "Latin Modern Roman", "CMU Serif", "STIX Two Text", "Times New Roman", serif; }
+  figure { margin: 0 auto; max-width: 1040px; padding: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .tabs button[aria-pressed=true] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  #facts { margin: 8px auto 14px; text-align: center; min-height: 2.9em; overflow-wrap: anywhere; }
+  .panels { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+  .panel { position: relative; min-width: 0; }
+  .panel h2 { font-size: 16px; font-weight: normal; margin: 0; text-align: center; }
+  .panel p { margin: 0 0 4px; text-align: center; color: var(--soft); font-size: 14px;
+             font-variant-numeric: tabular-nums; }
+  canvas { display: block; width: 100%; touch-action: pan-y; }
+  .controls { display: flex; align-items: center; gap: 10px; margin: 10px 0 6px; flex-wrap: wrap; }
+  .controls input { flex: 1 1 200px; min-width: 0; accent-color: var(--ink); height: 28px; }
+  button, select { font: inherit; font-size: 15px; color: var(--ink); background: #fff;
+           border: 1px solid #b5b5b5; border-radius: 4px; padding: 3px 12px; min-height: 32px; cursor: pointer; }
+  button:hover, select:hover { border-color: var(--ink); }
+  button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible
+         { outline: 2px solid var(--ink); outline-offset: 2px; }
+  a { color: inherit; }
+  #play { min-width: 76px; }
+  output { min-width: 7.5em; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--soft); align-items: center; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend .t { display: inline; }
+  .legend svg { flex: none; }
+  .tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #b5b5b5;
+         border-radius: 4px; padding: 6px 10px; font-size: 14px; line-height: 1.4; white-space: nowrap;
+         box-shadow: 0 1px 4px rgba(0,0,0,.12); z-index: 2; }
+  [hidden] { display: none !important; }
+  details { margin-top: 10px; font-size: 14px; }
+  summary { cursor: pointer; color: var(--soft); }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+  th, td { text-align: right; padding: 2px 0 2px 22px; font-weight: normal; white-space: nowrap; }
+  th:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--soft); border-bottom: 1px solid var(--rule); }
+  @media (max-width: 640px) { .panels { grid-template-columns: 1fr; } #left { max-width: 380px; margin: 0 auto; } }
+</style>
+</head>
+<body>
+<figure>
+  <div class="tabs" id="tabs" role="group" aria-label="Example"></div>
+  <p id="facts"></p>
+  <div class="panels">
+    <div class="panel">
+      <h2>Normalized Frobenius eigenvalues, to the power <i>r</i></h2>
+      <p id="capL"></p>
+      <canvas id="left" role="img" aria-label="The r-th powers of the normalized Frobenius eigenvalues on the unit circle"></canvas>
+    </div>
+    <div class="panel">
+      <h2 id="titleR"></h2>
+      <p id="capR"></p>
+      <canvas id="right" role="img" aria-label="Histogram of the normalized traces of the powers of Frobenius so far"></canvas>
+      <div class="tip" id="tip" hidden></div>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="play" type="button">Play</button>
+    <button id="back" type="button" aria-label="Previous power">−</button>
+    <button id="next" type="button" aria-label="Next power">+</button>
+    <input id="time" type="range" min="0" max="1000" step="any" value="0" aria-label="Power r of Frobenius, logarithmic">
+    <output id="r"></output>
+    <select id="speed" aria-label="Speed">
+      <option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option>
+    </select>
+  </div>
+  <div class="legend">
+    <span><svg width="12" height="12"><circle cx="6" cy="6" r="4.5" fill="#ff69b4" stroke="#262626"/></svg><span class="t" id="legPair"></span></span>
+    <span><svg width="22" height="10"><rect width="22" height="10" fill="#ffc0de"/></svg><span class="t">where that pair has been</span></span>
+    <span><svg width="12" height="12"><path d="M6 1L11 6L6 11L1 6Z" fill="#262626"/></svg><span class="t" id="legMean"></span></span>
+    <span class="k3"><svg width="10" height="10"><rect width="10" height="10" fill="#ff69b4"/></svg><span class="t"><i>r</i> odd</span></span>
+    <span class="k3"><svg width="10" height="10"><rect width="10" height="10" fill="#ffc0de"/></svg><span class="t"><i>r</i> even</span></span>
+    <span><svg width="22" height="10"><path d="M1 5H21" stroke="#262626" stroke-width="1.5"/></svg><span class="t">limiting distribution</span></span>
+  </div>
+  <details open>
+    <summary>Moments of the normalized traces</summary>
+    <div class="scroll"><table><thead><tr id="mk"></tr></thead><tbody><tr id="me"></tr><tr id="ml"></tr></tbody></table></div>
+  </details>
+</figure>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const INK = '#262626', REF = '#8c8c8c', PINK = '#ff69b4', LIGHT = '#ffc0de';
+const N = 16**5;                                 // number of traces
+const S = Math.log(1 + N);                       // time is s = log(1 + r)
+const RATE = 0.5;                                // units of s per second
+const SLOW = 15;                                 // up to this power the points move along the circle; then they jump
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+// ---- the examples. turns: arg(u)/(2 pi) for one u in each pair {u, 1/u}, the followed pair first;
+// signs: the real eigenvalues. P: coefficients of the Frobenius polynomial, leading one first.
+// moments: those of the image of the Haar measure of the Serre--Frobenius group
+const poly = (d, terms) => { const c = Array(d + 1).fill(0n); for (const [e, v] of terms) c[d - e] = BigInt(v); return c; };
+const lmfdb = (path, label) => `<a href="https://www.lmfdb.org/Variety/Abelian/Fq/${path}" target="_blank" rel="noopener">${label}</a>`;
+const EX = {
+  ab: {
+    tab: 'Ordinary elliptic curve', i: 1, b: 2, signs: [], turns: [0.19248663595934603],
+    P: poly(2, [[2, 1], [1, -1], [0, 2]]),
+    facts: `<i>X</i> : <i>y</i>² + <i>xy</i> = <i>x</i>³ + <i>x</i>² + 1 over 𝔽₂, in the isogeny class ${lmfdb('1/2/ab', '1.2.ab')}<br>
+      <i>P</i>₁(<i>T</i>) = <i>T</i>² − <i>T</i> + 2, &ensp;SF₁(<i>X</i>) ≅ U(1)`,
+    A: -2, B: 2, bins: 128, top: 1, R0: 400, ticks: [-2, -1, 0, 1, 2],
+    moments: {2: 2, 4: 6, 6: 20, 8: 70}
+  },
+  ac: {
+    tab: 'Supersingular elliptic curve', i: 1, b: 2, signs: [], turns: [1/8],
+    P: poly(2, [[2, 1], [1, -2], [0, 2]]),
+    facts: `<i>X</i> : <i>y</i>² + <i>y</i> = <i>x</i>³ + <i>x</i> + 1 over 𝔽₂, in the isogeny class ${lmfdb('1/2/ac', '1.2.ac')}<br>
+      <i>P</i>₁(<i>T</i>) = <i>T</i>² − 2<i>T</i> + 2, &ensp;SF₁(<i>X</i>) ≅ <i>C</i>₈`,
+    A: -2, B: 2, bins: 5, top: 0.3, R0: 40, ticks: [-2, -1, 0, 1, 2],
+    values: [-2, -Math.SQRT2, 0, Math.SQRT2, 2], names: ['−2', '−√2', '0', '√2', '2'],
+    freq: [1/8, 1/4, 1/4, 1/4, 1/8], fracs: ['1/8', '1/4', '1/4', '1/4', '1/8'],
+    residue: [4, 3, 2, 1, 0, 1, 2, 3],           // r mod 8 -> which of the five values
+    moments: {2: 2, 4: 6, 6: 20, 8: 72}
+  },
+  K3: {
+    tab: 'Ordinary K3 surface', i: 2, b: 22, signs: [1, -1],
+    turns: [0.12204315272864901, 0.43947441228905620, 0.42574823769300491, 0.34395087918600105, 0.31691456898032238,
+            0.27652279737059981, 0.21082730366058567, 0.17523174537589194, 0.10499278554502510, 0.014774365913007716],
+    P: poly(22, [[22, 1], [21, -1], [16, -32], [15, -64], [14, 128], [13, -512], [9, 8192], [8, -8192], [7, 16384],
+                 [6, 32768], [1, 1048576], [0, -4194304]]),
+    facts: `<i>X</i> : <i>y</i>⁴ + <i>z</i>⁴ + <i>x</i>³<i>z</i> + <i>y</i>³<i>w</i> + <i>xw</i>³ + <i>xyzw</i> = 0 over 𝔽₂<br>
+      <i>P</i>₂(<i>T</i>) = (<i>T</i> − 2)(<i>T</i> + 2)<i>F</i>(<i>T</i>) with deg <i>F</i> = 20, &ensp;SF₂(<i>X</i>) ≅ U(1)¹⁰ × <i>C</i>₂`,
+    A: -18, B: 20, bins: 128, top: 0.095, R0: 400, ticks: [-15, -10, -5, 0, 5, 10, 15, 20], split: true,
+    moments: {1: 1, 2: 22, 3: 64, 4: 1388}
+  }
+};
+
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+const num = n => String(n).replace(/\B(?=(\d{3})+$)/g, '\u2009');
+const minus = str => String(str).replace('-', '−');
+const smooth = x => { x = clamp(x, 0, 1); return x*x*(3 - 2*x); };
+
+// ---- limiting densities. For the K3 surface: the density f of a sum of ten independent 2 cos has Fourier transform
+// J0(2t)^10; the traces are 0 + such a sum for r odd, and 2 + such a sum for r even
+const J0 = z => { let v = 0; for (let j = 0; j < 64; j++) v += Math.cos(z*Math.sin(Math.PI*(j + 0.5)/64)); return v/64; };
+const PHI = Array.from({length: 601}, (_, j) => J0(2*j/50)**10*(j ? 1 : 0.5)/50/Math.PI);
+const ten = x => { let v = 0; for (let j = 0; j <= 600; j++) v += PHI[j]*Math.cos(x*j/50); return v; };
+{
+  const e = EX.ab, w = 4/e.bins, cdf = x => 0.5 + Math.asin(clamp(x/2, -1, 1))/Math.PI;
+  e.freq = Array.from({length: e.bins}, (_, k) => cdf(-2 + (k + 1)*w) - cdf(-2 + k*w));
+  e.curve = [];                                  // x = 2 sin(v), denser near the ends
+  for (let j = 1; j < 600; j++) { const x = 2*Math.sin(Math.PI*(j/600 - 0.5)); e.curve.push([x, 1/(Math.PI*Math.sqrt(4 - x*x))]); }
+  const k = EX.K3, m = 38/k.bins;
+  k.curve = Array.from({length: 305}, (_, j) => { const x = -18 + j/8; return [x, (ten(x) + ten(x - 2))/2]; });
+  k.freq = Array.from({length: k.bins}, (_, j) => { const x = -18 + (j + 0.5)*m; return m*(ten(x) + ten(x - 2))/2; });
+}
+for (const e of Object.values(EX)) e.w = e.values ? 1 : (e.B - e.A)/e.bins;       // width of a bin
+
+// ---- point counts: power sums of the roots of P by Newton's identities, exact
+const TERMS = 30;
+for (const e of Object.values(EX)) {
+  const p = [BigInt(e.b)];
+  for (let r = 1; r <= TERMS; r++) {
+    let v = r <= e.b ? -BigInt(r)*e.P[r] : 0n;
+    for (let k = 1; k <= Math.min(r - 1, e.b); k++) v -= e.P[k]*p[r - k];
+    p.push(v);
+  }
+  e.powerSums = p;
+  e.points = p.map((v, r) => e.i === 1 ? 1n - v + 2n**BigInt(r) : 1n + v + 4n**BigInt(r));      // #X(F_{2^r})
+}
+
+// ---- the traces, computed once per example: the trace, its bin, and the direction of the followed pair
+const RING = 240;                                // bins of directions; a multiple of 8
+function trace(e, t) {                           // x_{i,t}, also for t between two integers
+  let x = 0;
+  for (const v of e.signs) x += v > 0 ? 1 : Math.cos(Math.PI*(t % 2));
+  for (const a of e.turns) x += 2*Math.cos(2*Math.PI*((a*t) % 1));
+  return x;
+}
+function prepareTraces(e) {
+  if (e.x) return;
+  e.x = new Float64Array(N + 1); e.bin = new Uint8Array(N + 1); e.dir = new Uint8Array(N + 1);
+  for (let r = 1; r <= N; r++) {
+    const x = e.x[r] = e.values ? e.values[e.residue[r % 8]] : trace(e, r);
+    e.bin[r] = e.values ? e.residue[r % 8] : clamp(Math.floor((x - e.A)/e.w), 0, e.bins - 1);
+    e.dir[r] = Math.round(((e.turns[0]*r) % 1)*RING) % RING;
+  }
+}
+
+// ---- state
+let E = EX.ab, key = 'ab', t = 0;                // t: the time as a power of Frobenius, not always an integer
+let playing = false, touched = false, goal = null, last = 0, hover = -1;
+let shown = 0, shownAt = 0;                      // the power in the left panel once the points jump
+const T = {n: 0, odd: null, even: null, ring: null, sums: null};       // tallies of the first n traces
+function tally(n) {
+  if (!T.odd || n < T.n) Object.assign(T, {n: 0, odd: new Uint32Array(E.bins), even: new Uint32Array(E.bins),
+    ring: new Uint32Array(RING), sums: new Float64Array(9)});
+  const {odd, even, ring, sums} = T, {x, bin, dir} = E;
+  for (let r = T.n + 1; r <= n; r++) {
+    (r & 1 ? odd : even)[bin[r]]++; ring[dir[r]]++;
+    let v = 1; for (let k = 1; k <= 8; k++) sums[k] += v *= x[r];
+  }
+  T.n = n;
+}
+// between n and n + 1: the points move while the fraction is below MOVE, then the new trace falls into its bin
+const MOVE = 0.62;
+function stage() {
+  const n = Math.floor(t + 1e-9), f = t - n;
+  if (f < 1e-6 || n >= SLOW || calm.matches) return {n, pos: n < SLOW || !playing ? n : shown, r: n < SLOW || !playing ? n : shown, fall: -1};
+  return {n, pos: n + smooth(f/MOVE), r: n + 1, fall: f > MOVE ? (f - MOVE)/(1 - MOVE) : -1};
+}
+
+// ---- drawing
+function prepare(cv, ratio) {
+  const w = cv.clientWidth, h = Math.round(w*ratio), q = window.devicePixelRatio || 1;
+  if (cv.width !== Math.round(w*q) || cv.height !== Math.round(h*q)) {
+    cv.style.height = h + 'px'; cv.width = Math.round(w*q); cv.height = Math.round(h*q);
+  }
+  const g = cv.getContext('2d');
+  g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h);
+  return [g, w, h];
+}
+const FONT = '"Latin Modern Roman", "CMU Serif", "STIX Two Text", "Times New Roman", serif';
+function text(g, str, x, y, {size = 14, italic = false, align = 'center', base = 'middle', color = INK} = {}) {
+  g.font = (italic ? 'italic ' : '') + size + 'px ' + FONT; g.textAlign = align; g.textBaseline = base;
+  g.fillStyle = color; g.fillText(str, x, y);
+}
+function disc(g, x, y, r, fill, edge = INK, width = 1.2) {
+  g.beginPath(); g.arc(x, y, r, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); }
+  if (edge) { g.strokeStyle = edge; g.lineWidth = width; g.stroke(); }
+}
+function diamond(g, x, y, r) {
+  g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath();
+  g.fillStyle = INK; g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke();
+}
+
+function drawLeft(st) {
+  const [g, w, h] = prepare($('left'), 1), R = 0.385*w, ox = w/2, oy = h/2;
+  const at = (a, r = R) => [ox + r*Math.cos(2*Math.PI*a), oy - r*Math.sin(2*Math.PI*a)];
+  // where the followed pair has been: a band outside the circle, darker where there are more visits
+  const inner = R + 9, thick = Math.max(9, 0.035*w), mean = 2*T.n/RING;
+  for (let d = 0; d < RING; d++) {
+    const c = T.ring[d] + T.ring[(RING - d) % RING];
+    if (!c) continue;
+    g.globalAlpha = 0.5*(1 - Math.exp(-2*c/Math.max(1, mean))); g.strokeStyle = PINK; g.lineWidth = thick;
+    g.beginPath(); g.arc(ox, oy, inner + thick/2, -2*Math.PI*(d + 0.52)/RING, -2*Math.PI*(d - 0.52)/RING); g.stroke();
+  }
+  g.globalAlpha = 1;
+  // circle and axes
+  g.strokeStyle = '#d0d0d0'; g.lineWidth = 1; g.beginPath();
+  g.moveTo(ox - R, oy); g.lineTo(ox + R, oy); g.moveTo(ox, oy - R); g.lineTo(ox, oy + R); g.stroke();
+  disc(g, ox, oy, R, null, INK, 1.2);
+  const lab = {size: 14, color: '#6b6b6b'};
+  text(g, '1', ox + R - 13, oy + 13, lab); text(g, '−1', ox - R + 15, oy + 13, lab);
+  // the eigenvalues in conjugate pairs, each with its chord
+  const p = st.pos, pairs = E.turns.map(a => (a*p) % 1), size = E.b > 2 ? 4.6 : 7;
+  for (let j = pairs.length - 1; j >= 0; j--) {
+    const first = j === 0, [x, y] = at(pairs[j]), [, y2] = at(-pairs[j]);
+    g.strokeStyle = first ? PINK : '#c9c9c9'; g.lineWidth = first ? 1.6 : 0.8;
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x, y2); g.stroke();
+  }
+  // the real eigenvalues 1 and (-1)^r, as rings, so that both can be seen at 1
+  E.signs.forEach((v, j) => { const [x, y] = at(v > 0 ? 0 : (0.5*p) % 1); disc(g, x, y, 5 + 4*j, j ? null : '#fff', INK, 1.6); });
+  for (let j = pairs.length - 1; j >= 0; j--) for (const e of [1, -1]) {
+    const [x, y] = at(e*pairs[j]); disc(g, x, y, j ? size : Math.max(size, 6), j ? '#7a7a7a' : PINK, j ? '#fff' : INK, j ? 1 : 1.4);
+  }
+  // their mean x/b, on the real axis
+  diamond(g, ox + R*trace(E, p)/E.b, oy, 7);
+}
+
+let view = null;
+function drawRight(st) {
+  const [g, w, h] = prepare($('right'), 1);
+  const m = {l: 18, r: 18, t: 46, b: 46}, pad = E.values ? 0.25 : 0, A = E.A - pad, B = E.B + pad;
+  const x0 = m.l, xw = w - m.l - m.r, y0 = h - m.b, yh = y0 - m.t, kx = xw/(B - A), px = x => x0 + kx*(x - A);
+  // vertical axis: numbers of traces. The full height is n times the density E.top, but at least R0 times it, so that
+  // the first traces are visible blocks and the limit curve grows with n until n = R0
+  const full = Math.max(T.n, E.R0)*E.w*E.top, ky = yh/full;
+  view = {x0, kx, A, y0, yh};
+  const left = k => E.values ? px(E.values[k]) - 9 : px(E.A + k*E.w), wide = E.values ? 18 : kx*E.w;
+  g.save(); g.beginPath(); g.rect(0, m.t, w, yh); g.clip();
+  const bars = (counts, base, colour) => {       // one shape, without seams between bars
+    g.fillStyle = colour; g.beginPath();
+    for (let k = 0; k < E.bins; k++) if (counts[k])
+      g.rect(left(k), y0 - ky*((base ? base[k] : 0) + counts[k]), wide + (E.values ? 0 : 0.35), ky*counts[k]);
+    g.fill();
+  };
+  if (E.split) { bars(T.odd, null, PINK); bars(T.even, T.odd, LIGHT); }
+  else { const all = T.odd.map((c, k) => c + T.even[k]); bars(all, null, PINK); }
+  const seam = clamp((ky - 5)/5, 0, 1);          // the first traces as separate blocks
+  if (seam > 0) {
+    g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.globalAlpha = seam; g.beginPath();
+    for (let c = 1; c < full; c++) { g.moveTo(x0 - 9, y0 - ky*c); g.lineTo(x0 + xw + 9, y0 - ky*c); }
+    g.stroke(); g.globalAlpha = 1;
+  }
+  if (hover >= 0) { g.strokeStyle = INK; g.lineWidth = 1; g.globalAlpha = 0.25; g.fillStyle = INK;
+    g.fillRect(left(hover), m.t, Math.max(wide, 2), yh); g.globalAlpha = 1; }
+  // the limiting distribution, times the number of traces
+  g.strokeStyle = INK; g.lineWidth = 1.5; g.lineJoin = 'round';
+  if (T.n && E.curve) { g.beginPath(); E.curve.forEach(([x, d], j) => { const y = y0 - ky*T.n*E.w*d; j ? g.lineTo(px(x), y) : g.moveTo(px(x), y); }); g.stroke(); }
+  if (T.n && E.values) E.freq.forEach((f, k) => { const y = y0 - ky*T.n*f;
+    g.beginPath(); g.moveTo(left(k) - 7, y); g.lineTo(left(k) + wide + 7, y); g.stroke(); });
+  g.restore();
+  if (T.n >= E.R0 && E.values) E.fracs.forEach((f, k) => text(g, f, px(E.values[k]), y0 - ky*T.n*E.freq[k] - 24, {size: 14}));
+  // axis
+  g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0 + xw, y0);
+  const ticks = E.values || E.ticks; for (const x of ticks) { g.moveTo(px(x), y0); g.lineTo(px(x), y0 + 5); } g.stroke();
+  ticks.forEach((x, j) => text(g, E.names ? E.names[j] : minus(x), px(x), y0 + 15, {size: 13}));
+  text(g, 'x', x0 + xw/2 - 6, y0 + 35, {size: 16, italic: true}); text(g, E.i + ',r', x0 + xw/2 - 1, y0 + 39, {size: 11, italic: true, align: 'left'});
+  // the current trace, on a rail above the histogram; then it falls into its bin
+  const x = px(trace(E, st.pos)), rail = 20;
+  g.strokeStyle = '#d0d0d0'; g.lineWidth = 1; g.beginPath(); g.moveTo(px(E.A), rail); g.lineTo(px(E.B), rail); g.stroke();
+  if (st.fall >= 0) {
+    const k = E.bin[st.n + 1], end = Math.max(m.t, y0 - ky*(T.odd[k] + T.even[k] + 0.5));
+    disc(g, x, rail + (end - rail)*st.fall*st.fall, 4.5, (st.n & 1) && E.split ? LIGHT : PINK, INK, 1);
+  }
+  diamond(g, x, rail, 7);
+}
+
+const signed = v => minus(Math.abs(v) < 5e-4 ? '0.000' : v.toFixed(3));
+function draw() {
+  const st = stage(); tally(st.n);
+  drawLeft(st); drawRight(st);
+  const ks = Object.keys(E.moments);
+  $('capL').innerHTML = `<i>r</i> = ${num(st.r)}` + (st.r >= 1 && st.r <= TERMS
+    ? `, &ensp;#<i>X</i>(𝔽<sub>2<sup>${st.r}</sup></sub>) = ${num(E.points[st.r])}`.replace(/<sup>1<\/sup>/, '') : st.r ? '' : ': every eigenvalue to the power 0 is 1');
+  $('capR').textContent = st.n ? num(st.n) + (st.n === 1 ? ' trace' : ' traces') : 'no traces yet';
+  $('r').textContent = 'r = ' + (st.n === N ? num(N) : num(st.r > st.n ? st.r : st.n));
+  $('me').innerHTML = `<th>of the first ${num(st.n)} traces</th>` + ks.map(k => `<td>${st.n ? signed(T.sums[k]/st.n) : '–'}</td>`).join('');
+  $('time').value = 1000*Math.log(1 + t)/S;
+  $('time').setAttribute('aria-valuetext', 'r = ' + st.n);
+  if (hover >= 0) tip();
+}
+
+// ---- time
+function frame(now) {
+  if (!playing) return;
+  const dt = clamp((now - last)/1000, 0, 0.1)*Number($('speed').value); last = now;      // the first "now" can precede "last"
+  if (goal !== null) { t = Math.min(goal, t + dt/0.8); if (t >= goal) { t = goal; stop(); } }
+  else { t = Math.min(N, (1 + t)*Math.exp(RATE*dt) - 1); if (t >= N) stop(); }
+  if (playing && now - shownAt > (calm.matches ? 500 : 125)) { shown = Math.floor(t); shownAt = now; }
+  draw();
+  if (playing) requestAnimationFrame(frame);
+}
+function start() { playing = true; last = performance.now(); shown = Math.floor(t); shownAt = last; requestAnimationFrame(frame); }
+function stop() { playing = false; goal = null; $('play').textContent = 'Play'; }
+function go(v) { touched = true; stop(); t = clamp(v, 0, N); draw(); }
+$('play').onclick = () => {
+  if (playing && goal === null) { stop(); t = Math.floor(t + 1e-9); return draw(); }
+  stop(); if (!touched || t >= N) t = 0;
+  touched = true; clearHover(); $('play').textContent = 'Pause'; start();
+};
+$('time').oninput = e => go(Math.round(Math.exp(S*e.target.value/1000) - 1));
+// one power at a time; for small powers, + shows the step
+$('next').onclick = () => {
+  const from = goal !== null ? goal : Math.floor(t + 1e-9); go(from);
+  if (from < SLOW && !calm.matches) { goal = from + 1; start(); } else go(from + 1);
+};
+$('back').onclick = () => go(Math.ceil(t - 1e-9) - 1);
+
+// ---- pointing at a bin
+function clearHover() { hover = -1; $('tip').hidden = true; }
+function tip() {
+  const k = hover, a = E.A + k*E.w, el = $('tip'), cv = $('right');
+  const where = E.values ? `trace ${E.names[k]}` : `${minus(a.toFixed(3))} ≤ trace &lt; ${minus((a + E.w).toFixed(3))}`;
+  const split = E.split ? `<br>${num(T.odd[k])} with r odd, ${num(T.even[k])} with r even` : '';
+  el.innerHTML = `${where}<br>${num(T.odd[k] + T.even[k])} found, ${num((T.n*E.freq[k]).toFixed(T.n < 1000 ? 1 : 0))} expected${split}`;
+  el.hidden = false;
+  const x = E.values ? view.x0 + view.kx*(E.values[k] - view.A) : view.x0 + view.kx*(a - view.A);
+  el.style.left = clamp(x + 14 + el.offsetWidth > cv.clientWidth ? x - 14 - el.offsetWidth : x + 14, 0, Math.max(0, cv.clientWidth - el.offsetWidth)) + 'px';
+  el.style.top = cv.offsetTop + 50 + 'px';
+}
+function point(ev) {
+  const box = $('right').getBoundingClientRect(), x = (ev.clientX - box.left - view.x0)/view.kx + view.A, y = ev.clientY - box.top;
+  let k = -1;
+  if (y > view.y0 - view.yh && y < view.y0 + 20) {
+    if (E.values) { const j = E.values.findIndex(v => Math.abs(v - x)*view.kx < 16); k = j; }
+    else if (x >= E.A && x < E.B) k = Math.floor((x - E.A)/E.w);
+  }
+  if (k === hover) return;
+  if (k < 0) clearHover(); else hover = k;
+  draw();
+}
+$('right').addEventListener('pointermove', point);
+$('right').addEventListener('pointerdown', point);
+$('right').addEventListener('pointerleave', () => { if (hover >= 0) { clearHover(); draw(); } });
+
+// ---- choice of the example
+function choose(k) {
+  key = k; E = EX[k]; prepareTraces(E); T.odd = null; clearHover();
+  for (const b of $('tabs').children) b.setAttribute('aria-pressed', b.dataset.k === k);
+  $('facts').innerHTML = E.facts;
+  $('titleR').innerHTML = `Normalized traces <i>x</i><sub>${E.i},<i>r</i></sub>, the sums of these ${E.b} numbers`;
+  $('legPair').textContent = E.b > 2 ? 'one of the ten conjugate pairs' : 'the two eigenvalues';
+  $('legMean').innerHTML = `the trace (left: divided by ${E.b}, the mean of the eigenvalues)`;
+  for (const el of document.querySelectorAll('.k3')) el.hidden = !E.split;
+  const ks = Object.keys(E.moments);
+  $('mk').innerHTML = '<th>moment</th>' + ks.map(m => `<th>${m}</th>`).join('');
+  $('ml').innerHTML = `<th>limit, from SF${'₀₁₂'[E.i]}(<i>X</i>)</th>` + ks.map(m => `<td>${E.moments[m]}</td>`).join('');
+}
+for (const k in EX) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = EX[k].tab; b.dataset.k = k;
+  b.onclick = () => { stop(); choose(k); touched = false; t = 200; draw(); };
+  $('tabs').append(b);
+}
+function fromHash() {
+  const h = location.hash, m = /r=(\d+)/.exec(h);
+  stop(); choose(/K3/i.test(h) ? 'K3' : /ac/.test(h) ? 'ac' : 'ab');
+  touched = !!m || /end/.test(h);
+  t = m ? clamp(+m[1], 0, N) : /end/.test(h) ? N : 200;
+  draw();
+}
+addEventListener('hashchange', fromHash);
+new ResizeObserver(draw).observe($('right'));
+fromHash();
+</script>
+</body>
+</html>
