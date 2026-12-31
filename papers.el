@@ -21,7 +21,8 @@
 ;;             Rendered in the order: pdf, doi, mr, arxiv, code, extra.
 ;;   :image    (:src "images/x.png" :alt "..." :href "...")  :href defaults to :src
 ;;
-;; Tags, shown in the CV only.  The last two use the categories of
+;; Tags, drawn by papers.css (web) and the CV's LaTeX header (PDF).  The last
+;; two use the categories of
 ;; https://hexagonmath.org:
 ;;   :status      preprint | submitted | accepted   (accepted covers published)
 ;;             Omit it to get accepted for a paper with a :venue, else preprint.
@@ -40,8 +41,7 @@
     :hexagon "2611.00231v1"
     :links ((code . "https://github.com/F-Najman/Xns-121-"))
     :text ai :understood some
-    :note "I have not read this work. A human version, with Najman and Zureick-Brown, is in progress."
-    :cv-only t)
+    :note "I have not read this work. A human version, with Najman and Zureick-Brown, is in progress.")
 
     (:title "Counting solutions to Euclidean Fermat equations"
     :authors (("Niven Achenjang" . "https://people.math.harvard.edu/~achenjang/")
@@ -173,9 +173,12 @@
                     (arxiv . "2005.04521"))
             :image (:src "images/thumbs/euler.png" :href "images/euler.png" :alt "Graph of the Euler function"))))
 
-(defun sap/papers-html ()
-  "Render `sap/papers' as the HTML list on the home page."
-  (let* (;; --- helpers -------------------------------------------------------
+(defun sap/papers-html (&optional ai)
+  "Render `sap/papers' as the HTML list on the home page.
+Without AI, the articles, numbered down to 1; with AI non-nil, the
+AI-generated works instead, numbered A1, A2, ...."
+  (let* ((n 0)
+	 ;; --- helpers -------------------------------------------------------
 	 (esc (lambda (s)          ; escape for an HTML attribute (XHTML-valid &amp;)
 		(replace-regexp-in-string
 		 "\"" "&quot;"
@@ -243,6 +246,10 @@
                                       (concat "https://mathscinet.ams.org/mathscinet/article?mr="
                                               (funcall get 'mr))
                                       (concat "MR " (funcall get 'mr)) "mr"))
+                           (when (funcall get 'hexagon)
+                             (funcall link
+                                      (concat "https://hexagonmath.org/" (funcall get 'hexagon))
+                                      (funcall get 'hexagon) "cv-tt"))
                            (when (funcall get 'arxiv)
                              (funcall link
                                       (concat "https://arxiv.org/abs/" (funcall get 'arxiv))
@@ -274,19 +281,33 @@
                    (sep (if as "," "."))
                    (lines (delq nil (list (funcall authors-html as)
                                           (funcall venue-html (plist-get p :venue))
-                                          (funcall links-html (plist-get p :links))))))
-              (concat "<li class=\"paper\">\n<div class=\"ref-container\">\n"
+                                          (funcall links-html
+                                                   (if (plist-get p :hexagon)
+                                                       (cons (cons 'hexagon (plist-get p :hexagon))
+                                                             (plist-get p :links))
+                                                     (plist-get p :links))))))
+                   (note (plist-get p :note)))
+              (concat (if ai
+                          (format "<li class=\"paper\" style=\"list-style-type: 'A%d. '\">\n"
+                                  (setq n (1+ n)))
+                        "<li class=\"paper\">\n")
+                      "<div class=\"ref-container\">\n"
                       "<div class=\"paper-meta\">\n"
                       (format "<b>%s</b>%s" (plist-get p :title) sep)
                       (when lines (concat "<br />\n" (mapconcat #'identity lines "<br />\n")))
+                      "<br />\n" (sap/papers--html-tag p)
+                      (if note (format "<br />\n<span class=\"cv-meta\">%s</span>" note) "")
                       "\n</div>\n"
                       (or (funcall image-html (plist-get p :image)) "")
                       "\n</div>\n</li>")))))
 
 
-    (concat "<ol reversed=\"reversed\" class=\"paper-list\">\n"
+    (concat (if ai "<ol class=\"paper-list\">\n"
+              "<ol reversed=\"reversed\" class=\"paper-list\">\n")
             (mapconcat paper-html
-                       (seq-remove (lambda (p) (plist-get p :cv-only)) sap/papers)
+                       (seq-filter (lambda (p) (and (not (plist-get p :cv-only))
+                                                    (eq (and ai t) (eq (plist-get p :text) 'ai))))
+                                   sap/papers)
                        "\n")
             "\n</ol>\n")))
 
@@ -353,10 +374,10 @@ The name links to the journal version if V has a `:url'."
                  (all "all" "grey0")
                  (some "some" "grey1")
                  (none "none" "grey2")))
-  "Tags of the CV: (KEY HEADING PREFIX (VALUE LABEL STYLE)...).
+  "Tags of the papers: (KEY HEADING PREFIX (VALUE LABEL STYLE)...).
 Both the tags on the papers and their key are drawn from this table.  STYLE is
-a cell style, defined for the PDF and for the web page in the CV's org file,
-which also fixes one width per KEY, so that the tags line up down the list.")
+a cell style, defined for the web pages in papers.css and for the PDF in the
+CV's org file.  Both fix one width per KEY, so that the tags line up.")
 
 (defun sap/papers--tag-value (p key)
   "Value of tag KEY for paper P, with the default for `:status'."
@@ -381,6 +402,25 @@ which also fixes one width per KEY, so that the tags line up down the list.")
     (format "@@latex:\\cvtag{%s}@@@@html:<span class=\"cv-tag\">%s</span>@@"
             (mapconcat #'identity (nreverse latex) "\\cvcellsep ")
             (mapconcat #'identity (nreverse html) " "))))
+
+(defun sap/papers--html-tag (p)
+  "Tags of paper P as HTML."
+  (let ((org (sap/papers--org-tag p)))
+    (substring org (+ 7 (string-match "@@html:" org)) -2)))
+
+(defun sap/papers-html-key ()
+  "The key to the tags as HTML, for the home page."
+  (concat "<span class=\"cv-key\">"
+          (mapconcat
+           (lambda (tag)
+             (format "<span class=\"cv-scale\"><b>%s</b><span class=\"cv-steps\">%s</span></span>"
+                     (nth 1 tag)
+                     (mapconcat (lambda (c) (format "<span class=\"cv-cell %s\">%s</span>"
+                                                    (nth 2 c) (nth 1 c)))
+                                (nthcdr 3 tag) "")))
+           sap/papers-tags "")
+          "</span>\n<span class=\"cv-meta cv-key-note\">The text and understanding scales follow "
+          "<a href=\"https://hexagonmath.org\">Hexagon</a>.</span>\n"))
 
 (defun sap/papers-org-key ()
   "The key to the tags, as an org paragraph: one three-step scale per tag."

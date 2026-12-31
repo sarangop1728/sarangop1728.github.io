@@ -3,7 +3,7 @@
 "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
 <head>
-<!-- 2026-12-31 Thu 11:08 -->
+<!-- 2026-12-31 Thu 11:37 -->
 <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Santiago Arango-Piñeros</title>
@@ -194,8 +194,22 @@
   .org-svg { }
 </style>
 <link rel="stylesheet" type="text/css" href="org-css.css"/>
+<link rel="stylesheet" type="text/css" href="papers.css"/>
 <link rel="shortcut icon" type="image/x-icon" href="images/umass-favicon.ico">
-<style>.cv-tt { font-family: var(--font-mono); font-size: .9em; }</style>
+<style>
+body { font-family: var(--font-sans); font-size: .97rem; line-height: 1.55; }
+.intro { display: flex; margin: 1.5rem 0 0; overflow: hidden; background: var(--bg-toc); border: 1px solid var(--border); border-radius: 12px; }
+.bio { flex: 1 1 50%; align-self: center; padding: 1.5rem 1.75rem; } .bio ul { margin: 0; padding-left: 1.1rem; } .bio li + li { margin-top: .8rem; }
+.portrait { flex: none; width: 50%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+h2 { font-size: 1.35rem; margin: 2rem 0 .9rem; }
+h3 { font-size: 1.05rem; }
+dl.org-dl { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .45rem 1rem; margin: 0; }
+dl.org-dl dt { font-weight: normal; color: var(--text-muted); } dl.org-dl dd { margin: 0; }
+.cv-meta { color: var(--text-muted); }
+.paper-meta .cv-tag { margin-top: .45rem; }
+@media (max-width: 40rem) { .intro { flex-direction: column-reverse; } .bio { align-self: stretch; padding: 1.1rem; } .portrait { width: 100%; }
+dl.org-dl { grid-template-columns: 4.3rem minmax(0, 1fr); gap: .45rem .7rem; } dl.org-dl .cv-tt { font-size: .82em; } }
+</style>
 <script>window.MathJax = {tex: {ams: {multlineWidth: '85%'},
 tags: 'ams', tagSide: 'right', tagIndent: '.8em'}, chtml: {scale: 1.0,
 displayAlign: 'center', displayIndent: '0em'}, svg: {scale: 1.0,
@@ -211,115 +225,60 @@ src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <br />
 <span class="subtitle">Academic Website</span>
 </h1>
-<div id="table-of-contents" role="doc-toc">
-<h2>Table of Contents</h2>
-<div id="text-table-of-contents" role="doc-toc">
-<ul>
-<li><a href="#orge9c82af">Coordinates</a></li>
-<li><a href="#org10ea7e7">Teaching</a></li>
-<li><a href="#orga2edcce">Organizing</a></li>
-<li><a href="#org6bceb3a">Research Articles</a></li>
-<li><a href="#org866a1aa">Some talks</a></li>
-</ul>
-</div>
-</div>
-
-<div id="org624bc41" class="figure">
-<p><img src="./images/thumbs/santi-website.jpg" alt="santi-website.jpg" align="right" width="200px" />
-</p>
-</div>
-
-<p>
-I am a mathematician interested in Number Theory and Arithmetic Geometry. My
-pronouns are <b>He/Him</b>. I earned my PhD in 2025 under the supervision of <a href="https://dmzb.github.io/">David
-Zureick-Brown</a> and <a href="https://jvoight.github.io/">John Voight</a>.
-</p>
-
-<p>
-Currently, I am Visiting Assistant Professor (postdoc) at <a href="https://www.umass.edu/mathematics-statistics/">UMass Amherst</a>.
-</p>
-
-<p>
-Here is my <a href="./documents/Santiago_Arango_Pineros_CV.html">CV</a> (<a href="./documents/Santiago_Arango_Pineros_CV.pdf">PDF</a>).
-</p>
-
-<p>
- <br> 
-</p>
-
-
-<div id="outline-container-orge9c82af" class="outline-2">
-<h2 id="orge9c82af">Coordinates</h2>
-<div class="outline-text-2" id="text-orge9c82af">
+<div class="intro" id="org1f989d8">
+<div class="bio" id="org66af02c">
 <ul class="org-ul">
-<li>My office is <b>LGRT 1238</b>.</li>
-<li><code>santiago.arango.pineros@gmail.com</code></li>
-<li><code>sarangopiner@umass.edu</code></li>
-<li><del><code>santiago.arango@emory.edu</code></del></li>
-<li>Here are my <a
-  href="https://arxiv.org/search/math?searchtype=author&query=Arango-Pi%C3%B1eros%2C+S"
-  class="arxiv">arXiv papers</a>,  <a
-  href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1392812"
-  class="mr">MathSciNet profile</a>, and  <a
-  href="https://github.com/sarangop1728" class="code">GitHub profile</a>.</li>
+<li>I am a mathematician interested in Number Theory and Arithmetic Geometry.</li>
+
+<li>My pronouns are <b>He/Him</b>.</li>
+
+<li>I earned my PhD in 2025 under the supervision of <a href="https://dmzb.github.io/">David Zureick-Brown</a> and <a href="https://jvoight.github.io/">John
+Voight</a>.</li>
+
+<li>Currently, I am Visiting Assistant Professor (postdoc) at <a href="https://www.umass.edu/mathematics-statistics/">UMass Amherst</a>.</li>
 </ul>
+
+</div>
+<img class="portrait" src="images/thumbs/santi-website-880.jpg" alt="Santiago Arango-Piñeros" />
+
+</div>
+
+<div id="outline-container-org9d4a080" class="outline-2">
+<h2 id="org9d4a080">Coordinates</h2>
+<div class="outline-text-2" id="text-org9d4a080">
+<dl class="org-dl">
+<dt>CV</dt><dd><a href="./documents/Santiago_Arango_Pineros_CV.html">html</a>, <a href="./documents/Santiago_Arango_Pineros_CV.pdf">pdf</a>.</dd>
+<dt>Office</dt><dd>LGRT 1238</dd>
+<dt>Email</dt><dd><a href="mailto:sarangopiner@umass.edu" class="cv-tt">sarangopiner@umass.edu</a><br />
+  <a href="mailto:santiago.arango.pineros@gmail.com" class="cv-tt">santiago.arango.pineros@gmail.com</a></dd>
+<dt>Profiles</dt><dd><a href="https://arxiv.org/search/math?searchtype=author&amp;query=Arango-Pi%C3%B1eros%2C+S" class="arxiv">arXiv</a> · <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1392812" class="mr">MathSciNet</a> · <a href="https://orcid.org/0000-0002-7224-6777">ORCID</a> · <a href="https://github.com/sarangop1728" class="code">GitHub</a></dd>
+</dl>
 </div>
 </div>
 
-<div id="outline-container-org10ea7e7" class="outline-2">
-<h2 id="org10ea7e7">Teaching</h2>
-<div class="outline-text-2" id="text-org10ea7e7">
-</div>
-<div id="outline-container-org9ef311c" class="outline-3">
-<h3 id="org9ef311c">Present</h3>
-<div class="outline-text-3" id="text-org9ef311c">
-<ul class="org-ul">
-<li><a href="./teaching/714-fall-26/714-fall-26.html">MATH 714: Arithmetic of Elliptic Curves (Fall 2026)</a></li>
-<li><a href="./teaching/132-fall-26/132-fall-26.html">MATH 132: Calculus II (Fall 2026)</a></li>
-</ul>
-</div>
-</div>
-<div id="outline-container-orgcffe028" class="outline-3">
-<h3 id="orgcffe028">Future</h3>
-<div class="outline-text-3" id="text-orgcffe028">
-<ul class="org-ul">
-<li>MATH 571: Introduction to Mathematical Cryptography (Spring 2027)</li>
-<li>MATH 132: Calculus II (Spring 2027)</li>
-</ul>
-</div>
-</div>
-<div id="outline-container-org2da0800" class="outline-3">
-<h3 id="org2da0800">Past</h3>
-<div class="outline-text-3" id="text-org2da0800">
-<ul class="org-ul">
-<li><a href="./teaching/411-spring-26/411-spring-26.html">MATH 411: Introduction to Abstract Algebra 1 (Spring 2026)</a></li>
-<li><a href="./teaching/411-fall-25/411-fall-25.html">MATH 411: Introduction to Abstract Algebra 1 (Fall 2025)</a></li>
-</ul>
-</div>
+<div id="outline-container-orgf85c783" class="outline-2">
+<h2 id="orgf85c783">Teaching (Spring 2027)</h2>
+<div class="outline-text-2" id="text-orgf85c783">
+<dl class="org-dl">
+<dt>Math 571</dt><dd>Introduction to Mathematical Cryptography</dd>
+<dt>Math 132</dt><dd>Calculus II</dd>
+</dl>
 </div>
 </div>
 
-
-<div id="outline-container-orga2edcce" class="outline-2">
-<h2 id="orga2edcce">Organizing</h2>
-<div class="outline-text-2" id="text-orga2edcce">
-<ul class="org-ul">
-<li>I co-organize the <a href="https://dmzb.github.io/FCNTS.github.io/">Five College Number Theory Seminar</a> with <a href="https://dmzb.github.io/">David
-Zureick-Brown</a>.</li>
-</ul>
-</div>
-</div>
-
-<div id="outline-container-org6bceb3a" class="outline-2">
-<h2 id="org6bceb3a">Research Articles</h2>
-<div class="outline-text-2" id="text-org6bceb3a">
+<div id="outline-container-org1cae28b" class="outline-2">
+<h2 id="org1cae28b">Papers</h2>
+<div class="outline-text-2" id="text-org1cae28b">
+<span class="cv-key"><span class="cv-scale"><b>Status</b><span class="cv-steps"><span class="cv-cell blue0">preprint</span><span class="cv-cell blue1">submitted</span><span class="cv-cell blue2">accepted</span></span></span><span class="cv-scale"><b>Origin of the text</b><span class="cv-steps"><span class="cv-cell grey0">human</span><span class="cv-cell grey1">mix</span><span class="cv-cell grey2">AI</span></span></span><span class="cv-scale"><b>Checked and understood by a human</b><span class="cv-steps"><span class="cv-cell grey0">all</span><span class="cv-cell grey1">some</span><span class="cv-cell grey2">none</span></span></span></span>
+<span class="cv-meta cv-key-note">The text and understanding scales follow <a href="https://hexagonmath.org">Hexagon</a>.</span>
 <ol reversed="reversed" class="paper-list">
 <li class="paper">
 <div class="ref-container">
 <div class="paper-meta">
 <b>Counting solutions to Euclidean Fermat equations</b>,<br />
 with <a href="https://people.math.harvard.edu/~achenjang/">Niven Achenjang</a> and <a href="https://sites.google.com/view/sameeravemulapalli/home">Sameera Vemulapalli</a>.<br />
-(<a href="https://arxiv.org/abs/2611.31699" class="arxiv cv-tt">2611.31699</a>)
+(<a href="https://arxiv.org/abs/2611.31699" class="arxiv cv-tt">2611.31699</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/intro-torsion.png"><img src="images/thumbs/intro-torsion.png" alt="Translation by a torsion point on a Euclidean Fermat curve" loading="lazy" /></a></div>
 </div>
@@ -329,7 +288,8 @@ with <a href="https://people.math.harvard.edu/~achenjang/">Niven Achenjang</a> a
 <div class="paper-meta">
 <b>\(7\)-adic Galois representations of elliptic curves over the rationals via Kummer descent</b>,<br />
 with <a href="https://dmzb.github.io/">David Zureick-Brown</a>.<br />
-(<a href="https://arxiv.org/abs/2610.06521" class="arxiv cv-tt">2610.06521</a>, <a href="https://sarangop1728.github.io/7-adic-settlers-of-cartan/" class="code">html</a>, <a href="https://github.com/sarangop1728/7-adic-settlers-of-cartan" class="code">code</a>)
+(<a href="https://arxiv.org/abs/2610.06521" class="arxiv cv-tt">2610.06521</a>, <a href="https://sarangop1728.github.io/7-adic-settlers-of-cartan/" class="code">html</a>, <a href="https://github.com/sarangop1728/7-adic-settlers-of-cartan" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey1 cv-w-text">Text: mix</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/7-adic-settlers-of-cartan.jpg"><img src="images/thumbs/7-adic-settlers-of-cartan.svg" alt="7-adic Settlers of Catan" loading="lazy" /></a></div>
 </div>
@@ -339,7 +299,8 @@ with <a href="https://dmzb.github.io/">David Zureick-Brown</a>.<br />
 <div class="paper-meta">
 <b>Appendix to: On \(p\)-adic solubility of \(Ax^{\ell} + By^{m} + Cz^{n} = 0\)</b>,<br />
 with <a href="https://c-keyes.github.io/">Christopher Keyes</a> and <a href="https://www.andrewkobin.com/">Andrew Kobin</a>.<br />
-(<a href="https://arxiv.org/abs/2608.18525" class="arxiv cv-tt">2608.18525</a>)
+(<a href="https://arxiv.org/abs/2608.18525" class="arxiv cv-tt">2608.18525</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/fermat-stack.png"><img src="images/thumbs/fermat-stack.png" alt="A geometric fiber of the Fermat stack" loading="lazy" /></a></div>
 </div>
@@ -349,7 +310,8 @@ with <a href="https://c-keyes.github.io/">Christopher Keyes</a> and <a href="htt
 <div class="paper-meta">
 <b>Counting number fields of fixed degree by their smallest defining polynomial</b>,<br />
 with <a href="https://fabiangundlach.org">Fabian Gundlach</a>, <a href="https://lemkeoliver.github.io">Robert J. Lemke Oliver</a>, <a href="https://kmcgown.yourweb.csuchico.edu">Kevin J. McGown</a>, <a href="https://williamsawin.com">Will Sawin</a>, <a href="https://www.allechar.org">Allechar Serrano López</a>, <a href="https://www.math.utoronto.ca/ashankar/">Arul Shankar</a>, and <a href="https://www.math.utoronto.ca/~ila/">Ila Varma</a>.<br />
-(<a href="https://arxiv.org/abs/2602.06943" class="arxiv cv-tt">2602.06943</a>)
+(<a href="https://arxiv.org/abs/2602.06943" class="arxiv cv-tt">2602.06943</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/flows.pdf"><img src="images/thumbs/flows.png" alt="Geodesic and horocycle flows" loading="lazy" /></a></div>
 </div>
@@ -359,7 +321,8 @@ with <a href="https://fabiangundlach.org">Fabian Gundlach</a>, <a href="https://
 <div class="paper-meta">
 <b>Counting primitive integral solutions to spherical generalized Fermat equations</b>.<br />
 <a href="https://www.cambridge.org/core/journals/canadian-mathematical-bulletin/article/counting-primitive-integral-solutions-to-spherical-generalized-fermat-equations/950F947E094297C8BFD4C50E78014050" class="journal">Canadian Mathematical Bulletin</a> <b>FirstView</b> (2026).<br />
-(<a href="https://arxiv.org/abs/2508.13093" class="arxiv cv-tt">2508.13093</a>, <a href="misc/computations.html" class="code">Magma experiment</a>)
+(<a href="https://arxiv.org/abs/2508.13093" class="arxiv cv-tt">2508.13093</a>, <a href="misc/computations.html" class="code">Magma experiment</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/UZ_50.png"><img src="images/thumbs/UZ_50.png" alt="Fermat triples" loading="lazy" /></a></div>
 </div>
@@ -368,7 +331,8 @@ with <a href="https://fabiangundlach.org">Fabian Gundlach</a>, <a href="https://
 <div class="ref-container">
 <div class="paper-meta">
 <b>Fermat descent</b>.<br />
-(<a href="https://www.dropbox.com/scl/fi/ofd830zhdhxpr1wqqmubw/main.pdf?rlkey=8t1grppugzbnnx74lmskz86zq&amp;dl=0">pdf</a>, <a href="https://arxiv.org/abs/2508.13059" class="arxiv cv-tt">2508.13059</a>)
+(<a href="https://www.dropbox.com/scl/fi/ofd830zhdhxpr1wqqmubw/main.pdf?rlkey=8t1grppugzbnnx74lmskz86zq&amp;dl=0">pdf</a>, <a href="https://arxiv.org/abs/2508.13059" class="arxiv cv-tt">2508.13059</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/belyi-fiber.png"><img src="images/thumbs/belyi-fiber.png" alt="Belyi fiber" loading="lazy" /></a></div>
 </div>
@@ -378,7 +342,8 @@ with <a href="https://fabiangundlach.org">Fabian Gundlach</a>, <a href="https://
 <div class="paper-meta">
 <b>Galois groups of simple abelian varieties over finite fields and exceptional Tate classes</b>,<br />
 with <a href="https://samfrengley.github.io">Sam Frengley</a> and <a href="https://sites.google.com/view/sameeravemulapalli/home">Sameera Vemulapalli</a>.<br />
-(<a href="https://arxiv.org/abs/2505.09589" class="arxiv cv-tt">2505.09589</a>, <a href="https://github.com/SamFrengley/exceptional-tate-classes" class="code">code</a>)
+(<a href="https://arxiv.org/abs/2505.09589" class="arxiv cv-tt">2505.09589</a>, <a href="https://github.com/SamFrengley/exceptional-tate-classes" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue1 cv-w-status">submitted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/np.png"><img src="images/thumbs/np.png" alt="Newton polygon" loading="lazy" /></a></div>
 </div>
@@ -389,7 +354,8 @@ with <a href="https://samfrengley.github.io">Sam Frengley</a> and <a href="https
 <b>Counting 5-isogenies of elliptic curves over the rationals</b>,<br />
 with <a href="https://sites.google.com/view/changho-han/">Changho Han</a>, <a href="https://sites.google.com/view/oanapadurariu/home">Oana Padurariu</a>, and <a href="https://sites.google.com/wisc.edu/spark483">Sun Woo Park</a>.<br />
 <a href="https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms.70572" class="journal">Journal of the London Mathematical Society</a> <b>113</b> (2026), no. 5, e70572.<br />
-(<a href="https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms.70572">DOI</a>, <a href="https://arxiv.org/abs/2504.07750" class="arxiv cv-tt">2504.07750</a>, <a href="https://github.com/sarangop1728/counting-5-isogenies" class="code">code</a>)
+(<a href="https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/jlms.70572">DOI</a>, <a href="https://arxiv.org/abs/2504.07750" class="arxiv cv-tt">2504.07750</a>, <a href="https://github.com/sarangop1728/counting-5-isogenies" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/bowtie.jpeg"><img src="images/thumbs/bowtie.jpg" alt="Bowtie" loading="lazy" /></a></div>
 </div>
@@ -400,7 +366,8 @@ with <a href="https://sites.google.com/view/changho-han/">Changho Han</a>, <a hr
 <b>Bounds for the relative class number problem for function fields</b>,<br />
 with <a href="https://sites.google.com/view/maria-chara/home">María Chara</a>, <a href="https://asiminah.github.io">Asimina S. Hamakiotes</a>, <a href="https://kskedlaya.org">Kiran S. Kedlaya</a>, and Gustavo Rama.<br />
 <a href="https://www.sciencedirect.com/science/article/pii/S0022314X25001751?via%3Dihub" class="journal">Journal of Number Theory</a> <b>278</b> (2026), 977-1010.<br />
-(<a href="https://www.sciencedirect.com/science/article/pii/S0022314X25001751?via%3Dihub">DOI</a>, <a href="https://mathscinet.ams.org/mathscinet/article?mr=4927618" class="mr">MR 4927618</a>, <a href="https://arxiv.org/abs/2412.12467" class="arxiv cv-tt">2412.12467</a>, <a href="https://github.com/sarangop1728/twice-class-number" class="code">code</a>)
+(<a href="https://www.sciencedirect.com/science/article/pii/S0022314X25001751?via%3Dihub">DOI</a>, <a href="https://mathscinet.ams.org/mathscinet/article?mr=4927618" class="mr">MR 4927618</a>, <a href="https://arxiv.org/abs/2412.12467" class="arxiv cv-tt">2412.12467</a>, <a href="https://github.com/sarangop1728/twice-class-number" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/oaxaca.png"><img src="images/thumbs/oaxaca.png" alt="Positive graph" loading="lazy" /></a></div>
 </div>
@@ -411,7 +378,8 @@ with <a href="https://sites.google.com/view/maria-chara/home">María Chara</a>, 
 <b>Galois groups of low dimensional abelian varieties over finite fields</b>,<br />
 with <a href="https://samfrengley.github.io">Sam Frengley</a> and <a href="https://sites.google.com/view/sameeravemulapalli/home">Sameera Vemulapalli</a>.<br />
 <a href="https://doi.org/10.1090/tran/9733" class="journal">Transactions of the American Mathematical Society</a> (2026), published electronically.<br />
-(<a href="https://arxiv.org/abs/2412.03358" class="arxiv cv-tt">2412.03358</a>, <a href="https://github.com/sarangop1728/Galois-Frob-Polys" class="code">code</a>)
+(<a href="https://arxiv.org/abs/2412.03358" class="arxiv cv-tt">2412.03358</a>, <a href="https://github.com/sarangop1728/Galois-Frob-Polys" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/W6.png"><img src="images/thumbs/W6.png" alt="The W6 graph" loading="lazy" /></a></div>
 </div>
@@ -422,7 +390,8 @@ with <a href="https://samfrengley.github.io">Sam Frengley</a> and <a href="https
 <b>Frobenius distributions of low dimensional abelian varieties over finite fields</b>,<br />
 with <a href="https://bdeewang.com">Deewang Bhamidipati</a> and <a href="https://sites.google.com/site/soumya3sankar/">Soumya Sankar</a>.<br />
 <a href="https://academic.oup.com/imrn/article-abstract/2024/16/11989/7708716" class="journal">International Mathematics Research Notices</a> <b>2024</b> (2024), no. 16, 11989-12020.<br />
-(<a href="https://arxiv.org/abs/2306.02237" class="arxiv cv-tt">2306.02237</a>, <a href="https://github.com/sarangop1728/Frobenius-distributions-AVs-Fq" class="code">code</a>)
+(<a href="https://arxiv.org/abs/2306.02237" class="arxiv cv-tt">2306.02237</a>, <a href="https://github.com/sarangop1728/Frobenius-distributions-AVs-Fq" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/3.4.ab_ad_m.gif"><img src="images/thumbs/3.4.ab_ad_m.gif" alt="Frobenius distribution animation" loading="lazy" /></a></div>
 </div>
@@ -433,7 +402,8 @@ with <a href="https://bdeewang.com">Deewang Bhamidipati</a> and <a href="https:/
 <b>Mertens' theorem for Chebotarev sets</b>,<br />
 with <a href="https://www.danielkeliher.com">Daniel Keliher</a> and <a href="https://c-keyes.github.io">Chris Keyes</a>.<br />
 <a href="https://www.worldscientific.com/doi/10.1142/S1793042122500932" class="journal">International Journal of Number Theory</a> <b>18</b> (2022), no. 8, 1823-1842.<br />
-(<a href="https://mathscinet.ams.org/mathscinet/article?mr=4439576" class="mr">MR 4439576</a>, <a href="https://arxiv.org/abs/2103.14747" class="arxiv cv-tt">2103.14747</a>)
+(<a href="https://mathscinet.ams.org/mathscinet/article?mr=4439576" class="mr">MR 4439576</a>, <a href="https://arxiv.org/abs/2103.14747" class="arxiv cv-tt">2103.14747</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/mertens.png"><img src="images/thumbs/mertens.png" alt="Table summary" loading="lazy" /></a></div>
 </div>
@@ -444,28 +414,39 @@ with <a href="https://www.danielkeliher.com">Daniel Keliher</a> and <a href="htt
 <b>The global field Euler function</b>,<br />
 with Juan Diego Rojas.<br />
 <a href="https://link.springer.com/article/10.1007/s40687-020-00218-3" class="journal">Research in the Mathematical Sciences</a> <b>7</b> (2020), no. 3, Paper No. 19, 21 pp.<br />
-(<a href="https://mathscinet.ams.org/mathscinet/article?mr=4123394" class="mr">MR 4123394</a>, <a href="https://arxiv.org/abs/2005.04521" class="arxiv cv-tt">2005.04521</a>)
+(<a href="https://mathscinet.ams.org/mathscinet/article?mr=4123394" class="mr">MR 4123394</a>, <a href="https://arxiv.org/abs/2005.04521" class="arxiv cv-tt">2005.04521</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue2 cv-w-status">accepted</span> <span class="cv-cell grey0 cv-w-text">Text: human</span> <span class="cv-cell grey0 cv-w-understood">Understood: all</span></span>
 </div>
 <div class="paper-image"><a href="images/euler.png"><img src="images/thumbs/euler.png" alt="Graph of the Euler function" loading="lazy" /></a></div>
 </div>
 </li>
 </ol>
 </div>
+
+<div id="outline-container-org50f8dfe" class="outline-3">
+<h3 id="org50f8dfe">AI-generated work</h3>
+<div class="outline-text-3" id="text-org50f8dfe">
+<ol class="paper-list">
+<li class="paper" style="list-style-type: 'A1. '">
+<div class="ref-container">
+<div class="paper-meta">
+<b>Rational points on the non-split Cartan modular curve of level \(121\)</b>,<br />
+with <a href="https://hexagonmath.org/users/user_5a9fe613-0b95-4303-8ab1-4d7b5862f448">Filip Najman</a> and <a href="https://dmzb.github.io/">David Zureick-Brown</a>.<br />
+(<a href="https://hexagonmath.org/2611.00231v1" class="cv-tt">2611.00231v1</a>, <a href="https://github.com/F-Najman/Xns-121-" class="code">code</a>)<br />
+<span class="cv-tag"><span class="cv-cell blue0 cv-w-status">preprint</span> <span class="cv-cell grey2 cv-w-text">Text: AI</span> <span class="cv-cell grey1 cv-w-understood">Understood: some</span></span><br />
+<span class="cv-meta">I have not read this work. A human version, with Najman and Zureick-Brown, is in progress.</span>
 </div>
 
-<div id="outline-container-org866a1aa" class="outline-2">
-<h2 id="org866a1aa">Some talks</h2>
-<div class="outline-text-2" id="text-org866a1aa">
-<ul class="org-ul">
-<li><span class="timestamp-wrapper"><span class="timestamp">&lt;2026-06-07 Sun&gt; </span></span> <a href="https://ctnt-summer.math.uconn.edu/conference-26/">Connecticut Summer School In Number Theory (CTNT)</a>. (<a href="https://www.dropbox.com/scl/fi/77z9jyvqcr2cznhid7rb0/CTNT-2026.pdf?rlkey=nqetcd6om7jq1sxsmhb5nxna4&amp;dl=0">Slides</a>, <a href="https://www.youtube.com/watch?v=o8txAY8i28E">video</a>)</li>
-</ul>
+</div>
+</li>
+</ol>
+</div>
 </div>
 </div>
 </div>
 <div id="postamble" class="status">
-<p class="date">Date: 2026-02-09</p>
 <p class="author">Author: Santiago Arango-Piñeros</p>
-<p class="date">Created: 2026-12-31 Thu 11:08</p>
+<p class="date">Created: 2026-12-31 Thu 11:37</p>
 </div>
 </body>
 </html>

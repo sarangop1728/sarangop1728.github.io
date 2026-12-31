@@ -1,13 +1,26 @@
-#+DATE: 2026-02-09
 #+TITLE: Santiago Arango-Piñeros
 #+SUBTITLE: Academic Website
 #+AUTHOR: Santiago Arango-Piñeros
 #+EMAIL: santiago.arango.pineros@gmail.com
-#+OPTIONS: toc:1 num:nil
+#+OPTIONS: toc:nil num:nil
 #+HTML_HEAD: <link rel="stylesheet" type="text/css" href="org-css.css"/>
-#+HTML_HEAD:  <link rel="shortcut icon" type="image/x-icon" href="images/umass-favicon.ico">
-# Typewriter font for arXiv identifiers, as in the CV (class set in papers.el).
-#+HTML_HEAD: <style>.cv-tt { font-family: var(--font-mono); font-size: .9em; }</style>
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="papers.css"/>
+#+HTML_HEAD: <link rel="shortcut icon" type="image/x-icon" href="images/umass-favicon.ico">
+# This page only: the font of the CV, the box with the bio, two-column lists.
+#+HTML_HEAD: <style>
+#+HTML_HEAD: body { font-family: var(--font-sans); font-size: .97rem; line-height: 1.55; }
+#+HTML_HEAD: .intro { display: flex; margin: 1.5rem 0 0; overflow: hidden; background: var(--bg-toc); border: 1px solid var(--border); border-radius: 12px; }
+#+HTML_HEAD: .bio { flex: 1 1 50%; align-self: center; padding: 1.5rem 1.75rem; } .bio ul { margin: 0; padding-left: 1.1rem; } .bio li + li { margin-top: .8rem; }
+#+HTML_HEAD: .portrait { flex: none; width: 50%; aspect-ratio: 1; object-fit: cover; object-position: 50% 60%; }
+#+HTML_HEAD: h2 { font-size: 1.35rem; margin: 2rem 0 .9rem; }
+#+HTML_HEAD: h3 { font-size: 1.05rem; }
+#+HTML_HEAD: dl.org-dl { display: grid; grid-template-columns: 5.2rem minmax(0, 1fr); gap: .45rem 1rem; margin: 0; }
+#+HTML_HEAD: dl.org-dl dt { font-weight: normal; color: var(--text-muted); } dl.org-dl dd { margin: 0; }
+#+HTML_HEAD: .cv-meta { color: var(--text-muted); }
+#+HTML_HEAD: .paper-meta .cv-tag { margin-top: .45rem; }
+#+HTML_HEAD: @media (max-width: 40rem) { .intro { flex-direction: column-reverse; } .bio { align-self: stretch; padding: 1.1rem; } .portrait { width: 100%; }
+#+HTML_HEAD:   dl.org-dl { grid-template-columns: 4.3rem minmax(0, 1fr); gap: .45rem .7rem; } dl.org-dl .cv-tt { font-size: .82em; } }
+#+HTML_HEAD: </style>
 # MathJax. Org injects this on its own only when the buffer holds a real LaTeX
 # fragment. The publication list is raw HTML emitted by the babel block below,
 # which Org parses as an export block and never looks inside, so the math in a
@@ -26,61 +39,44 @@
 #+HTML_HEAD: <script id="MathJax-script" async
 #+HTML_HEAD:   src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
-#+ATTR_HTML: :width 200px
-#+ATTR_HTML: :align right
-[[./images/thumbs/santi-website.jpg]]
+#+begin_intro
+#+begin_bio
++ I am a mathematician interested in Number Theory and Arithmetic Geometry.
 
-I am a mathematician interested in Number Theory and Arithmetic Geometry. My
-pronouns are *He/Him*. I earned my PhD in 2025 under the supervision of [[https://dmzb.github.io/][David
-Zureick-Brown]] and [[https://jvoight.github.io/][John Voight]].
++ My pronouns are *He/Him*.
 
-Currently, I am Visiting Assistant Professor (postdoc) at [[https://www.umass.edu/mathematics-statistics/][UMass Amherst]].
++ I earned my PhD in 2025 under the supervision of [[https://dmzb.github.io/][David Zureick-Brown]] and [[https://jvoight.github.io/][John
+  Voight]].
 
-Here is my [[./documents/Santiago_Arango_Pineros_CV.html][CV]] ([[./documents/Santiago_Arango_Pineros_CV.pdf][PDF]]).
-
-@@html: <br> @@
-
++ Currently, I am Visiting Assistant Professor (postdoc) at [[https://www.umass.edu/mathematics-statistics/][UMass Amherst]].
+#+end_bio
+#+begin_export html
+<img class="portrait" src="images/thumbs/santi-website-880.jpg" alt="Santiago Arango-Piñeros" />
+#+end_export
+#+end_intro
 
 * Coordinates
-+ My office is *LGRT 1238*.
-+ =santiago.arango.pineros@gmail.com=
-+ =sarangopiner@umass.edu=
-+ +~santiago.arango@emory.edu~+
-+ Here are my @@html:<a
-  href="https://arxiv.org/search/math?searchtype=author&query=Arango-Pi%C3%B1eros%2C+S"
-  class="arxiv">arXiv papers</a>@@, @@html: <a
-  href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1392812"
-  class="mr">MathSciNet profile</a>@@, and @@html: <a
-  href="https://github.com/sarangop1728" class="code">GitHub profile</a>@@.
+- CV ::  [[./documents/Santiago_Arango_Pineros_CV.html][html]], [[./documents/Santiago_Arango_Pineros_CV.pdf][pdf]].
+- Office :: LGRT 1238
+- Email :: @@html:<a href="mailto:sarangopiner@umass.edu" class="cv-tt">sarangopiner@umass.edu</a><br />
+  <a href="mailto:santiago.arango.pineros@gmail.com" class="cv-tt">santiago.arango.pineros@gmail.com</a>@@
+- Profiles :: @@html:<a href="https://arxiv.org/search/math?searchtype=author&amp;query=Arango-Pi%C3%B1eros%2C+S" class="arxiv">arXiv</a> · <a href="https://mathscinet.ams.org/mathscinet/MRAuthorID/1392812" class="mr">MathSciNet</a> · <a href="https://orcid.org/0000-0002-7224-6777">ORCID</a> · <a href="https://github.com/sarangop1728" class="code">GitHub</a>@@
 
-* Teaching
-** Present
-+ [[./teaching/714-fall-26/714-fall-26.org][MATH 714: Arithmetic of Elliptic Curves (Fall 2026)]]
-+ [[./teaching/132-fall-26/132-fall-26.org][MATH 132: Calculus II (Fall 2026)]]
-** Future
-+ MATH 571: Introduction to Mathematical Cryptography (Spring 2027)
-+ MATH 132: Calculus II (Spring 2027)
-** Past
-+ [[./teaching/411-spring-26/411-spring-26.org][MATH 411: Introduction to Abstract Algebra 1 (Spring 2026)]]
-+ [[./teaching/411-fall-25/411-fall-25.org][MATH 411: Introduction to Abstract Algebra 1 (Fall 2025)]]
+* Teaching (Spring 2027)
+- Math 571 :: Introduction to Mathematical Cryptography
+- Math 132 :: Calculus II
 
-
-* Organizing
-+ I co-organize the [[https://dmzb.github.io/FCNTS.github.io/][Five College Number Theory Seminar]] with [[https://dmzb.github.io/][David
-  Zureick-Brown]].
-# + I co-organized (together with [[https://people.math.harvard.edu/~achenjang/][Niven Achenjang]] and[[https://sites.google.com/view/sameeravemulapalli/home][ Sameera Vemulapalli]]) a
-#   special session at the /AMS Eastern Sectional/, on March 28-29 at Boston
-#   College. The title of the session was: [[https://www.ams.org/meetings/sectional/2331_program_ss6.html#title][Arithmetic Statistics of Rational
-#   Points and Number Fields]].
-  
-* Research Articles
+* Papers
 
 #+begin_src emacs-lisp :exports results :results html :lexical yes
 ;; The paper list and its renderers live in papers.el, shared with the CV
 ;; (documents/Santiago_Arango_Pineros_CV.org). To add a paper, edit papers.el.
 (load (expand-file-name "papers.el") nil t)
-(sap/papers-html)
+(concat (sap/papers-html-key) (sap/papers-html))
 #+end_src
 
-* Some talks
-+ <2026-06-07 Sun> [[https://ctnt-summer.math.uconn.edu/conference-26/][Connecticut Summer School In Number Theory (CTNT)]]. ([[https://www.dropbox.com/scl/fi/77z9jyvqcr2cznhid7rb0/CTNT-2026.pdf?rlkey=nqetcd6om7jq1sxsmhb5nxna4&dl=0][Slides]], [[https://www.youtube.com/watch?v=o8txAY8i28E][video]])
+** AI-generated work
+
+#+begin_src emacs-lisp :exports results :results html :lexical yes
+(sap/papers-html t)
+#+end_src

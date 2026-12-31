@@ -16,6 +16,7 @@
 
 # ---- Web page ---------------------------------------------------------------
 #+HTML_HEAD: <link rel="stylesheet" type="text/css" href="../org-css.css"/>
+#+HTML_HEAD: <link rel="stylesheet" type="text/css" href="../papers.css"/>
 #+HTML_HEAD: <link rel="shortcut icon" type="image/x-icon" href="../images/umass-favicon.ico">
 #+HTML_HEAD: <style>
 #+HTML_HEAD: :root { --cv-dates: 6.5rem; --cv-gap: 1.25rem; }
@@ -32,18 +33,6 @@
 #+HTML_HEAD: dl.org-dl { display: grid; grid-template-columns: var(--cv-dates) minmax(0, 1fr); column-gap: var(--cv-gap); row-gap: .6rem; margin: 0; }
 #+HTML_HEAD: dl.org-dl dt { font-weight: normal; font-size: .88rem; line-height: 1.62; text-align: right; color: var(--text-muted); }
 #+HTML_HEAD: dl.org-dl dd { margin: 0; }
-#+HTML_HEAD: .cv-tag { display: inline-flex; flex-wrap: wrap; gap: .2rem; margin: .3rem 0 .15rem; }
-#+HTML_HEAD: .cv-cell { display: inline-block; padding: .25rem .5rem; font-size: .75rem; line-height: 1; white-space: nowrap; text-align: center; border: 1px solid; }
-#+HTML_HEAD: .blue0 { color: var(--link); } .blue1 { color: var(--link); background: color-mix(in srgb, var(--link) 18%, var(--bg-page)); }
-#+HTML_HEAD: .blue2 { color: var(--bg-page); background: var(--link); border-color: var(--link); }
-#+HTML_HEAD: .grey0, .grey1 { color: var(--heading); border-color: var(--text-muted); } .grey1 { background: color-mix(in srgb, var(--text-muted) 30%, var(--bg-page)); }
-#+HTML_HEAD: .grey2 { color: var(--bg-page); background: var(--heading); border-color: var(--heading); }
-#+HTML_HEAD: .cv-w-status { width: 5.2rem; } .cv-w-text { width: 6.3rem; } .cv-w-understood { width: 8.2rem; }
-#+HTML_HEAD: .cv-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .8rem 1.5rem; }
-#+HTML_HEAD: .cv-scale b { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .3rem; }
-#+HTML_HEAD: .cv-steps { display: flex; } .cv-steps .cv-cell { flex: 1 1 0; } .cv-steps .cv-cell + .cv-cell { margin-left: -1px; }
-#+HTML_HEAD: .cv-tt { font-family: var(--font-mono); font-size: .9em; }
-#+HTML_HEAD: .cv-key-note { display: block; font-size: .8rem; margin: .5rem 0 1.4rem; }
 #+HTML_HEAD: @media (max-width: 36rem) { .cv-contact { text-align: left; } h3 { margin-left: 0; }
 #+HTML_HEAD:   dl.org-dl { grid-template-columns: 1fr; row-gap: 0; } dl.org-dl dt { text-align: left; }
 #+HTML_HEAD:   dl.org-dl dd { margin-bottom: .8rem; } }
@@ -172,7 +161,7 @@ Fermat equations, stacky curves, arithmetic statistics, computational and algori
 
 * Invited talks
 ** Conferences
-- 2026 :: [[https://ctnt-summer.math.uconn.edu/conference-26/][Connecticut Summer School in Number Theory Conference]]
+- 2026 :: [[https://ctnt-summer.math.uconn.edu/conference-26/][Connecticut Summer School in Number Theory Conference]] {{{m(([[https://www.dropbox.com/scl/fi/77z9jyvqcr2cznhid7rb0/CTNT-2026.pdf?rlkey=nqetcd6om7jq1sxsmhb5nxna4&dl=0][slides]]\, [[https://www.youtube.com/watch?v=o8txAY8i28E][video]]))}}}
 ** Seminars
 - 2026 :: Rice University, Dartmouth College
 - 2025 :: Harvard University, Wesleyan University, Amherst College, University of California San Diego

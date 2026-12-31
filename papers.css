@@ -1,0 +1,13 @@
+/* Tags of the papers and their key, shared by the home page and the CV. */
+.cv-tag { display: inline-flex; flex-wrap: wrap; gap: .2rem; margin: .3rem 0 .15rem; }
+.cv-cell { display: inline-block; padding: .25rem .5rem; font-size: .75rem; line-height: 1; white-space: nowrap; text-align: center; border: 1px solid; }
+.blue0 { color: var(--link); } .blue1 { color: var(--link); background: color-mix(in srgb, var(--link) 18%, var(--bg-page)); }
+.blue2 { color: var(--bg-page); background: var(--link); border-color: var(--link); }
+.grey0, .grey1 { color: var(--heading); border-color: var(--text-muted); } .grey1 { background: color-mix(in srgb, var(--text-muted) 30%, var(--bg-page)); }
+.grey2 { color: var(--bg-page); background: var(--heading); border-color: var(--heading); }
+.cv-w-status { width: 5.2rem; } .cv-w-text { width: 6.3rem; } .cv-w-understood { width: 8.2rem; }
+.cv-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .8rem 1.5rem; }
+.cv-scale b { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .3rem; }
+.cv-steps { display: flex; } .cv-steps .cv-cell { flex: 1 1 0; } .cv-steps .cv-cell + .cv-cell { margin-left: -1px; }
+.cv-tt { font-family: var(--font-mono); font-size: .9em; }
+.cv-key-note { display: block; font-size: .8rem; margin: .5rem 0 1.4rem; }
