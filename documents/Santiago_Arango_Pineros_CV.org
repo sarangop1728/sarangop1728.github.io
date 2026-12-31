@@ -42,6 +42,7 @@
 #+HTML_HEAD: .cv-key { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .8rem 1.5rem; }
 #+HTML_HEAD: .cv-scale b { display: block; font-size: .82rem; font-weight: 600; margin-bottom: .3rem; }
 #+HTML_HEAD: .cv-steps { display: flex; } .cv-steps .cv-cell { flex: 1 1 0; } .cv-steps .cv-cell + .cv-cell { margin-left: -1px; }
+#+HTML_HEAD: .cv-tt { font-family: var(--font-mono); font-size: .9em; }
 #+HTML_HEAD: .cv-key-note { display: block; font-size: .8rem; margin: .5rem 0 1.4rem; }
 #+HTML_HEAD: @media (max-width: 36rem) { .cv-contact { text-align: left; } h3 { margin-left: 0; }
 #+HTML_HEAD:   dl.org-dl { grid-template-columns: 1fr; row-gap: 0; } dl.org-dl dt { text-align: left; }
@@ -54,6 +55,7 @@
 #+LATEX_CLASS_OPTIONS: [10pt,letterpaper]
 #+LATEX_HEADER: \usepackage[margin=22mm,top=18mm,bottom=20mm,footskip=9mm]{geometry}
 #+LATEX_HEADER: \usepackage[default,semibold]{sourcesanspro}
+#+LATEX_HEADER: \usepackage[scaled=.92]{sourcecodepro}
 #+LATEX_HEADER: \usepackage[scaled=.94]{newtxsf}
 #+LATEX_HEADER: \usepackage[italic]{mathastext}
 #+LATEX_HEADER: \usepackage{enumitem,fancyhdr,titlesec,lastpage,microtype,xcolor}
@@ -114,9 +116,9 @@
   LGRT 1238, Amherst, Massachusetts, USA\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{.42\textwidth}\raggedleft\small
-  \href{mailto:sarangopiner@umass.edu}{sarangopiner@umass.edu}\\
-  \href{mailto:santiago.arango.pineros@gmail.com}{santiago.arango.pineros@gmail.com}\\
-  \href{https://sarangop1728.github.io}{sarangop1728.github.io}\\
+  \href{mailto:sarangopiner@umass.edu}{\texttt{sarangopiner@umass.edu}}\\
+  \href{mailto:santiago.arango.pineros@gmail.com}{\texttt{santiago.arango.pineros@gmail.com}}\\
+  \href{https://sarangop1728.github.io}{\texttt{sarangop1728.github.io}}\\
   \href{https://arxiv.org/search/math?searchtype=author&query=Arango-Pi%C3%B1eros%2C+S}{\color{cvlink@arxiv}arXiv} \textperiodcentered{}
   \href{https://mathscinet.ams.org/mathscinet/author?authorId=1392812}{\color{cvlink@mr}MathSciNet} \textperiodcentered{}
   \href{https://orcid.org/0000-0002-7224-6777}{ORCID} \textperiodcentered{}
@@ -133,9 +135,9 @@
 Department of Mathematics, UMass Amherst<br />
 LGRT 1238, Amherst, Massachusetts, USA</p>
 </div>
-<p class="cv-contact"><a href="mailto:sarangopiner@umass.edu">sarangopiner@umass.edu</a><br />
-<a href="mailto:santiago.arango.pineros@gmail.com">santiago.arango.pineros@gmail.com</a><br />
-<a href="https://sarangop1728.github.io">sarangop1728.github.io</a><br />
+<p class="cv-contact"><a href="mailto:sarangopiner@umass.edu" class="cv-tt">sarangopiner@umass.edu</a><br />
+<a href="mailto:santiago.arango.pineros@gmail.com" class="cv-tt">santiago.arango.pineros@gmail.com</a><br />
+<a href="https://sarangop1728.github.io" class="cv-tt">sarangop1728.github.io</a><br />
 <a class="arxiv" href="https://arxiv.org/search/math?searchtype=author&amp;query=Arango-Pi%C3%B1eros%2C+S">arXiv</a> ·
 <a class="mr" href="https://mathscinet.ams.org/mathscinet/author?authorId=1392812">MathSciNet</a> ·
 <a href="https://orcid.org/0000-0002-7224-6777">ORCID</a> ·

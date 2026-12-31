@@ -6,6 +6,8 @@
 #+OPTIONS: toc:1 num:nil
 #+HTML_HEAD: <link rel="stylesheet" type="text/css" href="org-css.css"/>
 #+HTML_HEAD:  <link rel="shortcut icon" type="image/x-icon" href="images/umass-favicon.ico">
+# Typewriter font for arXiv identifiers, as in the CV (class set in papers.el).
+#+HTML_HEAD: <style>.cv-tt { font-family: var(--font-mono); font-size: .9em; }</style>
 # MathJax. Org injects this on its own only when the buffer holds a real LaTeX
 # fragment. The publication list is raw HTML emitted by the babel block below,
 # which Org parses as an export block and never looks inside, so the math in a

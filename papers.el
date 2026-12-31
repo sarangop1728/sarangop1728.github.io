@@ -133,9 +133,9 @@
     (:title "Galois groups of low dimensional abelian varieties over finite fields"
             :authors (("Sam Frengley" . "https://samfrengley.github.io")
                       ("Sameera Vemulapalli" . "https://sites.google.com/view/sameeravemulapalli/home"))
-            :venue (:prefix "To appear in"
-			    :name "Transactions of the American Mathematical Society"
-			    :url "https://doi.org/10.1090/tran/9733")
+            :venue (:name "Transactions of the American Mathematical Society"
+			    :url "https://doi.org/10.1090/tran/9733"
+			    :year "2026" :pages "published electronically")
             :text human :understood all
             :links ((arxiv . "2412.03358")
                     (code . "https://github.com/sarangop1728/Galois-Frob-Polys"))
@@ -246,7 +246,7 @@
                            (when (funcall get 'arxiv)
                              (funcall link
                                       (concat "https://arxiv.org/abs/" (funcall get 'arxiv))
-                                      (funcall get 'arxiv) "arxiv"))
+                                      (funcall get 'arxiv) "arxiv cv-tt"))
                            (when (funcall get 'code)
                              (funcall link (funcall get 'code) "code" "code"))))))
               (dolist (e ls)
@@ -299,18 +299,20 @@
     (_ (concat (mapconcat #'identity (butlast xs) ", ")
                ", and " (car (last xs))))))
 
-(defun sap/papers--org-link (class url text &optional italic)
+(defun sap/papers--org-link (class url text &optional font)
   "Link TEXT to URL in the colour of CLASS, as org export snippets.
 CLASS is one of the home page's link classes, \"arxiv\", \"journal\" or \"code\",
-or \"hexagon\", which has the default blue."
+or \"hexagon\", which has the default blue.  FONT is `it' (italic), `tt'
+(typewriter, for identifiers) or nil."
   (concat (format "@@latex:\\cvlink{%s}{%s}{%s@@" class
                   (replace-regexp-in-string "[%#]" "\\\\\\&" url)
-                  (if italic "\\itshape " ""))
-          (format "@@html:<a class=\"%s\" href=\"%s\">%s@@" class
+                  (pcase font ('it "\\itshape ") ('tt "\\ttfamily ") (_ "")))
+          (format "@@html:<a class=\"%s%s\" href=\"%s\">%s@@" class
+                  (if (eq font 'tt) " cv-tt" "")
                   (replace-regexp-in-string "&" "&amp;" url nil t)
-                  (if italic "<i>" ""))
+                  (if (eq font 'it) "<i>" ""))
           text
-          (format "@@latex:}@@@@html:%s</a>@@" (if italic "</i>" ""))))
+          (format "@@latex:}@@@@html:%s</a>@@" (if (eq font 'it) "</i>" ""))))
 
 (defun sap/papers--org-venue (v)
   "Org markup for venue plist V, e.g. \"Journal 278 (2026), 977--1010.\"
@@ -327,7 +329,7 @@ The name links to the journal version if V has a `:url'."
                                        "\\([0-9]\\)-\\([0-9]\\)" "\\1--\\2" pages))))))
     (concat (when (plist-get v :prefix) (concat (plist-get v :prefix) " "))
             (if (plist-get v :url)
-                (sap/papers--org-link "journal" (plist-get v :url) (plist-get v :name) t)
+                (sap/papers--org-link "journal" (plist-get v :url) (plist-get v :name) 'it)
               (concat "@@latex:\\emph{@@@@html:<i>@@" (plist-get v :name)
                       "@@latex:}@@@@html:</i>@@"))
             cite
@@ -428,11 +430,11 @@ which also fixes one width per KEY, so that the tags line up down the list.")
                       (when venue (sap/papers--org-venue venue))
                       (when arxiv
                         (concat "[" (sap/papers--org-link
-                                     "arxiv" (concat "https://arxiv.org/abs/" arxiv) arxiv)
+                                     "arxiv" (concat "https://arxiv.org/abs/" arxiv) arxiv 'tt)
                                 "]."))
                       (when hexagon
                         (concat "[" (sap/papers--org-link
-                                     "hexagon" (concat "https://hexagonmath.org/" hexagon) hexagon)
+                                     "hexagon" (concat "https://hexagonmath.org/" hexagon) hexagon 'tt)
                                 "]."))
                       (when code
                         (concat (sap/papers--org-link
